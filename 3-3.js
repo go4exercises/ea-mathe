@@ -49,7 +49,7 @@ stepper('p3',[
 
 /* ---------------- 4 Höhensatz, Kathetensatz ---------------- */
 (function(){
-  const f=new Fig($('f4'),{w:640,h:600,s:38,ox:300,oy:262,grid:false});let mode='h',q=2;const c=6;
+  const f=new Fig($('f4'),{w:640,h:600,s:44,ox:320,oy:326,grid:false});let mode='h',q=2;const c=6;
   f.draw=()=>{const A={x:-3,y:0},B={x:3,y:0},H={x:-3+q,y:0},p=c-q,h=Math.sqrt(p*q),Cc={x:H.x,y:h};
     f.arc({x:0,y:0},0,PI,3,{c:C.grau,w:1.2,d:'5 4'});
     let sq,re,cs,cr;

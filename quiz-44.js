@@ -8,7 +8,7 @@
   {a:'qu',top:'Würfel und Einheiten',gen:fact([
     ['Ein Würfel hat die Kante 3 cm. Volumen und Oberfläche?',['27 cm³ und 54 cm²','9 cm³ und 54 cm²','27 cm³ und 36 cm²','27 cm³ und 27 cm²'],'\\(V=3^3=27\\), \\(O=6\\cdot3^2=54\\).'],
     ['Wie viele Liter fasst ein Würfel mit der Kante 1 m?',['1000','100','10','1'],'\\(1\\text{ m}^3=1000\\text{ dm}^3=1000\\text{ Liter}\\).'],
-    ['Wie viele cm³ sind 1 Liter?',['1000','100','10','10′000'],'\\(1\\text{ l}=1\\text{ dm}^3=10\\cdot10\\cdot10\\text{ cm}^3\\).'],
+    ['Wie viele cm³ sind 1 Liter?',['1000','100','10','10′000'],'\\(1\\text{ Liter}=1\\text{ dm}^3=10\\cdot10\\cdot10\\text{ cm}^3\\).'],
     ['Die Kante eines Würfels wird verdoppelt. Wie ändert sich das Volumen?',['es wird 8-mal so gross','es wird 2-mal so gross','es wird 4-mal so gross','es wird 6-mal so gross'],'\\((2a)^3=8a^3\\).'],
     ['Wie lang ist die Raumdiagonale eines Würfels mit der Kante \\(a\\)?',[T('a\\sqrt3'),T('a\\sqrt2'),T('3a'),T('2a')],'\\(\\sqrt{a^2+a^2+a^2}=a\\sqrt3\\).'],
     ['Ein Würfel hat die Oberfläche 96 cm². Wie lang ist eine Kante?',['4 cm','16 cm','8 cm','6 cm'],'\\(6a^2=96\\Rightarrow a^2=16\\).']])},
@@ -32,7 +32,7 @@
     ['Aus wie vielen Flächen besteht die Oberfläche einer quadratischen Pyramide?',['5: ein Quadrat und vier Dreiecke','4 Dreiecke','6','5: zwei Quadrate und drei Dreiecke'],'Grundfläche plus vier Seitendreiecke.'],
     ['Wie berechnet man die Seitenhöhe \\(h_s\\) einer quadratischen Pyramide?',[T('h_s^2=h^2+\\left(\\tfrac a2\\right)^2'),T('h_s^2=h^2+a^2'),T('h_s=h+\\tfrac a2'),T('h_s^2=h^2-\\left(\\tfrac a2\\right)^2')],'Rechtwinkliges Dreieck aus Höhe, halber Grundkante und Seitenhöhe.']])},
   /* ---------- Kugel ---------- */
-  {a:'ku',top:'Kugel',gen(){const r=pick([3,6]);return{q:`Eine Kugel hat den Radius ${r} cm. Volumen?`,opts:[T(`${4*r**3/3}\\pi\\text{ cm}^3`),T(`${4*r*r}\\pi\\text{ cm}^3`),T(`${r**3}\\pi\\text{ cm}^3`),T(`${4*r**3}\\pi\\text{ cm}^3`)],expl:`\\(V=\\dfrac43\\pi r^3=\\dfrac43\\pi\\cdot${r**3}=${4*r**3/3}\\pi\\approx${n2(4/3*PI*r**3)}\\text{ cm}^3\\).`}}},
+  {a:'ku',top:'Kugel',gen(){const r=pick([6,9]);return{q:`Eine Kugel hat den Radius ${r} cm. Volumen?`,opts:[T(`${4*r**3/3}\\pi\\text{ cm}^3`),T(`${4*r*r}\\pi\\text{ cm}^3`),T(`${r**3}\\pi\\text{ cm}^3`),T(`${4*r**3}\\pi\\text{ cm}^3`)],expl:`\\(V=\\dfrac43\\pi r^3=\\dfrac43\\pi\\cdot${r**3}=${4*r**3/3}\\pi\\approx${n2(4/3*PI*r**3)}\\text{ cm}^3\\).`}}},
   {a:'ku',top:'Kugel verstehen',gen:fact([
     ['Formel für die Oberfläche der Kugel?',[T('4\\pi r^2'),T('\\dfrac43\\pi r^3'),T('2\\pi r^2'),T('\\pi r^2')],'Viermal die Fläche des Grosskreises.'],
     ['Der Radius einer Kugel wird verdoppelt. Wie ändert sich das Volumen?',['8-mal so gross','2-mal so gross','4-mal so gross','6-mal so gross'],'\\(r\\) steht in der dritten Potenz.'],
@@ -41,7 +41,7 @@
   /* ---------- Rechnen ---------- */
   {a:'re',top:'Umkehraufgabe',gen(){const a=rnd(3,8),b=rnd(2,6),c=rnd(2,9);return{q:`Ein Quader mit der Grundfläche ${a} cm × ${b} cm hat das Volumen ${a*b*c} cm³. Wie hoch ist er?`,opts:uq([c,a*b*c-a*b,c+1,a*b].map(String),'cm'),expl:`\\(c=\\dfrac{${a*b*c}}{${a}\\cdot${b}}=${c}\\) cm.`}}},
   {a:'re',top:'Anwenden',gen:fact([
-    ['Ein Aquarium ist 50 cm lang, 30 cm breit und 40 cm hoch. Wie viele Liter fasst es?',['60','6','600','120'],'\\(50\\cdot30\\cdot40=60\\,000\\text{ cm}^3=60\\text{ l}\\).'],
+    ['Ein Aquarium ist 50 cm lang, 30 cm breit und 40 cm hoch. Wie viele Liter fasst es?',['60','6','600','120'],'\\(50\\cdot30\\cdot40=60\\,000\\text{ cm}^3=60\\text{ Liter}\\).'],
     ['Ein Eisenwürfel mit der Kante 10 cm hat die Dichte 7.9 g/cm³. Masse?',['7.9 kg','79 kg','790 g','0.79 kg'],'\\(1000\\text{ cm}^3\\cdot7.9\\text{ g/cm}^3=7900\\text{ g}\\).'],
     ['Wofür braucht man die Oberfläche eines Körpers?',['für die Menge Farbe zum Anstreichen','für den Inhalt in Litern','für die Masse','für die Raumdiagonale'],'Die Oberfläche ist die Summe aller Begrenzungsflächen.'],
     ['Ein Turm besteht aus einem Zylinder und einem Kegel als Dach. Wie berechnet man sein Volumen?',['beide Volumen addieren','beide Volumen multiplizieren','Zylinder minus Kegel','Mantel mal Höhe'],'Zusammengesetzte Körper: Teilvolumen addieren.'],

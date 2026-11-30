@@ -149,7 +149,7 @@ runTrainer({
   wur:{label:'Potenz mit Bruch als Exponent berechnen',gen(){const [b,r,k]=pick([[4,2,2],[9,3,2],[16,4,2],[25,5,2],[8,2,3],[27,3,3],[64,4,3],[125,5,3],[16,2,4],[81,3,4],[32,2,5]]);const z=pick([1,1,2,3].filter(q=>gcd(q,k)===1)),neg=Math.random()<0.3;const v=neg?1/r**z:r**z;
     return{q:`Berechne \\(${b}^{${neg?'-':''}\\frac{${z}}{${k}}}\\).`,ziel:'=',ph:neg?'z. B. 1/4':'Zahl',check:numCheck(v,1e-12),
       sol:`<p>${neg?'Negativer Exponent: Kehrwert. ':''}\\(${b}^{\\frac{${z}}{${k}}}=\\left(\\sqrt[${k}]{${b}}\\right)^{${z}}=${r}^{${z}}=${r**z}\\)${neg?`, also \\(\\dfrac{1}{${r**z}}\\)`:''}</p>`}}},
-  wexp:{label:'Wurzel als Potenz schreiben',gen(){const v=pick(['x','a','y']),n=pick([2,3,4,5,6]);let m;do{m=rnd(1,7)}while(m===n);const inv=Math.random()<0.25;const e=new Q(inv?-m:m,n);
+  wexp:{label:'Wurzel als Potenz schreiben',gen(){const v=pick(['x','a','y']),n=pick([2,3,4,5,6]);let m;do{m=rnd(1,7)}while(m===n||gcd(m,n)!==1);const inv=Math.random()<0.25;const e=new Q(inv?-m:m,n);
     const W=n===2?R`\sqrt{${expT(v,m)}}`:R`\sqrt[${n}]{${expT(v,m)}}`;
     return{q:`Schreibe als Potenz: \\(${inv?R`\dfrac{1}{${W}}`:W}=${v}^{\\,?}\\). Gib den Exponenten als gekürzten Bruch an.`,ziel:'Exponent:',ph:'z. B. 2/3',check:numCheck(e.n/e.d,1e-12),
       sol:`<p>Exponent ${m} in den Zähler, Wurzelexponent ${n} in den Nenner${inv?', Kehrwert: Minus':''}: \\(${v}^{${e.d===1?e.n:(e.n<0?'-':'')+R`\frac{${Math.abs(e.n)}}{${e.d}}`}}\\)</p>`}}}

@@ -28,7 +28,7 @@ const lab=(f,p,t,col,st)=>f.text(p,t,'ann',Object.assign({fontSize:'14px',fill:c
     f.dot(A,5.5,C.gr);lab(f,{x:-0.3,y:q+0.4},`q = ${nfm(q)}`,C.gr,{textAnchor:'end'})};
   function upd(){f.render();let h=`<i>y</i> = ${lineH(m,q)} &nbsp; (<i>m</i> = ${nfm(m)}, <i>q</i> = ${nfm(q)})<div class="tw"><table class="hn"><tr><th><i>x</i></th>`;
     for(let x=-2;x<=3;x++)h+=`<td>${mn(x)}</td>`;h+='</tr><tr><th><i>y</i></th>';for(let x=-2;x<=3;x++)h+=`<td>${nfm(m*x+q)}</td>`;
-    $('r2').innerHTML=h+`</tr></table></div><span class="hint" style="margin:0">Von Spalte zu Spalte ändert sich <i>y</i> immer um ${nfm(m)}.</span>`}
+    $('r2').innerHTML=h+`</tr></table></div><span class="hint" style="margin:0">Von Spalte zu Spalte (1 nach rechts) ändert sich <i>y</i> immer um ${nfm(m)}. Im Steigungsdreieck der Figur: Δ<i>y</i> : Δ<i>x</i> = ${nfm(2*m)} : 2 = ${nfm(m)}.</span>`}
   slider('g2m',v=>{m=v;upd()});slider('g2q',v=>{q=v;upd()});upd();
 })();
 

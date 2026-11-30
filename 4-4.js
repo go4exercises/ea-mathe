@@ -12,7 +12,7 @@ function ell(f,c,rx,ry,o,part='full'){const[cx,cy]=f.S(c),RX=rx*f.s,RY=ry*f.s;co
 
 /* ---------------- 1 Quader ---------------- */
 (function(){
-  const f=new Fig($('f1'),{w:640,h:420,s:34,ox:80,oy:350,grid:false});const D={a:6,b:4,c:3};
+  const f=new Fig($('f1'),{w:640,h:420,s:44,ox:80,oy:385,grid:false});const D={a:6,b:4,c:3};
   f.draw=()=>{const {a,b,c}=D;const P=(x,y,z)=>pr(x*a,y*b,z*c);
     f.poly([P(0,0,0),P(1,0,0),P(1,0,1),P(0,0,1)],{c:C.ink,f:C.hell,w:2});f.poly([P(0,0,1),P(1,0,1),P(1,1,1),P(0,1,1)],{c:C.ink,f:'#dcecf6',w:2});f.poly([P(1,0,0),P(1,1,0),P(1,1,1),P(1,0,1)],{c:C.ink,f:'#a9cde3',w:2});
     for(const q of[P(0,0,0),P(1,1,0),P(0,1,1)])f.seg(P(0,1,0),q,HID);
@@ -26,13 +26,13 @@ function ell(f,c,rx,ry,o,part='full'){const[cx,cy]=f.S(c),RX=rx*f.s,RY=ry*f.s;co
 
 /* ---------------- 2 Prisma, Zylinder ---------------- */
 (function(){
-  const f=new Fig($('f2'),{w:640,h:420,s:34,ox:110,oy:340,grid:false});const D={a:4,b:3,h:6};let mode='dp';
+  const f=new Fig($('f2'),{w:640,h:420,s:38,ox:110,oy:372,grid:false});const D={a:4,b:3,h:6};let mode='dp';
   f.draw=()=>{const {a,b,h}=D;
     if(mode==='dp'){const T=[[0,0],[a,0],[0,b]],F=T.map(([x,z])=>pr(x,0,z)),B=T.map(([x,z])=>pr(x,h,z));
       f.seg(F[0],B[0],HID);f.seg(B[0],B[1],HID);f.seg(B[0],B[2],HID);
       f.poly([F[1],B[1],B[2],F[2]],{c:C.ink,f:'#dcecf6',w:2,o:0.9});f.poly(F,{c:C.ink,f:C.orh,w:2,o:0.92});f.rmark(F[0],0,0.4);
       lab(f,{x:a/3,y:b/3},'G','#a65b12',{fontSize:'17px'});lab(f,{x:a/2,y:-0.4},`a = ${nf(a)}`);lab(f,{x:-0.3,y:b/2},`b = ${nf(b)}`,C.ink,{textAnchor:'end'});const m=V.mid(F[1],B[1]);lab(f,{x:m.x+0.3,y:m.y-0.3},`h = ${nf(h)}`,C.gr,{textAnchor:'start'})}
-    else{const r=a,c0={x:6,y:0.6},c1={x:6,y:0.6+h},ry=0.3*r;
+    else{const r=a,c0={x:6,y:0.3},c1={x:6,y:0.3+h},ry=0.3*r;
       f.poly([{x:c0.x-r,y:c0.y},{x:c0.x+r,y:c0.y},{x:c1.x+r,y:c1.y},{x:c1.x-r,y:c1.y}],{c:'none',f:'#dcecf6',w:0});ell(f,c0,r,ry,{c:'none',f:'#dcecf6',w:0});
       ell(f,c0,r,ry,HID,'back');ell(f,c0,r,ry,{c:C.ink,w:2},'front');f.seg({x:c0.x-r,y:c0.y},{x:c1.x-r,y:c1.y},{w:2});f.seg({x:c0.x+r,y:c0.y},{x:c1.x+r,y:c1.y},{w:2});
       ell(f,c1,r,ry,{c:C.ink,f:C.orh,w:2});f.seg(c1,{x:c1.x+r,y:c1.y},{c:C.rot,w:2});f.dot(c1,3);lab(f,{x:c1.x+r/2,y:c1.y+0.3},`r = ${nf(r)}`,C.rot);lab(f,{x:c1.x-r/2,y:c1.y-0.1},'G','#a65b12',{fontSize:'17px'});
@@ -42,12 +42,12 @@ function ell(f,c,rx,ry,o,part='full'){const[cx,cy]=f.S(c),RX=rx*f.s,RY=ry*f.s;co
     else{const r=a,G=PI*r*r,M=2*PI*r*h;t=`\\(G=\\pi\\cdot${nf(r)}^2${ap(G)}${r2(G)}\\text{ cm}^2\\), &nbsp; \\(V=G\\cdot h${ap(G*h)}${r2(G*h)}\\text{ cm}^3\\)<br>\\(M=2\\pi\\cdot${nf(r)}\\cdot${nf(h)}${ap(M)}${r2(M)}\\text{ cm}^2\\)<br>\\(O=2G+M${ap(2*G+M)}${r2(2*G+M)}\\text{ cm}^2\\)`}
     $('r2').innerHTML=t;typesetEl($('r2'))}
   btnGroup('#f2 [data-k]','k',v=>{mode=v;$('l2b').style.display=v==='dp'?'':'none';$('t2a').innerHTML=v==='dp'?'Kathete \\(a\\)':'Radius \\(r\\)';typesetEl($('t2a'));if(v==='zy'&&D.a>4){D.a=4;$('p2a').value=4}upd()});
-  for(const k of['a','b','h'])slider('p2'+k,v=>{D[k]=mode==='zy'&&k==='a'?Math.min(v,4.5):v;upd()});upd();
+  for(const k of['a','b','h'])slider('p2'+k,v=>{if(mode==='zy'&&k==='a'&&v>4.5){v=4.5;$('p2a').value=4.5}D[k]=v;upd()});upd();
 })();
 
 /* ---------------- 3 Pyramide, Kegel ---------------- */
 (function(){
-  const f=new Fig($('f3'),{w:640,h:420,s:30,ox:40,oy:372,grid:false});const D={a:6,h:4};let mode='py',fill=0,busy=false;
+  const f=new Fig($('f3'),{w:640,h:420,s:34,ox:40,oy:380,grid:false});const D={a:6,h:4};let mode='py',fill=0,busy=false;
   f.draw=()=>{const {a,h}=D;
     if(mode==='py'){const B=[pr(0,0,0),pr(a,0,0),pr(a,a,0),pr(0,a,0)],S=pr(a/2,a/2,h),M=pr(a/2,a/2,0),F=pr(a/2,0,0);
       f.seg(B[3],B[0],HID);f.seg(B[3],B[2],HID);f.seg(B[3],S,HID);f.poly([B[0],B[1],S],{c:C.ink,f:C.hell,w:2,o:0.85});f.poly([B[1],B[2],S],{c:C.ink,f:'#a9cde3',w:2,o:0.85});
@@ -58,9 +58,9 @@ function ell(f,c,rx,ry,o,part='full'){const[cx,cy]=f.S(c),RX=rx*f.s,RY=ry*f.s;co
       f.seg({x:c0.x-r,y:c0.y},S,{w:2});f.seg({x:c0.x+r,y:c0.y},S,{c:C.gr,w:2.4});f.seg(c0,S,{c:C.rot,w:2.2});f.seg(c0,{x:c0.x+r,y:c0.y},{c:C.blau,w:2});f.dot(c0,3);
       lab(f,{x:c0.x-0.3,y:c0.y+h*0.45},'h',C.rot,{textAnchor:'end'});lab(f,{x:c0.x+r/2+0.45,y:c0.y+h/2+0.2},'s',C.gr,{textAnchor:'start'});lab(f,{x:c0.x+r/2,y:c0.y-0.35},`r = ${nf(r)}`,C.blau)}
     /* Vergleichsgefäss */
-    const x0=15.2,x1=18.8,y0=0.9,H=6;f.poly(rectPts({x:x0,y:y0},{x:x1,y:y0+H*fill/3}),{c:'none',f:'#9cc8e6',w:0});f.path(`M${f.S({x:x0,y:y0+H}).join(',')} L${f.S({x:x0,y:y0}).join(',')} L${f.S({x:x1,y:y0}).join(',')} L${f.S({x:x1,y:y0+H}).join(',')}`,{w:2.2});
+    const x0=13.4,x1=16.6,y0=0.9,H=6;f.poly(rectPts({x:x0,y:y0},{x:x1,y:y0+H*fill/3}),{c:'none',f:'#9cc8e6',w:0});f.path(`M${f.S({x:x0,y:y0+H}).join(',')} L${f.S({x:x0,y:y0}).join(',')} L${f.S({x:x1,y:y0}).join(',')} L${f.S({x:x1,y:y0+H}).join(',')}`,{w:2.2});
     for(const k of[1,2])f.seg({x:x0,y:y0+H*k/3},{x:x0+0.35,y:y0+H*k/3},{w:1.3});
-    lab(f,{x:17,y:y0+H+0.9},mode==='py'?'Prisma':'Zylinder');lab(f,{x:17,y:y0+H+0.35},'gleiches G und h',C.grau,{fontSize:'12px'});lab(f,{x:17,y:0.35},`${Math.round(fill)} von 3 Füllungen`,C.blau,{fontSize:'13px'})};
+    lab(f,{x:15,y:y0+H+0.9},mode==='py'?'Prisma':'Zylinder');lab(f,{x:15,y:y0+H+0.35},'gleiches G und h',C.grau,{fontSize:'12px'});lab(f,{x:15,y:0.35},`${Math.round(fill)} von 3 Füllungen`,C.blau,{fontSize:'13px'})};
   function upd(){f.render();const {a,h}=D;let t;
     if(mode==='py'){const hs=Math.hypot(h,a/2),M=2*a*hs;t=`\\(V=\\dfrac13\\cdot${nf(a)}^2\\cdot${nf(h)}=${r2(a*a*h/3)}\\text{ cm}^3\\)<br>\\(h_s=\\sqrt{${nf(h)}^2+${nf(a/2)}^2}${ap(hs)}${r2(hs)}\\text{ cm}\\)<br>\\(M=2\\cdot${nf(a)}\\cdot${r2(hs)}${ap(M)}${r2(M)}\\text{ cm}^2\\), &nbsp; \\(O=${r2(a*a)}+${r2(M)}${ap(a*a+M)}${r2(a*a+M)}\\text{ cm}^2\\)`}
     else{const r=a/2,s=Math.hypot(h,r),M=PI*r*s;t=`\\(V=\\dfrac13\\pi\\cdot${nf(r)}^2\\cdot${nf(h)}${ap(PI*r*r*h/3)}${r2(PI*r*r*h/3)}\\text{ cm}^3\\)<br>\\(s=\\sqrt{${nf(h)}^2+${nf(r)}^2}${ap(s)}${r2(s)}\\text{ cm}\\)<br>\\(M=\\pi\\cdot${nf(r)}\\cdot${r2(s)}${ap(M)}${r2(M)}\\text{ cm}^2\\), &nbsp; \\(O${ap(PI*r*r+M)}${r2(PI*r*r+M)}\\text{ cm}^2\\)`}
@@ -89,7 +89,7 @@ stepper('k6',[
   {name:'Dreiecksprisma',q:'Die Grundfläche eines 12 cm hohen Prismas ist ein rechtwinkliges Dreieck mit den Katheten 6 cm und 8 cm. Berechne Volumen und Oberfläche.',lines:[[R`G=\dfrac{6\cdot8}{2}=24\text{ cm}^2`,''],[R`V=G\cdot h=24\cdot12=288\text{ cm}^3`,''],[R`\sqrt{6^2+8^2}=10\text{ cm}`,'dritte Seite der Grundfläche: Pythagoras'],[R`M=u\cdot h=(6+8+10)\cdot12=288\text{ cm}^2`,'Umfang mal Höhe'],[R`O=2G+M=48+288=336\text{ cm}^2`,'']]},
   {name:'Quadratische Pyramide',q:'Eine Pyramide hat eine quadratische Grundfläche mit der Kante 6 cm und die Höhe 4 cm. Berechne Volumen und Oberfläche.',lines:[[R`V=\dfrac13a^2h=\dfrac13\cdot36\cdot4=48\text{ cm}^3`,''],[R`h_s=\sqrt{4^2+3^2}=5\text{ cm}`,'Seitenhöhe: Pythagoras mit h und a/2'],[R`M=4\cdot\dfrac{6\cdot5}{2}=60\text{ cm}^2`,'vier gleiche Dreiecke'],[R`O=36+60=96\text{ cm}^2`,'Grundfläche plus Mantel']]},
   {name:'Kegel',q:'Ein Kegel hat den Radius 3 cm und die Höhe 4 cm. Berechne Volumen, Mantel und Oberfläche.',lines:[[R`V=\dfrac13\pi r^2h=\dfrac13\pi\cdot9\cdot4=12\pi\approx37.70\text{ cm}^3`,''],[R`s=\sqrt{4^2+3^2}=5\text{ cm}`,'Mantellinie: Pythagoras'],[R`M=\pi rs=15\pi\approx47.12\text{ cm}^2`,''],[R`O=\pi r^2+M=9\pi+15\pi=24\pi\approx75.40\text{ cm}^2`,'']]},
-  {name:'Umkehraufgabe: Höhe gesucht',q:'Ein zylinderförmiges Gefäss mit dem Radius 5 cm soll genau 1 Liter fassen. Wie hoch muss es sein?',lines:[[R`V=1\text{ l}=1000\text{ cm}^3`,'Einheit umrechnen'],[R`V=\pi r^2h\qquad\big|\,:\left(\pi r^2\right)`,'Formel nach h auflösen'],[R`h=\dfrac{V}{\pi r^2}=\dfrac{1000}{25\pi}`,''],[R`h\approx12.73\text{ cm}`,'']]},
+  {name:'Umkehraufgabe: Höhe gesucht',q:'Ein zylinderförmiges Gefäss mit dem Radius 5 cm soll genau 1 Liter fassen. Wie hoch muss es sein?',lines:[[R`V=1\text{ Liter}=1000\text{ cm}^3`,'Einheit umrechnen'],[R`V=\pi r^2h\qquad\big|\,:\left(\pi r^2\right)`,'Formel nach h auflösen'],[R`h=\dfrac{V}{\pi r^2}=\dfrac{1000}{25\pi}`,''],[R`h\approx12.73\text{ cm}`,'']]},
   {name:'Zusammengesetzter Körper: Silo',q:'Ein Silo besteht aus einem Zylinder (Radius 2 m, Höhe 6 m) und einem aufgesetzten Kegel (Höhe 1.5 m). Wie gross ist sein Volumen?',lines:[[R`V_{\text{Zylinder}}=\pi\cdot2^2\cdot6=24\pi\text{ m}^3`,''],[R`V_{\text{Kegel}}=\dfrac13\pi\cdot2^2\cdot1.5=2\pi\text{ m}^3`,'gleicher Radius'],[R`V=24\pi+2\pi=26\pi\approx81.68\text{ m}^3`,'Teilvolumen addieren']]},
   {name:'Masse aus Volumen und Dichte',q:'Ein zylinderförmiger Betonpfeiler hat den Radius 20 cm und die Höhe 3 m. Beton hat die Dichte 2400 kg/m³. Wie schwer ist der Pfeiler?',lines:[[R`r=0.2\text{ m}`,'gleiche Einheiten'],[R`V=\pi\cdot0.2^2\cdot3=0.12\pi\approx0.377\text{ m}^3`,''],[R`m=\rho\cdot V=2400\cdot0.377\approx905\text{ kg}`,'Dichte mal Volumen']]},
   {name:'Kugel (freiwillig)',q:'Eine Kugel hat den Radius 6 cm. Berechne Volumen und Oberfläche.',lines:[[R`V=\dfrac43\pi r^3=\dfrac43\pi\cdot216=288\pi\approx904.78\text{ cm}^3`,''],[R`O=4\pi r^2=4\pi\cdot36=144\pi\approx452.39\text{ cm}^2`,'']]}],{noEq:true});
