@@ -26,6 +26,19 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <main>
 
 <div class="kasten">
+  <h3>Lernziele</h3>
+  <div class="inhalt voll">
+    <ul class="lz">
+      <li>Ich kann eine Situation mit einem Baumdiagramm darstellen und die Produktregel anwenden.</li>
+      <li>Ich kann die Anzahl der Anordnungen mit der Fakultät berechnen, auch mit gleichen Elementen oder Bedingungen.</li>
+      <li>Ich kann entscheiden, ob die Reihenfolge eine Rolle spielt und ob Wiederholung erlaubt ist, und die passende Zählweise wählen.</li>
+      <li>Ich kann für eine Zählaufgabe einen Term mit einer Variablen aufstellen und an einem kleinen Fall kontrollieren.</li>
+      <li>Ich kann aus einer gegebenen Anzahl eine Gleichung aufstellen und sie lösen.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="kasten">
   <h3>Das Wichtigste in drei Sätzen</h3>
   <div class="inhalt voll">
     <p style="margin:0">1. <b>Produktregel:</b> Folgen mehrere Entscheidungen aufeinander, werden die Anzahlen der Möglichkeiten <b>multipliziert</b>. &nbsp; 2. <b>Zwei Fragen</b> klären jede Aufgabe: Spielt die <b>Reihenfolge</b> eine Rolle? Darf sich etwas <b>wiederholen</b>? &nbsp; 3. Spielt die Reihenfolge keine Rolle, wird durch die Anzahl der Anordnungen <b>dividiert</b>.</p>
@@ -136,6 +149,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
     <div class="txt">
       <p class="def"><b>Vorgehen:</b> 1. Die Situation mit kleinen Zahlen durchspielen (Skizze, Liste, Baum). 2. Die zwei Fragen stellen: Reihenfolge? Wiederholung? 3. Die Anzahl als <b>Term</b> mit der Variablen \(n\) schreiben. 4. Ist die Anzahl gegeben und \(n\) gesucht, entsteht eine <b>Gleichung</b>.</p>
       <p class="def"><b>Gleichungen wie \(n\cdot(n-1)=56\)</b> löst man hier durch überlegtes Probieren: Gesucht sind zwei aufeinanderfolgende natürliche Zahlen mit dem Produkt 56. Wegen \(\sqrt{56}\approx7.5\) sind es 7 und 8.</p>
+      <p class="def"><b>Systematisch probieren mit einer Tabelle:</b> Die Werte von \(n\cdot(n-1)\) wachsen mit \(n\). Darum gibt es höchstens eine passende natürliche Zahl, und man sieht sofort, ob man zu tief oder zu hoch liegt.</p>
+      <div class="tw"><table class="hn"><tr><th>\(n\)</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th>\(n\cdot(n-1)\)</th><td>20</td><td>30</td><td>42</td><td class="e"><b>56</b></td><td>72</td></tr></table></div>
+      <p>Ausmultipliziert lautet die Gleichung \(n^2-n=56\). Das ist eine quadratische Gleichung. Die Lösungsformel dafür gehört nicht zum Stoff, hier genügt das Probieren. Findet sich keine natürliche Zahl, hat die Aufgabe keine Lösung: Mit \(n\cdot(n-1)=50\) kann kein Turnier aufgehen.</p>
       <p class="hint">Kontrolliere den Term immer mit einem kleinen Fall, den du von Hand auszählen kannst.</p>
     </div>
   </div>
