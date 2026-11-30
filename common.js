@@ -145,7 +145,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pick=a=>a[rnd(0,a.len
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const fact=list=>()=>{const [q,o,e]=pick(list);return{q,opts:o,expl:e}};
 const typesetEl=el=>{if(window.MathJax&&MathJax.typesetPromise&&MathJax.startup)MathJax.startup.promise.then(()=>MathJax.typesetPromise([el])).catch(()=>{})};
-const QZ={gens:[],areas:{},chapters:{'11':'1.1 Grundoperationen','12':'1.2 Algebra','13':'1.3 Geometrie','21':'2.1 Bruchterme','22':'2.2 Gleichungen','23':'2.3 Geometrie'}};
+const QZ={gens:[],areas:{},chapters:{'11':'1.1 Grundoperationen','12':'1.2 Algebra','13':'1.3 Geometrie','21':'2.1 Bruchterme','22':'2.2 Gleichungen','23':'2.3 Geometrie','31':'3.1 Potenzgesetze','32':'3.2 Ungleichungen, Gleichungssysteme','33':'3.3 Geometrie: Berechnungen','41':'4.1 Lineare Funktionen','42':'4.2 Kombinatorik','43':'4.3 Ähnlichkeit','44':'4.4 Körperberechnungen'}};
 function qzRegister(ch,areas,gens){for(const k in areas)QZ.areas[ch+'-'+k]=areas[k];gens.forEach(g=>{g.ch=ch;g.a=ch+'-'+g.a;const g0=g.gen;
   /* Zufallsfragen neu erzeugen, falls Antworten zusammenfallen (mindestens 4 verschiedene Optionen) */
   g.gen=function(){let best=null;for(let i=0;i<30;i++){const q=g0.call(g);const n=new Set(q.opts).size;if(n>=4)return q;if(!best||n>best.n)best={q,n}}return best.q};QZ.gens.push(g)})}

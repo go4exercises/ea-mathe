@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3 Geometrie: Berechnungen – Unterrichtsblock 3</title>
+<link rel="stylesheet" href="schriften.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="b3g">
+<div class="blocknav"><div class="in"><a href="index.html">Block 1</a><a href="index2.html">Block 2</a><a href="index3.html">Block 3</a><a href="index4.html">Block 4</a></div></div>
+
+<header class="kopf">
+  <div class="kopf-in">
+    <div class="crumb">IDM EA Mathematik · Unterrichtsblock 3 · 3.3 Geometrie: Berechnungen</div>
+    <h1>Sätze im rechtwinkligen Dreieck und Flächen</h1>
+    <p class="lead">Im rechtwinkligen Dreieck genügen zwei Seiten, um die dritte zu berechnen. Der Satz des Pythagoras, der Höhensatz und der Kathetensatz verbinden Längen mit Flächen. Damit berechnest du Diagonalen, Höhen und die Flächen zusammengesetzter Figuren. Die Flächenformeln der Vierecke und des Kreises kennst du aus <a href="2-3.html#flaechen">2.3</a>.</p>
+  </div>
+</header>
+<nav class="top"><div class="in"><a href="#pythagoras">1 Pythagoras</a><a href="#saetze">2 Höhensatz, Kathetensatz</a><a href="#anwend">3 Anwendungen</a><a href="#flaechen">4 Flächen</a><a href="#training">5 Trainer</a><a href="#quiz">6 Quiz</a></div></nav>
+<div class="register">Geometrie: Berechnungen</div>
+<main>
+
+<div class="kasten">
+  <h3>Das Wichtigste in drei Sätzen</h3>
+  <div class="inhalt voll">
+    <p style="margin:0">1. <b>Pythagoras:</b> Im rechtwinkligen Dreieck gilt \(a^2+b^2=c^2\), wobei \(c\) die Hypotenuse ist (die Seite gegenüber dem rechten Winkel). &nbsp; 2. <b>Höhensatz</b> \(h^2=p\cdot q\) und <b>Kathetensatz</b> \(a^2=c\cdot p\), \(b^2=c\cdot q\) rechnen mit den Hypotenusenabschnitten. &nbsp; 3. <b>Zusammengesetzte Flächen</b> zerlegt man in bekannte Teilfiguren oder ergänzt sie zu einer einfachen Figur.</p>
+  </div>
+</div>
+
+<!-- ================= 1 PYTHAGORAS ================= -->
+<section id="pythagoras">
+<h2><span class="nr">1</span>Der Satz des Pythagoras</h2>
+<div class="kasten">
+  <h3>Die beiden Kathetenquadrate sind zusammen so gross wie das Hypotenusenquadrat</h3>
+  <div class="inhalt">
+    <div class="fig" id="f1">
+      <div class="kv"><label style="color:#2f78a8">\(a\) = <input type="range" id="p1a" min="1" max="5" step="0.5" value="4"></label><label style="color:#a65b12">\(b\) = <input type="range" id="p1b" min="1" max="5" step="0.5" value="3"></label></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Begriffe:</b> Im rechtwinkligen Dreieck heissen die beiden Seiten, die den rechten Winkel bilden, <b>Katheten</b>. Die Seite gegenüber dem rechten Winkel heisst <b>Hypotenuse</b>. Sie ist immer die längste Seite.</p>
+      <p class="def"><b>Satz des Pythagoras:</b> In jedem rechtwinkligen Dreieck mit den Katheten \(a\), \(b\) und der Hypotenuse \(c\) gilt \[a^2+b^2=c^2\]</p>
+      <div class="live"><span class="k">Flächen der Quadrate</span><span id="r1">–</span></div>
+      <p class="def"><b>Umkehrung:</b> Gilt in einem Dreieck \(a^2+b^2=c^2\), dann ist es rechtwinklig, mit dem rechten Winkel gegenüber von \(c\).</p>
+      <p class="hint">Ganzzahlige Lösungen heissen pythagoreische Zahlentripel: (3, 4, 5), (5, 12, 13), (8, 15, 17) und alle Vielfachen davon.</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Beweis durch Umlegen: vier gleiche Dreiecke in einem Quadrat</h3>
+  <div class="inhalt">
+    <div class="fig" id="f2">
+      <div class="ctrl"><button class="btn play" id="b2go">▶ Dreiecke verschieben</button><button class="btn" id="b2back">zurück</button></div>
+    </div>
+    <div class="txt">
+      <p class="def" style="border-left-color:#c9b8e6"><b>Idee:</b> In ein Quadrat mit der Seitenlänge \(a+b\) werden vier gleiche rechtwinklige Dreiecke gelegt, auf zwei verschiedene Arten.</p>
+      <p class="def" style="border-left-color:#c9b8e6"><b>Anordnung 1:</b> Die Dreiecke liegen in den Ecken. Frei bleibt ein Quadrat mit der Seite \(c\), also die Fläche \(c^2\).</p>
+      <p class="def" style="border-left-color:#c9b8e6"><b>Anordnung 2:</b> Je zwei Dreiecke bilden ein Rechteck. Frei bleiben zwei Quadrate mit den Flächen \(a^2\) und \(b^2\).</p>
+      <p class="def" style="border-left-color:#c9b8e6"><b>Schluss:</b> Das grosse Quadrat und die vier Dreiecke sind beide Male gleich. Also ist auch die freie Fläche gleich: \(a^2+b^2=c^2\).</p>
+      <div class="cap" id="c2"><p>Anordnung 1: Die freie Fläche ist das Quadrat \(c^2\).</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Rechnen mit dem Satz des Pythagoras</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="p3sel"></select><button class="btn play" id="p3step">Schritt ›</button><button class="btn" id="p3all">alle Schritte</button></div>
+      <div class="term steps-k" id="p3" style="text-align:left;font-size:20px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Hypotenuse gesucht:</b> \(c=\sqrt{a^2+b^2}\) &nbsp; Quadrate <b>addieren</b>.</p>
+      <p class="def"><b>Kathete gesucht:</b> \(a=\sqrt{c^2-b^2}\) &nbsp; vom Hypotenusenquadrat <b>subtrahieren</b>.</p>
+      <p class="def"><b>Vorgehen:</b> 1. Skizze, rechten Winkel markieren. 2. Hypotenuse bestimmen (gegenüber dem rechten Winkel). 3. Gleichung aufstellen und auflösen. 4. Prüfen: Die Hypotenuse muss die längste Seite sein.</p>
+      <p class="hint">Achtung: \(\sqrt{a^2+b^2}\) ist <b>nicht</b> \(a+b\). Aus einer Summe darf man nicht einzeln die Wurzel ziehen (<a href="3-1.html#wurzel">3.1</a>).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-33.html#pythagoras" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 2 HÖHENSATZ / KATHETENSATZ ================= -->
+<section id="saetze">
+<h2><span class="nr">2</span>Höhensatz und Kathetensatz</h2>
+<div class="kasten">
+  <h3>Quadrat und Rechteck mit gleicher Fläche</h3>
+  <div class="inhalt">
+    <div class="fig" id="f4">
+      <div class="ctrl"><button class="btn on" data-s="h">Höhensatz</button><button class="btn" data-s="a">Kathetensatz für a</button><button class="btn" data-s="b">Kathetensatz für b</button></div>
+      <div class="kv"><label>Höhenfusspunkt verschieben: <input type="range" id="s4q" min="0.8" max="5.2" step="0.2" value="2"></label></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Hypotenusenabschnitte:</b> Die Höhe \(h\) auf die Hypotenuse teilt \(c\) in zwei Abschnitte. \(p\) liegt bei der Kathete \(a\), \(q\) bei der Kathete \(b\), und \(p+q=c\).</p>
+      <p class="def"><b>Höhensatz:</b> \(h^2=p\cdot q\)<br>Das Quadrat über der Höhe ist so gross wie das Rechteck aus den beiden Hypotenusenabschnitten.</p>
+      <p class="def"><b>Kathetensatz:</b> \(a^2=c\cdot p\) und \(b^2=c\cdot q\)<br>Das Quadrat über einer Kathete ist so gross wie das Rechteck aus der Hypotenuse und dem anliegenden Abschnitt.</p>
+      <div class="live"><span class="k">Kontrolle mit den aktuellen Massen</span><span id="r4">–</span></div>
+      <p class="hint">Addiert man die beiden Kathetensätze, entsteht der Pythagoras: \(a^2+b^2=c\cdot p+c\cdot q=c\,(p+q)=c^2\).</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Rechnen mit Höhensatz und Kathetensatz</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="s5sel"></select><button class="btn play" id="s5step">Schritt ›</button><button class="btn" id="s5all">alle Schritte</button></div>
+      <p id="s5q" style="margin:10px 0 0"></p>
+      <div class="term steps-k" id="s5" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p>In einem rechtwinkligen Dreieck gibt es sechs Strecken: \(a\), \(b\), \(c\), \(h\), \(p\), \(q\). Sind <b>zwei</b> davon bekannt, lassen sich alle anderen berechnen.</p>
+      <p class="def"><b>Welcher Satz?</b> Suche einen Satz, in dem die beiden gegebenen Strecken und nur <b>eine</b> unbekannte vorkommen.<br>\(a^2+b^2=c^2\) &nbsp; \(h^2=pq\) &nbsp; \(a^2=cp\) &nbsp; \(b^2=cq\) &nbsp; \(p+q=c\)</p>
+      <p class="def">Auch die Teildreiecke links und rechts der Höhe sind rechtwinklig: \(h^2+p^2=a^2\) und \(h^2+q^2=b^2\).</p>
+      <p class="hint">Die Fläche lässt sich auf zwei Arten schreiben: \(A=\dfrac{a\cdot b}{2}=\dfrac{c\cdot h}{2}\). Daraus folgt \(h=\dfrac{a\cdot b}{c}\).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-33.html#saetze" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 3 ANWENDUNGEN ================= -->
+<section id="anwend">
+<h2><span class="nr">3</span>Anwendungen: das rechtwinklige Dreieck finden</h2>
+<div class="kasten">
+  <h3>Diagonalen, Höhen, Abstände</h3>
+  <div class="inhalt">
+    <div class="fig" id="f6">
+      <div class="ctrl"><select class="sel" id="a6sel"></select><button class="btn play" id="a6step">Schritt ›</button><button class="btn" id="a6all">alle Schritte</button></div>
+      <div class="term steps-k" id="a6" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p>In vielen Figuren ist das rechtwinklige Dreieck versteckt. Zeichne die Hilfslinie ein, die es sichtbar macht.</p>
+      <p class="def"><b>Diagonale im Rechteck:</b> \(d=\sqrt{a^2+b^2}\) &nbsp; <b>im Quadrat:</b> \(d=s\sqrt2\)</p>
+      <p class="def"><b>Höhe im gleichschenkligen Dreieck:</b> Die Höhe halbiert die Basis. Im <b>gleichseitigen</b> Dreieck: \(h=\dfrac{s}{2}\sqrt3\).</p>
+      <p class="def"><b>Abstand zweier Punkte</b> im Koordinatensystem: \(d=\sqrt{(\Delta x)^2+(\Delta y)^2}\).</p>
+      <p class="def"><b>Raumdiagonale im Quader:</b> \(d=\sqrt{a^2+b^2+c^2}\) (zweimal Pythagoras).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-33.html#anwend" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 4 FLÄCHEN ================= -->
+<section id="flaechen">
+<h2><span class="nr">4</span>Planimetrie: Flächenberechnungen</h2>
+<div class="kasten">
+  <h3>Formelübersicht</h3>
+  <div class="inhalt voll">
+    <div class="tw"><table class="t">
+      <tr><th>Figur</th><th>Fläche</th><th>Umfang</th><th>Bemerkung</th></tr>
+      <tr><td>Quadrat</td><td>\(A=s^2\)</td><td>\(u=4s\)</td><td>Diagonale \(d=s\sqrt2\)</td></tr>
+      <tr><td>Rechteck</td><td>\(A=a\cdot b\)</td><td>\(u=2(a+b)\)</td><td>Diagonale \(d=\sqrt{a^2+b^2}\)</td></tr>
+      <tr><td>Parallelogramm</td><td>\(A=a\cdot h_a\)</td><td>\(u=2(a+b)\)</td><td>Höhe senkrecht zur Seite \(a\)</td></tr>
+      <tr><td>Dreieck</td><td>\(A=\dfrac{g\cdot h}{2}\)</td><td>\(u=a+b+c\)</td><td>rechtwinklig: \(A=\dfrac{a\cdot b}{2}\); gleichseitig: \(A=\dfrac{s^2}{4}\sqrt3\)</td></tr>
+      <tr><td>Trapez</td><td>\(A=\dfrac{a+c}{2}\cdot h\)</td><td>\(u=a+b+c+d\)</td><td>\(a\parallel c\), Mittellinie \(m=\dfrac{a+c}{2}\)</td></tr>
+      <tr><td>Rhombus, Drachenviereck</td><td>\(A=\dfrac{e\cdot f}{2}\)</td><td></td><td>Diagonalen \(e\), \(f\) stehen senkrecht aufeinander</td></tr>
+      <tr><td>Kreis</td><td>\(A=\pi r^2\)</td><td>\(u=2\pi r\)</td><td>\(\pi\approx3.1416\)</td></tr>
+      <tr><td>Kreissektor</td><td>\(A=\pi r^2\cdot\dfrac{\alpha}{360^\circ}\)</td><td>Bogen \(b=2\pi r\cdot\dfrac{\alpha}{360^\circ}\)</td><td>Anteil \(\dfrac{\alpha}{360^\circ}\) des ganzen Kreises</td></tr>
+    </table></div>
+    <p class="hint">Die Herleitungen der Formeln findest du in <a href="2-3.html#flaechen">2.3</a>. Einheiten: Längen in cm, Flächen in cm². \(1\text{ m}^2=100\text{ dm}^2=10\,000\text{ cm}^2\).</p>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Zusammengesetzte Figuren: zerlegen oder ergänzen</h3>
+  <div class="inhalt">
+    <div class="fig" id="f7">
+      <div class="ctrl"><select class="sel" id="z7sel"></select><button class="btn play" id="z7step">Schritt ›</button><button class="btn" id="z7all">alle Schritte</button></div>
+      <div class="term steps-k" id="z7" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Zerlegen:</b> Die Figur in Rechtecke, Dreiecke, Trapeze und Kreisteile aufteilen, die Teilflächen einzeln berechnen und <b>addieren</b>.</p>
+      <p class="def"><b>Ergänzen:</b> Die Figur zu einer einfachen Figur ergänzen und die ergänzten Teile <b>subtrahieren</b>.</p>
+      <p class="def"><b>Fehlende Längen</b> liefert oft der Satz des Pythagoras: zuerst die Höhe berechnen, dann die Fläche.</p>
+      <p class="hint">Rechne mit dem genauen Wert von \(\pi\) (Taste auf dem Taschenrechner) und runde erst das Schlussresultat.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-33.html#flaechen" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<section id="training">
+<h2><span class="nr">5</span>Trainer</h2>
+<div class="kasten">
+  <h3>Unbegrenzt viele Aufgaben mit Lösungsweg</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 12px"><select class="sel" id="ttyp"></select><button class="btn play" id="tneu">Neue Aufgabe</button><span class="score" id="tscore"></span></div>
+    <p class="sans" style="font-weight:700;color:var(--kopf-d);margin:0 0 4px" id="ttitel"></p>
+    <div id="tq" class="trainer-q"></div>
+    <div class="antwort"><span id="tziel"></span><input id="tin" class="inp w" autocomplete="off" style="width:260px;max-width:100%"><button class="btn" id="tcheck">Prüfen</button><button class="btn" id="tsol">Lösungsweg</button></div>
+    <div class="fb" id="tfb"></div>
+    <div class="loesung" id="tl"></div>
+    <p class="hint">Resultate auf zwei Stellen nach dem Dezimalpunkt runden, z. B. <code>7.21</code>. Einheiten kannst du weglassen.</p>
+  </div>
+</div>
+</section>
+<section id="quiz">
+<h2><span class="nr">6</span>Quiz</h2>
+<div class="kasten">
+  <h3>Quiz zu allen Bereichen von 3.3</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 4px"><select class="sel" id="qarea"></select>
+      <select class="sel" id="qn"><option value="5">5 Fragen</option><option value="10" selected>10 Fragen</option><option value="15">15 Fragen</option><option value="20">20 Fragen</option></select>
+      <button class="btn play" id="qneu">Neue Runde</button><span class="score" id="qstat" style="margin-left:auto"></span></div>
+    <div class="bar"><div id="qbar" style="width:0"></div></div>
+    <div class="uebung">
+      <div><div class="ctrl" id="qsk" style="margin:0 0 6px"></div><div class="qbox" id="qbox"></div><p class="hint" id="qhint"></p></div>
+      <div><p class="qtopic" id="qtop"></p><div id="qq"></div><div class="opts" id="qo"></div><div id="qfb"></div><div class="ctrl"><button class="btn" id="qnext" hidden>Nächste Frage ›</button></div></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<footer><span>Raphael Arnold Kohler</span><span>IDM EA Mathematik · Lehrplan 3.3 Geometrie: Berechnungen</span></footer>
+
+<script src="common.js"></script>
+<script src="b2.js"></script>
+<script src="b3.js"></script>
+<script src="quiz-33.js"></script>
+<script src="3-3.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

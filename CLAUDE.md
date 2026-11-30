@@ -7,15 +7,19 @@ Vorbild für Hosting und Repo-Aufbau: `~/sek1-mathe` (sek1-mathe.begreifbar.ch).
 
 ## Projektstruktur (flach, alles in der Wurzel)
 
-- `index.html` (Block 1) und `index2.html` (Block 2): Übersicht und Gesamtquiz je Block.
-- Kapitelseiten `1-1 … 1-3.html`, `2-1 … 2-3.html`; Übungsaufgaben `aufgaben-11 … aufgaben-23.html`
-  (öffnen in neuem Tab).
+- `index.html` (Block 1), `index2.html`, `index3.html`, `index4.html`: Übersicht und Gesamtquiz je Block.
+- Kapitelseiten `1-1 … 1-3.html`, `2-1 … 2-3.html`, `3-1 … 3-3.html`, `4-1 … 4-4.html`; Übungsaufgaben
+  `aufgaben-11 … aufgaben-44.html` (öffnen in neuem Tab). Block 3 und 4 (30.11.2026) nach
+  `~/Mathe-Lehrplan_EA_3Semester_rot.pdf`; freiwillige Lehrplanteile tragen die Marke `.frw`.
 - **Einzige Quelle der Blöcke und Kapitel ist `BLOCKS` in `nav.js`** (obere Leiste, Kapitelmenü).
   Kapitel ohne Seite (`p:null`) erscheinen als «in Vorbereitung». Neues Kapitel = Seite anlegen
   und dort eintragen.
 - `common.css`, `common.js` (Geometrie-Helfer, SVG-Figuren, Quiz-Gerüst `QZ`), `quiz-<kapitel>.js`
   (Quizfragen je Kapitel), dazu kapitelspezifische Skripte (`2-1.js`, `2-2.js`, `2-3.js`, `alg.js`,
-  `b2.js`, `kon.js`, `rat.js`).
+  `b2.js`, `kon.js`, `rat.js`). Block 3 und 4: je Kapitel `3-1.js … 4-4.js`, gemeinsame Helfer in `b3.js`
+  (nach `common.js` und `b2.js` laden): `stepper` (Beispiel-Auswahl mit Schrittfolge), `axes`/`gLine`/`gCurve`
+  (Koordinatensystem), `numCheck`/`checkPair` (Trainer), `blockMap` (Begriffsnetz der Blockübersicht).
+  Kapitelfarben über die Body-Klassen `b3a b3t b3g b4a b4t b4g b4k` in `common.css`.
 - **Kopfleiste** (`.blocknav` → `header.site-hdr`, gebaut von `nav.js`) mit Massen, Schrift und Farben
   von sek1-mathe (`.site-hdr`, 54 px, Serif-Logo «IDM EA Mathematik»): ein Menü «Unterrichtsblöcke ▾»
   (gruppiert nach `BLOCKS`), Trennstrich, «Über ▾» mit Reitern Autor/Lizenz (`UEBER_AUTOR`,

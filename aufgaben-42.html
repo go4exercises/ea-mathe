@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aufgaben 4.2 Kombinatorik – Unterrichtsblock 4</title>
+<link rel="stylesheet" href="schriften.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="b4t">
+<div class="blocknav"><div class="in"><a href="index.html">Block 1</a><a href="index2.html">Block 2</a><a href="index3.html">Block 3</a><a href="index4.html">Block 4</a></div></div>
+
+<header class="kopf">
+  <div class="kopf-in">
+    <div class="crumb">IDM EA Mathematik · Unterrichtsblock 4 · Übungsaufgaben</div>
+    <h1>Aufgaben zu 4.2 Einfache kombinatorische Probleme</h1>
+    <p class="lead">Löse die Aufgaben zuerst selbst im Heft. Überlege bei jeder Aufgabe: Spielt die Reihenfolge eine Rolle? Darf sich etwas wiederholen? ★ Grundlagen · ★★ Vertiefung · ★★★ anspruchsvoll</p>
+  </div>
+</header>
+<nav class="top"><div class="in"><a href="#produkt">1 Produktregel</a><a href="#anordnen">2 Anordnen</a><a href="#auswahl">3 Auswählen</a><a href="#terme">4 Terme und Gleichungen</a><a href="4-2.html">← zum Kapitel</a></div></nav>
+<main>
+<div class="toolbar"><button class="btn" onclick="document.querySelectorAll('details.lsg').forEach(d=>d.open=true)">alle Lösungen aufklappen</button><button class="btn" onclick="document.querySelectorAll('details.lsg').forEach(d=>d.open=false)">alle zuklappen</button><span class="hint" style="margin:0">Zum Drucken: Ctrl+P bzw. ⌘P. Zugeklappte Lösungen werden nicht gedruckt.</span></div>
+<section id="produkt"><h2><span class="nr">1</span>Produktregel und Baumdiagramm</h2>
+<div class="aufg"><h4>Aufgabe 1.1 <span class="st">★</span></h4>
+<p>Lea hat 4 T-Shirts, 3 Hosen und 2 Paar Schuhe. Wie viele verschiedene Outfits kann sie zusammenstellen?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(4\cdot3\cdot2=24\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 1.2 <span class="st">★</span></h4>
+<p>Eine Münze wird a) zweimal, b) dreimal geworfen. Zeichne ein Baumdiagramm und schreibe alle Ergebnisse auf (K: Kopf, Z: Zahl).</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(2\cdot2=4\): KK, KZ, ZK, ZZ<br>b) \(2^3=8\): KKK, KKZ, KZK, KZZ, ZKK, ZKZ, ZZK, ZZZ</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 1.3 <span class="st">★★</span></h4>
+<p>Zwei verschiedenfarbige Würfel werden geworfen. a) Wie viele Ergebnisse gibt es? b) Bei wie vielen ist die Augensumme 7? c) Bei wie vielen zeigen beide Würfel dieselbe Zahl?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(6\cdot6=36\) &nbsp; b) 6 Ergebnisse: (1 | 6), (2 | 5), (3 | 4), (4 | 3), (5 | 2), (6 | 1) &nbsp; c) 6 Ergebnisse: (1 | 1) bis (6 | 6)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 1.4 <span class="st">★★</span></h4>
+<p>Von A nach B führen 3 Wege, von B nach C führen 4 Wege. a) Wie viele Wege führen von A über B nach C? b) Wie viele Möglichkeiten gibt es für die Hin- und Rückreise? c) Wie viele, wenn man auf der Rückreise keinen Wegabschnitt der Hinreise benutzen will?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(3\cdot4=12\) &nbsp; b) \(12\cdot12=144\) &nbsp; c) Hinweg 12, Rückweg \(3\cdot2=6\): \(12\cdot6=72\)</p>
+</details></div>
+</section>
+<section id="anordnen"><h2><span class="nr">2</span>Anordnen</h2>
+<div class="aufg"><h4>Aufgabe 2.1 <span class="st">★</span></h4>
+<p>a) Auf wie viele Arten lassen sich 4 verschiedene Bücher nebeneinander stellen? b) Auf wie viele Arten können sich 6 Personen in einer Reihe aufstellen?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(4!=24\) &nbsp; b) \(6!=720\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 2.2 <span class="st">★★</span></h4>
+<p>Berechne ohne Taschenrechner: a) \(5!\) &nbsp; b) \(\dfrac{7!}{5!}\) &nbsp; c) \(\dfrac{10!}{8!}\) &nbsp; d) \(\dfrac{6!}{3!\cdot3!}\)</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(120\) &nbsp; b) \(7\cdot6=42\) &nbsp; c) \(10\cdot9=90\) &nbsp; d) \(\dfrac{6\cdot5\cdot4}{3\cdot2\cdot1}=20\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 2.3 <span class="st">★★</span></h4>
+<p>Wie viele verschiedene Anordnungen der Buchstaben gibt es? a) LIEBE &nbsp; b) ANNA &nbsp; c) MATHE</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(\dfrac{5!}{2!}=60\) (zwei E) &nbsp; b) \(\dfrac{4!}{2!\cdot2!}=6\) &nbsp; c) \(5!=120\) (alle verschieden)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 2.4 <span class="st">★★</span></h4>
+<p>5 Personen stellen sich für ein Foto in eine Reihe. a) Wie viele Aufstellungen gibt es? b) Wie viele, wenn zwei bestimmte Personen nebeneinander stehen wollen?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(5!=120\) &nbsp; b) Die beiden als Block: \(4!\cdot2=48\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 2.5 <span class="st">★★★</span></h4>
+<p>8 Läufer bestreiten einen Final. a) Wie viele verschiedene Ranglisten sind möglich? b) Wie viele Möglichkeiten gibt es für das Podest (Plätze 1 bis 3)?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(8!=40\,320\) &nbsp; b) \(8\cdot7\cdot6=336\)</p>
+</details></div>
+</section>
+<section id="auswahl"><h2><span class="nr">3</span>Auswählen</h2>
+<div class="aufg"><h4>Aufgabe 3.1 <span class="st">★</span></h4>
+<p>Wie viele vierstellige PIN-Codes gibt es a) insgesamt, b) mit lauter verschiedenen Ziffern?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(10^4=10\,000\) &nbsp; b) \(10\cdot9\cdot8\cdot7=5040\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.2 <span class="st">★★</span></h4>
+<p>Eine Mannschaft hat 10 Spieler. a) Wie viele Möglichkeiten gibt es, Captain und Vize-Captain zu bestimmen? b) Wie viele Möglichkeiten, zwei Spieler für die Dopingkontrolle auszulosen?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) Zwei verschiedene Ämter, Reihenfolge wichtig: \(10\cdot9=90\) &nbsp; b) Reihenfolge egal: \(\dfrac{10\cdot9}{2}=45\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.3 <span class="st">★★</span></h4>
+<p>Aus den Ziffern 1, 2, 3, 4, 5 werden dreistellige Zahlen gebildet. Wie viele gibt es, a) wenn Ziffern mehrfach vorkommen dürfen, b) wenn jede Ziffer höchstens einmal vorkommt, c) wie b), aber die Zahl soll gerade sein?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(5^3=125\) &nbsp; b) \(5\cdot4\cdot3=60\) &nbsp; c) Zuerst die letzte Ziffer (2 oder 4), dann die übrigen: \(2\cdot4\cdot3=24\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.4 <span class="st">★★</span></h4>
+<p>Ein Veloschloss hat 4 Rädchen mit je den Ziffern 0 bis 9. Wie lange dauert es höchstens, alle Codes durchzuprobieren, wenn ein Versuch 3 Sekunden braucht?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(10^4=10\,000\) Codes, \(30\,000\text{ s}=500\text{ min}=8\text{ h }20\text{ min}\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.5 <span class="st">★★</span></h4>
+<p>Beim Zahlenlotto werden 6 aus 42 Zahlen angekreuzt. Wie viele verschiedene Tipps gibt es?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Reihenfolge egal: \(\dfrac{42\cdot41\cdot40\cdot39\cdot38\cdot37}{6!}=5\,245\,786\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.6 <span class="st">★★★</span></h4>
+<p>Aus 6 Frauen und 4 Männern soll ein Viererteam mit 2 Frauen und 2 Männern gebildet werden. Wie viele Teams sind möglich?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Frauen: \(\dfrac{6\cdot5}{2}=15\). Männer: \(\dfrac{4\cdot3}{2}=6\). Produktregel: \(15\cdot6=90\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.7 <span class="st">★★★</span></h4>
+<p>Ein Kontrollschild besteht aus 2 Buchstaben (26 mögliche) und einer dreistelligen Nummer von 000 bis 999. Wie viele Schilder sind möglich?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(26^2\cdot10^3=676\cdot1000=676\,000\)</p>
+</details></div>
+</section>
+<section id="terme"><h2><span class="nr">4</span>Terme und Gleichungen</h2>
+<div class="aufg"><h4>Aufgabe 4.1 <span class="st">★★</span></h4>
+<p>Jede Person gibt jeder anderen einmal die Hand. a) Wie viele Händedrücke sind es bei 6 Personen? b) Stelle einen Term für \(n\) Personen auf. c) Es sind 45 Händedrücke. Wie viele Personen sind es?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(\dfrac{6\cdot5}{2}=15\) &nbsp; b) \(\dfrac{n(n-1)}{2}\) &nbsp; c) \(n(n-1)=90=10\cdot9\), also \(n=10\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.2 <span class="st">★★</span></h4>
+<p>In einer Liga spielt jede Mannschaft gegen jede andere ein Hin- und ein Rückspiel. a) Wie viele Spiele gibt es bei 10 Mannschaften? b) In einer Saison finden 182 Spiele statt. Wie viele Mannschaften spielen mit?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Term: \(n(n-1)\). a) \(10\cdot9=90\) &nbsp; b) \(n(n-1)=182=14\cdot13\), also \(n=14\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.3 <span class="st">★★</span></h4>
+<p>Ein Restaurant bietet 4 Vorspeisen, \(x\) Hauptgänge und 3 Desserts an. a) Stelle einen Term für die Anzahl der Menüs auf. b) Es gibt 84 verschiedene Menüs. Berechne \(x\).</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(4\cdot x\cdot3=12x\) &nbsp; b) \(12x=84\Rightarrow x=7\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.4 <span class="st">★★</span></h4>
+<p>Die Anzahl Diagonalen eines \(n\)-Ecks ist \(\dfrac{n(n-3)}{2}\). a) Wie viele Diagonalen hat ein Sechseck, wie viele ein Zwölfeck? b) Welches Vieleck hat 27 Diagonalen?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(\dfrac{6\cdot3}{2}=9\) und \(\dfrac{12\cdot9}{2}=54\) &nbsp; b) \(n(n-3)=54=9\cdot6\), also das Neuneck</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.5 <span class="st">★★★</span></h4>
+<p>Ein Passwort besteht aus \(k\) Kleinbuchstaben (26 mögliche). a) Stelle einen Term für die Anzahl der Passwörter auf. b) Wie lang muss das Passwort mindestens sein, damit es über 10 Millionen Möglichkeiten gibt?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(26^k\) &nbsp; b) \(26^4=456\,976\) reicht nicht, \(26^5=11\,881\,376\) reicht: mindestens 5 Buchstaben.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.6 <span class="st">★★★</span></h4>
+<p>Auf einem Kreis liegen \(n\) Punkte. a) Wie viele Verbindungsstrecken gibt es? b) Wie viele Dreiecke mit Ecken in diesen Punkten? c) Berechne beides für \(n=7\).</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) 2 aus \(n\) auswählen: \(\dfrac{n(n-1)}{2}\) &nbsp; b) 3 aus \(n\) auswählen: \(\dfrac{n(n-1)(n-2)}{6}\)<br>c) \(\dfrac{7\cdot6}{2}=21\) Strecken und \(\dfrac{7\cdot6\cdot5}{6}=35\) Dreiecke</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.7 <span class="st">★★★</span></h4>
+<p>An einem Fest stösst jede Person mit jeder anderen einmal an. Die Gläser klingen 66-mal. Wie viele Personen feiern?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(\dfrac{n(n-1)}{2}=66\Rightarrow n(n-1)=132=12\cdot11\), also 12 Personen.</p>
+</details></div>
+</section>
+</main>
+<footer><span>Raphael Arnold Kohler</span><span>IDM EA Mathematik · Übungsaufgaben 4.2</span></footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 Ungleichungen, Gleichungssysteme – Unterrichtsblock 3</title>
+<link rel="stylesheet" href="schriften.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="b3t">
+<div class="blocknav"><div class="in"><a href="index.html">Block 1</a><a href="index2.html">Block 2</a><a href="index3.html">Block 3</a><a href="index4.html">Block 4</a></div></div>
+
+<header class="kopf">
+  <div class="kopf-in">
+    <div class="crumb">IDM EA Mathematik · Unterrichtsblock 3 · 3.2 Ungleichungen, Gleichungssysteme</div>
+    <h1>Ungleichungen und Gleichungssysteme</h1>
+    <p class="lead">Ungleichungen löst du fast wie die linearen Gleichungen aus <a href="2-2.html#linear">2.2</a>, mit einer einzigen neuen Regel. Bei Gleichungssystemen suchst du zwei Unbekannte, die zwei Gleichungen gleichzeitig erfüllen: grafisch als Schnittpunkt zweier Geraden oder rechnerisch mit drei Verfahren.</p>
+  </div>
+</header>
+<nav class="top"><div class="in"><a href="#ungl">1 Ungleichungen</a><a href="#grafisch">2 Grafische Lösung</a><a href="#verfahren">3 Rechnerische Verfahren</a><a href="#text">4 Textaufgaben</a><a href="#training">5 Trainer</a><a href="#quiz">6 Quiz</a></div></nav>
+<div class="register">Ungleichungen, Systeme</div>
+<main>
+
+<div class="kasten">
+  <h3>Das Wichtigste in drei Sätzen</h3>
+  <div class="inhalt voll">
+    <p style="margin:0">1. <b>Ungleichung:</b> Umformen wie bei Gleichungen, aber beim Multiplizieren oder Dividieren mit einer <b>negativen</b> Zahl dreht sich das Ungleichheitszeichen um. &nbsp; 2. <b>Gleichungssystem:</b> Die Lösung ist ein <b>Zahlenpaar</b> \((x\,|\,y)\), das beide Gleichungen erfüllt, grafisch der Schnittpunkt der beiden Geraden. &nbsp; 3. <b>Rechnerisch:</b> Eine Unbekannte beseitigen (gleichsetzen, einsetzen oder addieren), dann bleibt eine Gleichung mit einer Unbekannten.</p>
+  </div>
+</div>
+
+<!-- ================= 1 UNGLEICHUNGEN ================= -->
+<section id="ungl">
+<h2><span class="nr">1</span>Ungleichungen ersten Grades</h2>
+<div class="kasten">
+  <h3>Die Lösung ist kein Punkt, sondern ein Bereich auf dem Zahlenstrahl</h3>
+  <div class="inhalt">
+    <div class="fig" id="f1">
+      <div class="ctrl"><button class="btn on" data-r="&lt;">x &lt; a</button><button class="btn" data-r="≤">x ≤ a</button><button class="btn" data-r="&gt;">x &gt; a</button><button class="btn" data-r="≥">x ≥ a</button></div>
+      <div class="kv"><label>\(a\) = <input type="range" id="u1a" min="-6" max="6" step="0.5" value="2"></label></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Ungleichheitszeichen:</b> \(&lt;\) kleiner als, \(\le\) kleiner oder gleich, \(&gt;\) grösser als, \(\ge\) grösser oder gleich. Die Spitze zeigt immer zur kleineren Zahl.</p>
+      <p class="def"><b>Lösungsmenge:</b> Eine Ungleichung hat meist unendlich viele Lösungen. Auf dem Zahlenstrahl ist das ein Strahl.<br>Leerer Kreis: Der Randwert gehört <b>nicht</b> dazu (\(&lt;\), \(&gt;\)).<br>Voller Kreis: Der Randwert gehört dazu (\(\le\), \(\ge\)).</p>
+      <div class="live"><span class="k">Lösungsmenge</span><span id="r1">–</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Warum dreht sich das Zeichen? Beide Seiten mit einer Zahl verändern</h3>
+  <div class="inhalt">
+    <div class="fig" id="f2">
+      <div class="ctrl"><button class="btn play" data-o="p3">+ 3</button><button class="btn play" data-o="m2">· 2</button><button class="btn play" data-o="n1">· (−1)</button><button class="btn play" data-o="n2">· (−2)</button><button class="btn" data-o="0">zurück</button></div>
+    </div>
+    <div class="txt">
+      <p>Ausgangslage: \(1&lt;3\). Die blaue Zahl liegt links von der orangen. Verändere beide Seiten gleich und beobachte, ob die Reihenfolge bleibt.</p>
+      <p class="def"><b>Erlaubt ohne Änderung des Zeichens:</b> auf beiden Seiten dieselbe Zahl addieren oder subtrahieren; beide Seiten mit derselben <b>positiven</b> Zahl multiplizieren oder dividieren.</p>
+      <p class="def" style="border-left-color:#e9b3ae"><b>Achtung:</b> Multipliziert oder dividiert man beide Seiten mit einer <b>negativen</b> Zahl, werden die Zahlen am Nullpunkt gespiegelt. Die Reihenfolge kehrt sich um: Das Ungleichheitszeichen muss <b>umgedreht</b> werden.</p>
+      <div class="live"><span class="k">Jetzt gilt</span><span id="r2">–</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Ungleichungen Schritt für Schritt lösen</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="u3sel"></select><button class="btn play" id="u3step">Schritt ›</button><button class="btn" id="u3all">alle Schritte</button></div>
+      <div class="term steps-k" id="u3" style="text-align:left;font-size:20px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Vorgehen:</b> 1. Klammern auflösen, Brüche mit dem Hauptnenner wegschaffen. 2. \(x\)-Terme auf eine Seite, Zahlen auf die andere. 3. Durch die Zahl vor \(x\) dividieren. Ist sie <b>negativ</b>: Zeichen umdrehen. 4. Lösungsmenge angeben.</p>
+      <p class="def"><b>Schreibweise:</b> \(\mathbb{L}=\{x\in\mathbb{R}\mid x&lt;4\}\), gelesen: «alle reellen Zahlen \(x\), für die gilt: \(x\) kleiner als 4».</p>
+      <p class="hint">Probe: Setze eine Zahl aus der Lösungsmenge ein (die Ungleichung muss stimmen) und eine Zahl ausserhalb (sie muss falsch werden).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-32.html#ungl" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 2 GRAFISCH ================= -->
+<section id="grafisch">
+<h2><span class="nr">2</span>Gleichungssysteme grafisch lösen</h2>
+<div class="kasten">
+  <h3>Zwei Gleichungen, zwei Geraden, ein Schnittpunkt</h3>
+  <div class="inhalt">
+    <div class="fig" id="f4">
+      <div class="ctrl"><button class="btn" data-p="1">ein Schnittpunkt</button><button class="btn" data-p="2">parallel</button><button class="btn" data-p="3">identisch</button></div>
+      <div class="kv"><label style="color:#2f78a8">\(m_1\) <input type="range" id="g4m1" min="-3" max="3" step="0.5" value="1"></label><label style="color:#2f78a8">\(q_1\) <input type="range" id="g4q1" min="-5" max="5" step="0.5" value="-1"></label></div>
+      <div class="kv"><label style="color:#a65b12">\(m_2\) <input type="range" id="g4m2" min="-3" max="3" step="0.5" value="-0.5"></label><label style="color:#a65b12">\(q_2\) <input type="range" id="g4q2" min="-5" max="5" step="0.5" value="2"></label></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Lineares Gleichungssystem:</b> zwei Gleichungen ersten Grades mit zwei Unbekannten \(x\) und \(y\). Gesucht sind alle Zahlenpaare \((x\,|\,y)\), die <b>beide</b> Gleichungen erfüllen.</p>
+      <p class="def"><b>Grafische Lösung:</b> 1. Beide Gleichungen nach \(y\) auflösen: \(y=mx+q\). 2. Beide Geraden ins gleiche Koordinatensystem zeichnen (\(q\): Schnitt mit der \(y\)-Achse, \(m\): Steigung). 3. Den Schnittpunkt ablesen. Seine Koordinaten sind die Lösung.</p>
+      <div class="live"><span class="k">System und Lösung</span><span id="r4">–</span></div>
+      <p class="def"><b>Drei Fälle:</b> verschiedene Steigungen: genau <b>eine</b> Lösung. Gleiche Steigung, verschiedene \(q\): parallele Geraden, <b>keine</b> Lösung. Gleiche Steigung und gleiches \(q\): dieselbe Gerade, <b>unendlich viele</b> Lösungen.</p>
+      <p class="hint">Geraden und ihre Gleichungen sind das Thema von <a href="4-1.html">4.1 Lineare Funktionen</a>. Die Ablesung ist nur so genau wie die Zeichnung, darum rechnet man meistens.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-32.html#grafisch" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 3 VERFAHREN ================= -->
+<section id="verfahren">
+<h2><span class="nr">3</span>Rechnerische Lösungsverfahren</h2>
+<div class="kasten">
+  <h3>Gleichsetzen, einsetzen, addieren</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="v5sel"></select><button class="btn play" id="v5step">Schritt ›</button><button class="btn" id="v5all">alle Schritte</button></div>
+      <div class="term steps-k" id="v5" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p>Alle drei Verfahren haben dasselbe Ziel: aus zwei Gleichungen mit zwei Unbekannten <b>eine</b> Gleichung mit <b>einer</b> Unbekannten machen.</p>
+      <p class="def"><b>Gleichsetzungsverfahren:</b> Beide Gleichungen nach derselben Unbekannten auflösen und die rechten Seiten gleichsetzen. Günstig, wenn beide Gleichungen schon die Form \(y=\ldots\) haben.</p>
+      <p class="def"><b>Einsetzungsverfahren:</b> Eine Gleichung nach einer Unbekannten auflösen und diesen Term in die andere Gleichung einsetzen. Klammer nicht vergessen!</p>
+      <p class="def"><b>Additionsverfahren:</b> Die Gleichungen so multiplizieren, dass eine Unbekannte in beiden Gleichungen <b>entgegengesetzte</b> Koeffizienten hat. Beim Addieren der Gleichungen fällt sie weg.</p>
+      <p class="def"><b>Am Schluss:</b> Die gefundene Zahl in eine der Gleichungen einsetzen, die zweite Unbekannte berechnen, Probe in <b>beiden</b> Gleichungen, Lösungsmenge \(\mathbb{L}=\{(x\,|\,y)\}\) angeben.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-32.html#verfahren" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 4 TEXT ================= -->
+<section id="text">
+<h2><span class="nr">4</span>Textaufgaben</h2>
+<div class="kasten">
+  <h3>Zwei Unbekannte, zwei Bedingungen</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="t6sel"></select><button class="btn play" id="t6step">Schritt ›</button><button class="btn" id="t6all">alle Schritte</button></div>
+      <p id="t6q" style="margin:10px 0 0"></p>
+      <div class="term steps-k" id="t6" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Vorgehen:</b> 1. Unbekannte festlegen und <b>aufschreiben</b>, was \(x\) und \(y\) bedeuten. 2. Jede Bedingung des Textes in eine Gleichung übersetzen. 3. System lösen. 4. Antwortsatz schreiben und am <b>Text</b> prüfen.</p>
+      <p class="def">Für zwei Unbekannte braucht es <b>zwei</b> voneinander unabhängige Bedingungen.</p>
+      <p class="hint">Bei Wörtern wie «höchstens», «mindestens», «mehr als», «günstiger als» entsteht eine Ungleichung statt einer Gleichung.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-32.html#text" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<section id="training">
+<h2><span class="nr">5</span>Trainer</h2>
+<div class="kasten">
+  <h3>Unbegrenzt viele Aufgaben mit Lösungsweg</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 12px"><select class="sel" id="ttyp"></select><button class="btn play" id="tneu">Neue Aufgabe</button><span class="score" id="tscore"></span></div>
+    <p class="sans" style="font-weight:700;color:var(--kopf-d);margin:0 0 4px" id="ttitel"></p>
+    <div id="tq" class="trainer-q"></div>
+    <div class="antwort"><span id="tziel"></span><input id="tin" class="inp w" autocomplete="off" style="width:260px;max-width:100%"><button class="btn" id="tcheck">Prüfen</button><button class="btn" id="tsol">Lösungsweg</button></div>
+    <div class="fb" id="tfb"></div>
+    <div class="loesung" id="tl"></div>
+    <p class="hint">Eingabe Ungleichung: <code>x&lt;4</code>, <code>x&gt;=-3</code> (für ≤ und ≥ schreibst du <code>&lt;=</code> und <code>&gt;=</code>). Eingabe Zahlenpaar: zuerst \(x\), dann \(y\), getrennt mit Strichpunkt, z. B. <code>2; -1</code>.</p>
+  </div>
+</div>
+</section>
+<section id="quiz">
+<h2><span class="nr">6</span>Quiz</h2>
+<div class="kasten">
+  <h3>Quiz zu allen Bereichen von 3.2</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 4px"><select class="sel" id="qarea"></select>
+      <select class="sel" id="qn"><option value="5">5 Fragen</option><option value="10" selected>10 Fragen</option><option value="15">15 Fragen</option><option value="20">20 Fragen</option></select>
+      <button class="btn play" id="qneu">Neue Runde</button><span class="score" id="qstat" style="margin-left:auto"></span></div>
+    <div class="bar"><div id="qbar" style="width:0"></div></div>
+    <div class="uebung">
+      <div><div class="ctrl" id="qsk" style="margin:0 0 6px"></div><div class="qbox" id="qbox"></div><p class="hint" id="qhint"></p></div>
+      <div><p class="qtopic" id="qtop"></p><div id="qq"></div><div class="opts" id="qo"></div><div id="qfb"></div><div class="ctrl"><button class="btn" id="qnext" hidden>Nächste Frage ›</button></div></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<footer><span>Raphael Arnold Kohler</span><span>IDM EA Mathematik · Lehrplan 3.2 Ungleichungen, Gleichungssysteme</span></footer>
+
+<script src="common.js"></script>
+<script src="b2.js"></script>
+<script src="b3.js"></script>
+<script src="quiz-32.js"></script>
+<script src="3-2.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

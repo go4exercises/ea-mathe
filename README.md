@@ -4,7 +4,9 @@ Unterrichtsmaterial Mathematik (IDM EA Mathematik) — https://ea-mathe.begreifb
 
 Unterrichtsblöcke mit Kapitelseiten (Erklärungen, interaktive Figuren, Quiz) und Übungsaufgaben:
 Block 1 (`index.html`): Grundoperationen, Algebra, Geometrie · Block 2 (`index2.html`):
-Bruchterme, Gleichungen, Geometrie. Blöcke 3 und 4 sind in Vorbereitung.
+Bruchterme, Gleichungen, Geometrie · Block 3 (`index3.html`): Potenzen, Ungleichungen und
+Gleichungssysteme, Geometrie: Berechnungen · Block 4 (`index4.html`): Lineare Funktionen, Kombinatorik,
+Ähnlichkeit, Körperberechnungen.
 
 Statische Website (HTML/CSS/JS, GitHub Pages), ohne Drittanbieter: Schriften und MathJax liegen im Repo.
 Arbeitsanleitung: `CLAUDE.md`.

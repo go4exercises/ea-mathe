@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.3 Geometrie: Ähnlichkeit – Unterrichtsblock 4</title>
+<link rel="stylesheet" href="schriften.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="b4g">
+<div class="blocknav"><div class="in"><a href="index.html">Block 1</a><a href="index2.html">Block 2</a><a href="index3.html">Block 3</a><a href="index4.html">Block 4</a></div></div>
+
+<header class="kopf">
+  <div class="kopf-in">
+    <div class="crumb">IDM EA Mathematik · Unterrichtsblock 4 · 4.3 Geometrie: Ähnlichkeit</div>
+    <h1>Ähnlichkeit: zentrische Streckung und Strahlensätze</h1>
+    <p class="lead">Ähnliche Figuren haben die gleiche Form, aber nicht die gleiche Grösse: wie ein Foto und seine Vergrösserung oder eine Landschaft und ihre Karte. Die zentrische Streckung erzeugt ähnliche Figuren, die Strahlensätze machen daraus Rechnungen. Damit bestimmst du Höhen und Distanzen, die du nicht direkt messen kannst.</p>
+  </div>
+</header>
+<nav class="top"><div class="in"><a href="#streckung">1 Zentrische Streckung</a><a href="#aehnlich">2 Ähnliche Figuren</a><a href="#strahlen">3 Strahlensätze</a><a href="#anwend">4 Anwendungen</a><a href="#training">5 Trainer</a><a href="#quiz">6 Quiz</a></div></nav>
+<div class="register">Ähnlichkeit</div>
+<main>
+
+<div class="kasten">
+  <h3>Das Wichtigste in drei Sätzen</h3>
+  <div class="inhalt voll">
+    <p style="margin:0">1. <b>Zentrische Streckung</b> mit Zentrum \(Z\) und Faktor \(k\): Alle Längen werden mit \(k\) multipliziert, alle Winkel bleiben gleich, Flächen wachsen mit \(k^2\). &nbsp; 2. <b>Ähnliche Figuren</b> stimmen in allen Winkeln und in allen Seitenverhältnissen überein. &nbsp; 3. <b>Strahlensätze:</b> Schneiden zwei Parallelen zwei Strahlen mit gemeinsamem Anfangspunkt, dann stehen entsprechende Strecken im gleichen Verhältnis.</p>
+  </div>
+</div>
+
+<!-- ================= 1 STRECKUNG ================= -->
+<section id="streckung">
+<h2><span class="nr">1</span>Die zentrische Streckung</h2>
+<div class="kasten">
+  <h3>Vom Zentrum aus wird jeder Abstand mit \(k\) multipliziert</h3>
+  <div class="inhalt">
+    <div class="fig" id="f1">
+      <div class="kv"><label>Streckfaktor \(k\) = <input type="range" id="s1k" min="-2" max="3" step="0.25" value="2"></label><button class="btn play" id="s1play">▶ von 1 bis k strecken</button></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Konstruktion des Bildpunkts \(P'\):</b> 1. Strahl von \(Z\) durch \(P\) zeichnen. 2. Die Strecke \(\overline{ZP}\) mit \(k\) multiplizieren und von \(Z\) aus abtragen: \(\overline{ZP'}=k\cdot\overline{ZP}\).</p>
+      <p class="def"><b>Eigenschaften:</b> Jede Bildstrecke ist \(|k|\)-mal so lang wie die Originalstrecke und <b>parallel</b> zu ihr. Alle <b>Winkel</b> bleiben gleich gross. Die Fläche wird mit \(k^2\) multipliziert.</p>
+      <div class="live"><span class="k">Messwerte (Z und die Ecken lassen sich ziehen)</span><span id="r1">–</span></div>
+      <p class="def">\(|k|&gt;1\): Vergrösserung. &nbsp; \(|k|&lt;1\): Verkleinerung. &nbsp; \(k=1\): Bild = Original.<br>\(k&lt;0\): Das Bild liegt auf der anderen Seite von \(Z\) und steht «auf dem Kopf».</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-43.html#streckung" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 2 ÄHNLICH ================= -->
+<section id="aehnlich">
+<h2><span class="nr">2</span>Ähnliche Figuren</h2>
+<div class="kasten">
+  <h3>Gleiche Form, anderer Massstab</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="a2sel"></select><button class="btn play" id="a2step">Schritt ›</button><button class="btn" id="a2all">alle Schritte</button></div>
+      <p id="a2q" style="margin:10px 0 0"></p>
+      <div class="term steps-k" id="a2" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Ähnlich</b> (Zeichen \(\sim\)) heissen zwei Figuren, wenn die eine durch Vergrössern oder Verkleinern (und Verschieben, Drehen, Spiegeln) aus der anderen entsteht.</p>
+      <p class="def"><b>In ähnlichen Figuren gilt:</b> Entsprechende Winkel sind gleich gross. Entsprechende Seiten haben alle dasselbe Verhältnis, den <b>Ähnlichkeitsfaktor</b> \[k=\dfrac{a'}{a}=\dfrac{b'}{b}=\dfrac{c'}{c}\]</p>
+      <p class="def"><b>Dreiecke</b> sind schon ähnlich, wenn sie in <b>zwei Winkeln</b> übereinstimmen (der dritte ist dann auch gleich), oder wenn alle drei Seitenverhältnisse gleich sind.</p>
+      <p class="def"><b>Längen, Flächen, Volumen:</b> Längen mal \(k\), Flächen mal \(k^2\), Volumen mal \(k^3\).</p>
+      <p class="hint"><b>Massstab</b> 1 : 25 000 bedeutet \(k=\dfrac{1}{25\,000}\): 1 cm auf der Karte sind 25 000 cm = 250 m in der Natur.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-43.html#aehnlich" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 3 STRAHLENSÄTZE ================= -->
+<section id="strahlen">
+<h2><span class="nr">3</span>Die Strahlensätze</h2>
+<div class="kasten">
+  <h3>Zwei Strahlen, zwei Parallelen</h3>
+  <div class="inhalt">
+    <div class="fig" id="f3">
+      <div class="kv"><label>zweite Parallele verschieben: <input type="range" id="t3t" min="-1.5" max="2.6" step="0.05" value="1.8"></label></div>
+    </div>
+    <div class="txt">
+      <p>Zwei Strahlen mit dem gemeinsamen Anfangspunkt \(Z\) werden von zwei <b>parallelen</b> Geraden geschnitten. Die kleine Figur \(ZAB\) wird durch eine zentrische Streckung auf die grosse Figur \(ZA'B'\) abgebildet.</p>
+      <p class="def"><b>1. Strahlensatz</b> (nur Strecken auf den Strahlen): \[\dfrac{\overline{ZA'}}{\overline{ZA}}=\dfrac{\overline{ZB'}}{\overline{ZB}}\]</p>
+      <p class="def"><b>2. Strahlensatz</b> (mit den Parallelstrecken): \[\dfrac{\overline{A'B'}}{\overline{AB}}=\dfrac{\overline{ZA'}}{\overline{ZA}}\] Die Strecken auf dem Strahl werden immer <b>von \(Z\) aus</b> gemessen.</p>
+      <div class="live"><span class="k">Messwerte (A und B lassen sich ziehen)</span><span id="r3">–</span></div>
+      <p class="hint">Schiebe die zweite Parallele auf die andere Seite von \(Z\): Die Sätze gelten auch für diese «X-Figur» (sich kreuzende Geraden).</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Rechnen mit den Strahlensätzen</h3>
+  <div class="inhalt">
+    <div class="fig" id="f4">
+      <div class="ctrl"><select class="sel" id="r4sel"></select><button class="btn play" id="r4step">Schritt ›</button><button class="btn" id="r4all">alle Schritte</button></div>
+      <div class="term steps-k" id="r4" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Vorgehen:</b> 1. Figur erkennen: Wo ist \(Z\)? Welche Geraden sind parallel? 2. Gesuchte Strecke mit \(x\) bezeichnen. 3. Verhältnisgleichung aufstellen: gesuchte Strecke im <b>Zähler</b>. 4. Nach \(x\) auflösen.</p>
+      <p class="def" style="border-left-color:#e9b3ae"><b>Häufigster Fehler:</b> Beim 2. Strahlensatz die Teilstrecke \(\overline{AA'}\) statt der ganzen Strecke \(\overline{ZA'}\) nehmen. Die Parallelstrecken verhalten sich wie die Abstände <b>von \(Z\)</b>.</p>
+      <p class="hint">Für die Abschnitte auf den Strahlen gilt zusätzlich \(\dfrac{\overline{AA'}}{\overline{ZA}}=\dfrac{\overline{BB'}}{\overline{ZB}}\).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-43.html#strahlen" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 4 ANWENDUNGEN ================= -->
+<section id="anwend">
+<h2><span class="nr">4</span>Anwendungen: messen, was man nicht erreichen kann</h2>
+<div class="kasten">
+  <h3>Höhen, Distanzen, Karten</h3>
+  <div class="inhalt">
+    <div class="fig" id="f5">
+      <div class="ctrl"><select class="sel" id="w5sel"></select><button class="btn play" id="w5step">Schritt ›</button><button class="btn" id="w5all">alle Schritte</button></div>
+      <p id="w5q" style="margin:10px 0 0"></p>
+      <div class="term steps-k" id="w5" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Schatten:</b> Die Sonnenstrahlen fallen parallel ein. Stab und Baum bilden mit ihren Schatten ähnliche rechtwinklige Dreiecke: \(\dfrac{\text{Höhe}}{\text{Schatten}}\) ist für beide gleich.</p>
+      <p class="def"><b>Peilen:</b> Auge, Daumen und Ziel liegen auf einem Strahl. Daumenbreite und Objektbreite sind die Parallelstrecken.</p>
+      <p class="def"><b>Karte und Plan:</b> Länge in der Natur = Länge auf der Karte mal Massstabszahl. Für Flächen gilt das <b>Quadrat</b> der Massstabszahl.</p>
+      <p class="hint">Immer zuerst eine Skizze mit allen bekannten Massen zeichnen und die ähnlichen Dreiecke farbig markieren. Auf gleiche Einheiten achten.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-43.html#anwend" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<section id="training">
+<h2><span class="nr">5</span>Trainer</h2>
+<div class="kasten">
+  <h3>Unbegrenzt viele Aufgaben mit Lösungsweg</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 12px"><select class="sel" id="ttyp"></select><button class="btn play" id="tneu">Neue Aufgabe</button><span class="score" id="tscore"></span></div>
+    <p class="sans" style="font-weight:700;color:var(--kopf-d);margin:0 0 4px" id="ttitel"></p>
+    <div id="tq" class="trainer-q"></div>
+    <div class="antwort"><span id="tziel"></span><input id="tin" class="inp w" autocomplete="off" style="width:260px;max-width:100%"><button class="btn" id="tcheck">Prüfen</button><button class="btn" id="tsol">Lösungsweg</button></div>
+    <div class="fb" id="tfb"></div>
+    <div class="loesung" id="tl"></div>
+    <p class="hint">Resultate als Dezimalzahl (höchstens zwei Stellen nach dem Punkt) oder als Bruch mit <code>/</code>. Einheiten kannst du weglassen.</p>
+  </div>
+</div>
+</section>
+<section id="quiz">
+<h2><span class="nr">6</span>Quiz</h2>
+<div class="kasten">
+  <h3>Quiz zu allen Bereichen von 4.3</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 4px"><select class="sel" id="qarea"></select>
+      <select class="sel" id="qn"><option value="5">5 Fragen</option><option value="10" selected>10 Fragen</option><option value="15">15 Fragen</option><option value="20">20 Fragen</option></select>
+      <button class="btn play" id="qneu">Neue Runde</button><span class="score" id="qstat" style="margin-left:auto"></span></div>
+    <div class="bar"><div id="qbar" style="width:0"></div></div>
+    <div class="uebung">
+      <div><div class="ctrl" id="qsk" style="margin:0 0 6px"></div><div class="qbox" id="qbox"></div><p class="hint" id="qhint"></p></div>
+      <div><p class="qtopic" id="qtop"></p><div id="qq"></div><div class="opts" id="qo"></div><div id="qfb"></div><div class="ctrl"><button class="btn" id="qnext" hidden>Nächste Frage ›</button></div></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<footer><span>Raphael Arnold Kohler</span><span>IDM EA Mathematik · Lehrplan 4.3 Geometrie: Ähnlichkeit</span></footer>
+
+<script src="common.js"></script>
+<script src="b2.js"></script>
+<script src="b3.js"></script>
+<script src="quiz-43.js"></script>
+<script src="4-3.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

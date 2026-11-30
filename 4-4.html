@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 Geometrie: Körperberechnungen – Unterrichtsblock 4</title>
+<link rel="stylesheet" href="schriften.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="b4k">
+<div class="blocknav"><div class="in"><a href="index.html">Block 1</a><a href="index2.html">Block 2</a><a href="index3.html">Block 3</a><a href="index4.html">Block 4</a></div></div>
+
+<header class="kopf">
+  <div class="kopf-in">
+    <div class="crumb">IDM EA Mathematik · Unterrichtsblock 4 · 4.4 Geometrie: Körperberechnungen</div>
+    <h1>Körperberechnungen: Volumen und Oberfläche</h1>
+    <p class="lead">Wie viel passt hinein, und wie viel Material braucht die Hülle? Für alle Körper mit gleichbleibendem Querschnitt gilt dieselbe Idee: Grundfläche mal Höhe. Spitze Körper fassen genau einen Drittel davon. Die Flächenformeln aus <a href="3-3.html#flaechen">3.3</a> und der Satz des Pythagoras liefern die fehlenden Stücke.</p>
+  </div>
+</header>
+<nav class="top"><div class="in"><a href="#quader">1 Quader, Würfel</a><a href="#prisma">2 Prisma, Zylinder</a><a href="#spitz">3 Pyramide, Kegel</a><a href="#kugel">4 Kugel</a><a href="#rechnen">5 Rechnen</a><a href="#training">6 Trainer</a><a href="#quiz">7 Quiz</a></div></nav>
+<div class="register">Körperberechnungen</div>
+<main>
+
+<div class="kasten">
+  <h3>Das Wichtigste in drei Sätzen</h3>
+  <div class="inhalt voll">
+    <p style="margin:0">1. <b>Prisma und Zylinder:</b> \(V=G\cdot h\) (Grundfläche mal Höhe). &nbsp; 2. <b>Pyramide und Kegel:</b> \(V=\dfrac13\,G\cdot h\), ein Drittel des Prismas oder Zylinders mit gleicher Grundfläche und Höhe. &nbsp; 3. <b>Oberfläche:</b> alle Begrenzungsflächen addieren, also Grundfläche(n) plus Mantel. Schräge Längen berechnest du mit dem Satz des Pythagoras.</p>
+  </div>
+</div>
+
+<!-- ================= 1 QUADER ================= -->
+<section id="quader">
+<h2><span class="nr">1</span>Quader und Würfel</h2>
+<div class="kasten">
+  <h3>Länge mal Breite mal Höhe</h3>
+  <div class="inhalt">
+    <div class="fig" id="f1">
+      <div class="kv"><label style="color:#2f78a8">\(a\) = <input type="range" id="q1a" min="1" max="9" step="0.5" value="6"></label><label style="color:#a65b12">\(b\) = <input type="range" id="q1b" min="1" max="6" step="0.5" value="4"></label><label style="color:#2f8f5f">\(c\) = <input type="range" id="q1c" min="1" max="6" step="0.5" value="3"></label><button class="btn" id="q1w">Würfel</button></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Volumen</b> (Rauminhalt): \(V=a\cdot b\cdot c\). Das ist Grundfläche \(a\cdot b\) mal Höhe \(c\): so viele Einheitswürfel passen hinein.</p>
+      <p class="def"><b>Oberfläche:</b> sechs Rechtecke, je zwei gleiche: \[O=2\,(ab+ac+bc)\]</p>
+      <p class="def"><b>Raumdiagonale:</b> \(d=\sqrt{a^2+b^2+c^2}\) (zweimal Pythagoras, siehe <a href="3-3.html#anwend">3.3</a>).</p>
+      <div class="live"><span class="k">Rechnung (Masse in cm)</span><span id="r1">–</span></div>
+      <p class="def"><b>Würfel</b> mit der Kante \(a\): \(V=a^3\), \(O=6a^2\), \(d=a\sqrt3\).</p>
+      <p class="hint">Einheiten: \(1\text{ dm}^3=1\text{ Liter}=1000\text{ cm}^3\), \(1\text{ m}^3=1000\text{ Liter}\), \(1\text{ cm}^3=1\text{ ml}\).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-44.html#quader" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 2 PRISMA / ZYLINDER ================= -->
+<section id="prisma">
+<h2><span class="nr">2</span>Prisma und Zylinder</h2>
+<div class="kasten">
+  <h3>Grundfläche mal Höhe, egal welche Form die Grundfläche hat</h3>
+  <div class="inhalt">
+    <div class="fig" id="f2">
+      <div class="ctrl"><button class="btn on" data-k="dp">Dreiecksprisma</button><button class="btn" data-k="zy">Zylinder</button></div>
+      <div class="kv"><label id="l2a"><span id="t2a">Kathete \(a\)</span> = <input type="range" id="p2a" min="1" max="6" step="0.5" value="4"></label><label id="l2b">Kathete \(b\) = <input type="range" id="p2b" min="1" max="6" step="0.5" value="3"></label><label>Höhe \(h\) = <input type="range" id="p2h" min="1" max="8" step="0.5" value="6"></label></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Prisma:</b> Grund- und Deckfläche sind deckungsgleiche, parallele Vielecke, die Seitenflächen sind Rechtecke. Der <b>Zylinder</b> ist das «Prisma» mit einem Kreis als Grundfläche.</p>
+      <p class="def"><b>Volumen:</b> \(V=G\cdot h\) &nbsp; Zylinder: \(V=\pi r^2\cdot h\)</p>
+      <p class="def"><b>Mantel</b> (alle Seitenflächen, abgewickelt ein Rechteck): \(M=u\cdot h\) mit dem Umfang \(u\) der Grundfläche. &nbsp; Zylinder: \(M=2\pi r\cdot h\)</p>
+      <p class="def"><b>Oberfläche:</b> \(O=2\,G+M\)</p>
+      <div class="live"><span class="k">Rechnung (Masse in cm)</span><span id="r2">–</span></div>
+      <p class="hint">Die Höhe \(h\) eines Prismas ist der Abstand von Grund- und Deckfläche. Das Prisma kann auch «liegen», wie in der Figur.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-44.html#prisma" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 3 PYRAMIDE / KEGEL ================= -->
+<section id="spitz">
+<h2><span class="nr">3</span>Pyramide und Kegel</h2>
+<div class="kasten">
+  <h3>Ein Drittel von Grundfläche mal Höhe</h3>
+  <div class="inhalt">
+    <div class="fig" id="f3">
+      <div class="ctrl"><button class="btn on" data-k="py">quadratische Pyramide</button><button class="btn" data-k="ke">Kegel</button><button class="btn play" id="s3fill">▶ umfüllen</button><button class="btn" id="s3leer">leeren</button></div>
+      <div class="kv"><label><span id="t3a">Grundkante \(a\)</span> = <input type="range" id="s3a" min="2" max="8" step="0.5" value="6"></label><label>Höhe \(h\) = <input type="range" id="s3h" min="1" max="8" step="0.5" value="4"></label></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Volumen:</b> \[V=\dfrac13\,G\cdot h\] Pyramide mit quadratischer Grundfläche: \(V=\dfrac13a^2h\) &nbsp; Kegel: \(V=\dfrac13\pi r^2h\)</p>
+      <p class="def" style="border-left-color:#c9b8e6"><b>Umfüllversuch:</b> Füllt man eine Pyramide dreimal mit Wasser und leert sie in ein Prisma mit gleicher Grundfläche und gleicher Höhe, ist das Prisma genau voll. Klicke auf «umfüllen».</p>
+      <p class="def"><b>Schräge Längen mit Pythagoras:</b><br>Pyramide, Seitenhöhe \(h_s\): \(h_s^2=h^2+\left(\dfrac a2\right)^2\)<br>Kegel, Mantellinie \(s\): \(s^2=h^2+r^2\)</p>
+      <p class="def"><b>Mantel und Oberfläche:</b><br>Pyramide: vier Dreiecke, \(M=4\cdot\dfrac{a\cdot h_s}{2}=2a\,h_s\), \(O=a^2+M\)<br>Kegel: \(M=\pi r s\), \(O=\pi r^2+\pi r s\)</p>
+      <div class="live"><span class="k">Rechnung (Masse in cm)</span><span id="r3">–</span></div>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-44.html#spitz" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 4 KUGEL ================= -->
+<section id="kugel">
+<h2><span class="nr">4</span>Kugel <span class="frw">freiwillig</span></h2>
+<div class="kasten">
+  <h3>Die Kugel füllt zwei Drittel ihres Zylinders</h3>
+  <div class="inhalt">
+    <div class="fig" id="f4">
+      <div class="kv"><label>Radius \(r\) = <input type="range" id="k4r" min="1" max="5" step="0.5" value="3"></label></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Kugel</b> mit dem Radius \(r\): \[V=\dfrac43\pi r^3\qquad O=4\pi r^2\]</p>
+      <p class="def"><b>Vergleich:</b> Der Zylinder, in den die Kugel genau hineinpasst, hat den Radius \(r\) und die Höhe \(2r\), also \(V=\pi r^2\cdot2r=2\pi r^3\). Die Kugel füllt genau \(\dfrac23\) davon (Archimedes).</p>
+      <div class="live"><span class="k">Rechnung (Masse in cm)</span><span id="r4">–</span></div>
+      <p class="hint">Die Oberfläche der Kugel ist viermal so gross wie ihr grösster Querschnitt (Grosskreis) und genau so gross wie der Mantel des umbeschriebenen Zylinders. Verdoppelt man den Radius, wird die Oberfläche 4-mal, das Volumen 8-mal so gross.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-44.html#kugel" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 5 RECHNEN ================= -->
+<section id="rechnen">
+<h2><span class="nr">5</span>Rechnen mit Körpern</h2>
+<div class="kasten">
+  <h3>Volumen, Oberfläche, Umkehraufgaben, zusammengesetzte Körper</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="k6sel"></select><button class="btn play" id="k6step">Schritt ›</button><button class="btn" id="k6all">alle Schritte</button></div>
+      <p id="k6q" style="margin:10px 0 0"></p>
+      <div class="term steps-k" id="k6" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <div class="tw"><table class="t">
+        <tr><th>Körper</th><th>Volumen</th><th>Oberfläche</th></tr>
+        <tr><td>Quader</td><td>\(abc\)</td><td>\(2(ab+ac+bc)\)</td></tr>
+        <tr><td>Prisma</td><td>\(G\cdot h\)</td><td>\(2G+u\cdot h\)</td></tr>
+        <tr><td>Zylinder</td><td>\(\pi r^2h\)</td><td>\(2\pi r^2+2\pi rh\)</td></tr>
+        <tr><td>Pyramide</td><td>\(\dfrac13G\cdot h\)</td><td>\(G+M\)</td></tr>
+        <tr><td>Kegel</td><td>\(\dfrac13\pi r^2h\)</td><td>\(\pi r^2+\pi rs\)</td></tr>
+        <tr><td>Kugel</td><td>\(\dfrac43\pi r^3\)</td><td>\(4\pi r^2\)</td></tr>
+      </table></div>
+      <p class="def"><b>Vorgehen:</b> 1. Skizze mit allen Massen, gleiche Einheiten. 2. Formel aufschreiben. 3. Einsetzen, mit dem genauen \(\pi\) rechnen. 4. Resultat mit Einheit: Volumen in cm³, Fläche in cm².</p>
+      <p class="hint"><b>Masse</b> eines Körpers: Volumen mal Dichte, \(m=\rho\cdot V\). Wasser: 1 g/cm³ = 1 kg/dm³ = 1000 kg/m³.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-44.html#rechnen" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<section id="training">
+<h2><span class="nr">6</span>Trainer</h2>
+<div class="kasten">
+  <h3>Unbegrenzt viele Aufgaben mit Lösungsweg</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 12px"><select class="sel" id="ttyp"></select><button class="btn play" id="tneu">Neue Aufgabe</button><span class="score" id="tscore"></span></div>
+    <p class="sans" style="font-weight:700;color:var(--kopf-d);margin:0 0 4px" id="ttitel"></p>
+    <div id="tq" class="trainer-q"></div>
+    <div class="antwort"><span id="tziel"></span><input id="tin" class="inp w" autocomplete="off" style="width:260px;max-width:100%"><button class="btn" id="tcheck">Prüfen</button><button class="btn" id="tsol">Lösungsweg</button></div>
+    <div class="fb" id="tfb"></div>
+    <div class="loesung" id="tl"></div>
+    <p class="hint">Resultate auf zwei Stellen nach dem Dezimalpunkt runden. Rechne mit der \(\pi\)-Taste. Einheiten kannst du weglassen.</p>
+  </div>
+</div>
+</section>
+<section id="quiz">
+<h2><span class="nr">7</span>Quiz</h2>
+<div class="kasten">
+  <h3>Quiz zu allen Bereichen von 4.4</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 4px"><select class="sel" id="qarea"></select>
+      <select class="sel" id="qn"><option value="5">5 Fragen</option><option value="10" selected>10 Fragen</option><option value="15">15 Fragen</option><option value="20">20 Fragen</option></select>
+      <button class="btn play" id="qneu">Neue Runde</button><span class="score" id="qstat" style="margin-left:auto"></span></div>
+    <div class="bar"><div id="qbar" style="width:0"></div></div>
+    <div class="uebung">
+      <div><div class="ctrl" id="qsk" style="margin:0 0 6px"></div><div class="qbox" id="qbox"></div><p class="hint" id="qhint"></p></div>
+      <div><p class="qtopic" id="qtop"></p><div id="qq"></div><div class="opts" id="qo"></div><div id="qfb"></div><div class="ctrl"><button class="btn" id="qnext" hidden>Nächste Frage ›</button></div></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<footer><span>Raphael Arnold Kohler</span><span>IDM EA Mathematik · Lehrplan 4.4 Geometrie: Körperberechnungen</span></footer>
+
+<script src="common.js"></script>
+<script src="b2.js"></script>
+<script src="b3.js"></script>
+<script src="quiz-44.js"></script>
+<script src="4-4.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1 Lineare Funktionen – Unterrichtsblock 4</title>
+<link rel="stylesheet" href="schriften.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="b4a">
+<div class="blocknav"><div class="in"><a href="index.html">Block 1</a><a href="index2.html">Block 2</a><a href="index3.html">Block 3</a><a href="index4.html">Block 4</a></div></div>
+
+<header class="kopf">
+  <div class="kopf-in">
+    <div class="crumb">IDM EA Mathematik · Unterrichtsblock 4 · 4.1 Lineare Funktionen</div>
+    <h1>Lineare Funktionen</h1>
+    <p class="lead">Eine Funktion ordnet jeder Zahl \(x\) genau eine Zahl \(y\) zu. Bei der linearen Funktion ist der Graph eine Gerade, und zwei Zahlen genügen, um sie zu beschreiben: die Steigung \(m\) und der \(y\)-Achsenabschnitt \(q\). Verschiebe Punkte und Regler und beobachte, wie Gleichung, Tabelle und Graph zusammenhängen.</p>
+  </div>
+</header>
+<nav class="top"><div class="in"><a href="#koord">1 Koordinatensystem</a><a href="#funktion">2 Funktion und Graph</a><a href="#gleichung">3 Gleichung bestimmen</a><a href="#schnitt">4 Schnittpunkt</a><a href="#senkrecht">5 Senkrechte</a><a href="#freiwillig">6 Weitere Funktionen</a><a href="#training">7 Trainer</a><a href="#quiz">8 Quiz</a></div></nav>
+<div class="register">Lineare Funktionen</div>
+<main>
+
+<div class="kasten">
+  <h3>Das Wichtigste in drei Sätzen</h3>
+  <div class="inhalt voll">
+    <p style="margin:0">1. <b>Lineare Funktion:</b> \(y=mx+q\). Der Graph ist eine Gerade, sie schneidet die \(y\)-Achse bei \(q\) und steigt pro Schritt nach rechts um \(m\). &nbsp; 2. <b>Steigung aus zwei Punkten:</b> \(m=\dfrac{\Delta y}{\Delta x}=\dfrac{y_2-y_1}{x_2-x_1}\). &nbsp; 3. <b>Schnittpunkt</b> zweier Geraden: Funktionsterme gleichsetzen. <b>Senkrechte</b> Geraden: \(m_1\cdot m_2=-1\).</p>
+  </div>
+</div>
+
+<!-- ================= 1 KOORDINATENSYSTEM ================= -->
+<section id="koord">
+<h2><span class="nr">1</span>Das kartesische Koordinatensystem</h2>
+<div class="kasten">
+  <h3>Jeder Punkt hat zwei Koordinaten: zuerst \(x\), dann \(y\)</h3>
+  <div class="inhalt">
+    <div class="fig" id="f1">
+      <div class="ctrl"><button class="btn play" id="k1rnd">Punkt suchen: Aufgabe</button><span class="score" id="k1task"></span></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Koordinatensystem:</b> zwei Zahlengeraden, die im <b>Ursprung</b> \(O(0\,|\,0)\) senkrecht aufeinander stehen: die waagrechte <b>\(x\)-Achse</b> und die senkrechte <b>\(y\)-Achse</b>.</p>
+      <p class="def"><b>Punkt \(P(x\,|\,y)\):</b> Vom Ursprung aus zuerst \(x\) Einheiten nach rechts (negativ: nach links), dann \(y\) Einheiten nach oben (negativ: nach unten).</p>
+      <p class="def"><b>Quadranten:</b> Die Achsen teilen die Ebene in vier Felder, gezählt gegen den Uhrzeigersinn: I (\(+\,|\,+\)), II (\(-\,|\,+\)), III (\(-\,|\,-\)), IV (\(+\,|\,-\)).</p>
+      <div class="live"><span class="k">Punkt P (ziehen)</span><span id="r1">–</span></div>
+      <p class="hint">Punkte auf der \(x\)-Achse haben \(y=0\), Punkte auf der \(y\)-Achse haben \(x=0\).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-41.html#koord" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 2 FUNKTION ================= -->
+<section id="funktion">
+<h2><span class="nr">2</span>Funktionsgleichung, Wertetabelle und Graph</h2>
+<div class="kasten">
+  <h3>Was bewirken \(m\) und \(q\)?</h3>
+  <div class="inhalt">
+    <div class="fig" id="f2">
+      <div class="kv"><label>Steigung \(m\) = <input type="range" id="g2m" min="-3" max="3" step="0.25" value="0.5"></label><label>Achsenabschnitt \(q\) = <input type="range" id="g2q" min="-4" max="4" step="0.5" value="1"></label></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Funktion:</b> eine Zuordnung, die jedem \(x\) <b>genau ein</b> \(y\) zuordnet. Drei Darstellungen gehören zusammen: <b>Funktionsgleichung</b>, <b>Wertetabelle</b> und <b>Graph</b>.</p>
+      <p class="def"><b>Lineare Funktion:</b> \(y=mx+q\), auch \(f(x)=mx+q\).<br><b>\(q\)</b>: \(y\)-Achsenabschnitt. Die Gerade schneidet die \(y\)-Achse im Punkt \((0\,|\,q)\).<br><b>\(m\)</b>: Steigung. Geht man 1 nach rechts, ändert sich \(y\) um \(m\).</p>
+      <div class="live"><span class="k">Gleichung und Wertetabelle</span><span id="r2">–</span></div>
+      <p class="def">\(m&gt;0\): Die Gerade <b>steigt</b>. &nbsp; \(m&lt;0\): Sie <b>fällt</b>. &nbsp; \(m=0\): waagrecht, \(y=q\).<br>\(q=0\): Die Gerade geht durch den Ursprung, \(y=mx\) (proportionale Funktion).</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Graph zeichnen: Achsenabschnitt und Steigungsdreieck</h3>
+  <div class="inhalt">
+    <div class="fig" id="f3">
+      <div class="ctrl"><select class="sel" id="z3sel"></select><button class="btn play" id="z3step">Schritt ›</button><button class="btn" id="z3all">alle Schritte</button></div>
+      <div class="term steps-k" id="z3" style="text-align:left;font-size:18px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>1.</b> \(q\) auf der \(y\)-Achse markieren: Punkt \((0\,|\,q)\).</p>
+      <p class="def"><b>2.</b> Steigung als Bruch schreiben: \(m=\dfrac{\Delta y}{\Delta x}\). Vom Punkt aus \(\Delta x\) nach <b>rechts</b> und \(\Delta y\) nach <b>oben</b> (bei negativem \(\Delta y\) nach unten) gehen: zweiter Punkt.</p>
+      <p class="def"><b>3.</b> Gerade durch beide Punkte zeichnen und mit einem dritten Punkt kontrollieren.</p>
+      <p>Eine ganze Zahl ist ein Bruch mit Nenner 1: \(m=2=\dfrac21\), also 1 nach rechts, 2 nach oben.</p>
+      <p class="hint"><b>Graph interpretieren:</b> Bei einem Weg-Zeit-Diagramm ist die Steigung die Geschwindigkeit, bei einem Kosten-Diagramm der Preis pro Stück und \(q\) die Grundgebühr.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-41.html#funktion" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 3 GLEICHUNG ================= -->
+<section id="gleichung">
+<h2><span class="nr">3</span>Steigung und Funktionsgleichung berechnen</h2>
+<div class="kasten">
+  <h3>Zwei Punkte legen die Gerade fest</h3>
+  <div class="inhalt">
+    <div class="fig" id="f4"></div>
+    <div class="txt">
+      <p class="def"><b>Steigung aus zwei Punkten</b> \(P_1(x_1\,|\,y_1)\) und \(P_2(x_2\,|\,y_2)\): \[m=\dfrac{\Delta y}{\Delta x}=\dfrac{y_2-y_1}{x_2-x_1}\] Höhenunterschied durch Horizontalabstand, beide in derselben Reihenfolge der Punkte.</p>
+      <p class="def"><b>Achsenabschnitt:</b> \(m\) und die Koordinaten <b>eines</b> Punktes in \(y=mx+q\) einsetzen und nach \(q\) auflösen.</p>
+      <div class="live"><span class="k">Rechnung für die Punkte in der Figur (ziehen)</span><span id="r4">–</span></div>
+      <p class="hint">Liegen beide Punkte senkrecht übereinander, ist \(\Delta x=0\). Die Steigung ist nicht definiert, die senkrechte Gerade \(x=c\) ist kein Funktionsgraph.</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Typische Rechnungen Schritt für Schritt</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="e5sel"></select><button class="btn play" id="e5step">Schritt ›</button><button class="btn" id="e5all">alle Schritte</button></div>
+      <div class="term steps-k" id="e5" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Punktprobe:</b> Ein Punkt liegt genau dann auf der Geraden, wenn seine Koordinaten die Gleichung erfüllen.</p>
+      <p class="def"><b>Nullstelle:</b> die Stelle, an der die Gerade die \(x\)-Achse schneidet. Dort ist \(y=0\): Gleichung \(mx+q=0\) lösen.</p>
+      <p class="def"><b>Parallele Geraden</b> haben die gleiche Steigung: \(m_1=m_2\).</p>
+      <p class="hint">Aus dem Graphen liest man \(q\) auf der \(y\)-Achse ab und \(m\) an einem Steigungsdreieck zwischen zwei Gitterpunkten.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-41.html#gleichung" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 4 SCHNITTPUNKT ================= -->
+<section id="schnitt">
+<h2><span class="nr">4</span>Schnittpunkt zweier Geraden berechnen</h2>
+<div class="kasten">
+  <h3>Im Schnittpunkt haben beide Funktionen denselben \(y\)-Wert</h3>
+  <div class="inhalt">
+    <div class="fig" id="f6">
+      <div class="ctrl"><select class="sel" id="s6sel"></select><button class="btn play" id="s6step">Schritt ›</button><button class="btn" id="s6all">alle Schritte</button></div>
+      <div class="term steps-k" id="s6" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Vorgehen:</b> 1. Die beiden Funktionsterme <b>gleichsetzen</b>. 2. Die Gleichung nach \(x\) auflösen. 3. \(x\) in eine der beiden Gleichungen einsetzen: \(y\). 4. Schnittpunkt \(S(x\,|\,y)\) angeben, Probe mit der anderen Gleichung.</p>
+      <p>Das ist das Gleichsetzungsverfahren aus <a href="3-2.html#verfahren">3.2</a>: Zwei Geradengleichungen bilden ein lineares Gleichungssystem.</p>
+      <p class="def"><b>Sonderfälle:</b> Gleiche Steigung und verschiedene Achsenabschnitte: parallel, kein Schnittpunkt. Gleiche Steigung und gleicher Achsenabschnitt: dieselbe Gerade.</p>
+      <p class="hint">Der Schnittpunkt mit der \(x\)-Achse (Nullstelle) ist der Schnittpunkt mit der Geraden \(y=0\).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-41.html#schnitt" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 5 SENKRECHTE ================= -->
+<section id="senkrecht">
+<h2><span class="nr">5</span>Senkrechte zu einer Geraden</h2>
+<div class="kasten">
+  <h3>Das Steigungsdreieck wird um 90° gedreht</h3>
+  <div class="inhalt">
+    <div class="fig" id="f7">
+      <div class="kv"><label>Steigung von \(g\): \(m_1\) = <input type="range" id="n7m" min="-3" max="3" step="0.25" value="0.5"></label></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Senkrechte Geraden:</b> Zwei Geraden mit den Steigungen \(m_1\) und \(m_2\) stehen genau dann senkrecht aufeinander, wenn \[m_1\cdot m_2=-1\qquad\text{also}\qquad m_2=-\dfrac{1}{m_1}\]</p>
+      <p class="def"><b>Merkregel:</b> Kehrwert bilden und Vorzeichen wechseln. Aus \(m_1=\dfrac23\) wird \(m_2=-\dfrac32\).</p>
+      <p class="def" style="border-left-color:#c9b8e6"><b>Begründung:</b> Dreht man das Steigungsdreieck von \(g\) um 90°, vertauschen \(\Delta x\) und \(\Delta y\) ihre Rollen, und eine der beiden Strecken zeigt in die Gegenrichtung.</p>
+      <div class="live"><span class="k">Gerade g und Senkrechte h durch P (P ziehen)</span><span id="r7">–</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Senkrechte und Parallele durch einen Punkt berechnen</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="n8sel"></select><button class="btn play" id="n8step">Schritt ›</button><button class="btn" id="n8all">alle Schritte</button></div>
+      <div class="term steps-k" id="n8" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Vorgehen:</b> 1. Steigung der gegebenen Geraden ablesen. 2. Neue Steigung bestimmen: senkrecht \(m_2=-\dfrac{1}{m_1}\), parallel \(m_2=m_1\). 3. Punkt einsetzen und \(q\) berechnen. 4. Gleichung angeben.</p>
+      <p class="hint">Zu einer waagrechten Geraden \(y=q\) ist die Senkrechte eine senkrechte Gerade \(x=c\). Sie hat keine Steigung und ist kein Funktionsgraph.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-41.html#senkrecht" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 6 FREIWILLIG ================= -->
+<section id="freiwillig">
+<h2><span class="nr">6</span>Zwei weitere Funktionen <span class="frw">freiwillig</span></h2>
+<div class="kasten">
+  <h3>Quadratische Funktion und umgekehrt proportionale Funktion</h3>
+  <div class="inhalt">
+    <div class="fig" id="f9">
+      <div class="ctrl"><button class="btn on" data-f="quad">Parabel y = ax² + c</button><button class="btn" data-f="inv">Hyperbel y = k / x</button></div>
+      <div class="kv"><label id="l9a">\(a\) = <input type="range" id="q9a" min="-2" max="2" step="0.25" value="1"></label><label id="l9c">\(c\) = <input type="range" id="q9c" min="-4" max="4" step="0.5" value="-2"></label><label id="l9k" style="display:none">\(k\) = <input type="range" id="q9k" min="-8" max="8" step="1" value="6"></label></div>
+    </div>
+    <div class="txt">
+      <div class="mode-txt on" id="m9quad">
+        <p class="def"><b>Quadratische Funktion:</b> \(y=ax^2+c\). Der Graph ist eine <b>Parabel</b>, symmetrisch zur \(y\)-Achse, mit dem <b>Scheitelpunkt</b> \(S(0\,|\,c)\).</p>
+        <p class="def">\(a&gt;0\): nach oben geöffnet. \(a&lt;0\): nach unten geöffnet. Je grösser der Betrag von \(a\), desto schmaler die Parabel. \(a=1\), \(c=0\): Normalparabel \(y=x^2\).</p>
+        <p>Die Werte wachsen nicht gleichmässig: Von \(x=1\) zu \(x=2\) zu \(x=3\) steigt \(x^2\) um 3, dann um 5.</p>
+      </div>
+      <div class="mode-txt" id="m9inv">
+        <p class="def"><b>Umgekehrt proportionale Funktion:</b> \(y=\dfrac{k}{x}\) mit \(x\neq0\). Der Graph ist eine <b>Hyperbel</b> mit zwei Ästen. Er berührt die Achsen nie.</p>
+        <p class="def">Verdoppelt man \(x\), halbiert sich \(y\). Das Produkt bleibt gleich: \(x\cdot y=k\). Jedes Rechteck unter der Kurve hat die Fläche \(k\).</p>
+        <p>Beispiel: 6 Arbeiter brauchen 4 Tage, 12 Arbeiter 2 Tage, 3 Arbeiter 8 Tage. Immer 24 Arbeitstage.</p>
+      </div>
+      <div class="live"><span class="k">Gleichung und Wertetabelle</span><span id="r9">–</span></div>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-41.html#freiwillig" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<section id="training">
+<h2><span class="nr">7</span>Trainer</h2>
+<div class="kasten">
+  <h3>Unbegrenzt viele Aufgaben mit Lösungsweg</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 12px"><select class="sel" id="ttyp"></select><button class="btn play" id="tneu">Neue Aufgabe</button><span class="score" id="tscore"></span></div>
+    <p class="sans" style="font-weight:700;color:var(--kopf-d);margin:0 0 4px" id="ttitel"></p>
+    <div id="tq" class="trainer-q"></div>
+    <div class="antwort"><span id="tziel"></span><input id="tin" class="inp w" autocomplete="off" style="width:260px;max-width:100%"><button class="btn" id="tcheck">Prüfen</button><button class="btn" id="tsol">Lösungsweg</button></div>
+    <div class="fb" id="tfb"></div>
+    <div class="loesung" id="tl"></div>
+    <p class="hint">Eingabe: Brüche mit <code>/</code>, z. B. <code>-3/4</code>. Punkte als <code>x; y</code>, z. B. <code>2; -1</code>.</p>
+  </div>
+</div>
+</section>
+<section id="quiz">
+<h2><span class="nr">8</span>Quiz</h2>
+<div class="kasten">
+  <h3>Quiz zu allen Bereichen von 4.1</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 4px"><select class="sel" id="qarea"></select>
+      <select class="sel" id="qn"><option value="5">5 Fragen</option><option value="10" selected>10 Fragen</option><option value="15">15 Fragen</option><option value="20">20 Fragen</option></select>
+      <button class="btn play" id="qneu">Neue Runde</button><span class="score" id="qstat" style="margin-left:auto"></span></div>
+    <div class="bar"><div id="qbar" style="width:0"></div></div>
+    <div class="uebung">
+      <div><div class="ctrl" id="qsk" style="margin:0 0 6px"></div><div class="qbox" id="qbox"></div><p class="hint" id="qhint"></p></div>
+      <div><p class="qtopic" id="qtop"></p><div id="qq"></div><div class="opts" id="qo"></div><div id="qfb"></div><div class="ctrl"><button class="btn" id="qnext" hidden>Nächste Frage ›</button></div></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<footer><span>Raphael Arnold Kohler</span><span>IDM EA Mathematik · Lehrplan 4.1 Lineare Funktionen</span></footer>
+
+<script src="common.js"></script>
+<script src="b2.js"></script>
+<script src="b3.js"></script>
+<script src="quiz-41.js"></script>
+<script src="4-1.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

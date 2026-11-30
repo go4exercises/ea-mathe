@@ -7,10 +7,10 @@
       {p:'1-1.html',t:'1.1 Grundoperationen',a:'aufgaben-11.html'},{p:'1-2.html',t:'1.2 Algebra',a:'aufgaben-12.html'},{p:'1-3.html',t:'1.3 Geometrie',a:'aufgaben-13.html'}]},
     {n:2,t:'Bruchterme, Gleichungen, Geometrie',home:'index2.html',ch:[
       {p:'2-1.html',t:'2.1 Bruchrechnen mit Termen',a:'aufgaben-21.html'},{p:'2-2.html',t:'2.2 Gleichungen',a:'aufgaben-22.html'},{p:'2-3.html',t:'2.3 Geometrie',a:'aufgaben-23.html'}]},
-    {n:3,t:'Potenzen, Ungleichungen, Geometrie',home:null,ch:[
-      {p:null,t:'3.1 Potenzgesetze'},{p:null,t:'3.2 Ungleichungen, Gleichungssysteme'},{p:null,t:'3.3 Geometrie: Berechnungen'}]},
-    {n:4,t:'Funktionen, Kombinatorik, Geometrie',home:null,ch:[
-      {p:null,t:'4.1 Lineare Funktionen'},{p:null,t:'4.2 Einfache kombinatorische Probleme'},{p:null,t:'4.3 Geometrie: Ähnlichkeit'},{p:null,t:'4.4 Geometrie: Körperberechnungen'}]}];
+    {n:3,t:'Potenzen, Ungleichungen, Geometrie',home:'index3.html',ch:[
+      {p:'3-1.html',t:'3.1 Potenzgesetze',a:'aufgaben-31.html'},{p:'3-2.html',t:'3.2 Ungleichungen, Gleichungssysteme',a:'aufgaben-32.html'},{p:'3-3.html',t:'3.3 Geometrie: Berechnungen',a:'aufgaben-33.html'}]},
+    {n:4,t:'Funktionen, Kombinatorik, Geometrie',home:'index4.html',ch:[
+      {p:'4-1.html',t:'4.1 Lineare Funktionen',a:'aufgaben-41.html'},{p:'4-2.html',t:'4.2 Einfache kombinatorische Probleme',a:'aufgaben-42.html'},{p:'4-3.html',t:'4.3 Geometrie: Ähnlichkeit',a:'aufgaben-43.html'},{p:'4-4.html',t:'4.4 Geometrie: Körperberechnungen',a:'aufgaben-44.html'}]}];
   const page=(location.pathname.split('/').pop()||'index.html').split('?')[0]||'index.html';
   let curB=null,curC=null,isAuf=false;
   for(const b of BLOCKS){if(b.home===page)curB=b;for(const c of b.ch){if(c.p===page||c.a===page){curB=b;curC=c;isAuf=c.a===page}}}

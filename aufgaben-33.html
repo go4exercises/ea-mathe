@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aufgaben 3.3 Geometrie: Berechnungen – Unterrichtsblock 3</title>
+<link rel="stylesheet" href="schriften.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="b3g">
+<div class="blocknav"><div class="in"><a href="index.html">Block 1</a><a href="index2.html">Block 2</a><a href="index3.html">Block 3</a><a href="index4.html">Block 4</a></div></div>
+
+<header class="kopf">
+  <div class="kopf-in">
+    <div class="crumb">IDM EA Mathematik · Unterrichtsblock 3 · Übungsaufgaben</div>
+    <h1>Aufgaben zu 3.3 Geometrie: Berechnungen</h1>
+    <p class="lead">Löse die Aufgaben zuerst selbst im Heft, immer mit einer Skizze. Die Lösungen klappst du mit «Lösung» auf. Resultate auf zwei Stellen nach dem Dezimalpunkt gerundet. ★ Grundlagen · ★★ Vertiefung · ★★★ anspruchsvoll</p>
+  </div>
+</header>
+<nav class="top"><div class="in"><a href="#pythagoras">1 Pythagoras</a><a href="#saetze">2 Höhensatz, Kathetensatz</a><a href="#anwend">3 Anwendungen</a><a href="#flaechen">4 Flächen</a><a href="3-3.html">← zum Kapitel</a></div></nav>
+<main>
+<div class="toolbar"><button class="btn" onclick="document.querySelectorAll('details.lsg').forEach(d=>d.open=true)">alle Lösungen aufklappen</button><button class="btn" onclick="document.querySelectorAll('details.lsg').forEach(d=>d.open=false)">alle zuklappen</button><span class="hint" style="margin:0">Zum Drucken: Ctrl+P bzw. ⌘P. Zugeklappte Lösungen werden nicht gedruckt.</span></div>
+<section id="pythagoras"><h2><span class="nr">1</span>Der Satz des Pythagoras</h2>
+<div class="aufg"><h4>Aufgabe 1.1 <span class="st">★</span></h4>
+<p>Berechne die Hypotenuse \(c\) (Längen in cm): a) \(a=6\), \(b=8\) &nbsp; b) \(a=5\), \(b=12\) &nbsp; c) \(a=4\), \(b=7\) &nbsp; d) \(a=2.5\), \(b=6\)</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(c=\sqrt{36+64}=10\) cm &nbsp; b) \(c=\sqrt{25+144}=13\) cm &nbsp; c) \(c=\sqrt{65}\approx8.06\) cm &nbsp; d) \(c=\sqrt{6.25+36}=6.5\) cm</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 1.2 <span class="st">★</span></h4>
+<p>Berechne die fehlende Kathete (Längen in cm): a) \(c=17\), \(a=8\) &nbsp; b) \(c=10\), \(b=7\) &nbsp; c) \(c=6.5\), \(a=2.5\)</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(b=\sqrt{289-64}=\sqrt{225}=15\) cm &nbsp; b) \(a=\sqrt{100-49}=\sqrt{51}\approx7.14\) cm &nbsp; c) \(b=\sqrt{42.25-6.25}=6\) cm</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 1.3 <span class="st">★</span></h4>
+<p>Ist das Dreieck rechtwinklig? a) 9 cm, 12 cm, 15 cm &nbsp; b) 4 cm, 5 cm, 6 cm &nbsp; c) 20 cm, 21 cm, 29 cm &nbsp; d) 1.5 cm, 2 cm, 2.5 cm</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(81+144=225=15^2\): ja &nbsp; b) \(16+25=41\neq36\): nein &nbsp; c) \(400+441=841=29^2\): ja &nbsp; d) \(2.25+4=6.25=2.5^2\): ja</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 1.4 <span class="st">★★</span></h4>
+<p>Ergänze die fehlende Seite des rechtwinkligen Dreiecks (\(c\) ist die Hypotenuse, Längen in cm):<br>a) \(a=9\), \(c=41\) &nbsp; b) \(b=24\), \(c=26\) &nbsp; c) \(a=7\), \(b=7\)</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(b=\sqrt{1681-81}=\sqrt{1600}=40\) cm &nbsp; b) \(a=\sqrt{676-576}=10\) cm &nbsp; c) \(c=\sqrt{98}=7\sqrt2\approx9.90\) cm</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 1.5 <span class="st">★★</span></h4>
+<p>Ein gleichschenklig-rechtwinkliges Dreieck hat die Hypotenuse 10 cm. Wie lang sind die Katheten?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(a^2+a^2=100\Rightarrow a^2=50\Rightarrow a=\sqrt{50}=5\sqrt2\approx7.07\) cm</p>
+</details></div>
+</section>
+<section id="saetze"><h2><span class="nr">2</span>Höhensatz und Kathetensatz</h2>
+<div class="aufg"><h4>Aufgabe 2.1 <span class="st">★</span></h4>
+<p>Gegeben sind \(p=2\) cm und \(q=8\) cm. Berechne \(h\), \(c\), \(a\) und \(b\).</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(h^2=16\Rightarrow h=4\) cm. \(c=10\) cm. \(a^2=c\cdot p=20\Rightarrow a\approx4.47\) cm. \(b^2=c\cdot q=80\Rightarrow b\approx8.94\) cm.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 2.2 <span class="st">★★</span></h4>
+<p>Gegeben sind \(c=12.5\) cm und \(q=8\) cm. Berechne \(b\), \(p\), \(a\) und \(h\).</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(b^2=c\cdot q=100\Rightarrow b=10\) cm. \(p=4.5\) cm. \(a^2=c\cdot p=56.25\Rightarrow a=7.5\) cm. \(h^2=p\cdot q=36\Rightarrow h=6\) cm.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 2.3 <span class="st">★★</span></h4>
+<p>Gegeben sind die Katheten \(a=8\) cm und \(b=15\) cm. Berechne \(c\), \(h\), \(p\) und \(q\).</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(c=\sqrt{64+225}=17\) cm. \(h=\dfrac{a\cdot b}{c}=\dfrac{120}{17}\approx7.06\) cm. \(p=\dfrac{a^2}{c}=\dfrac{64}{17}\approx3.76\) cm. \(q=\dfrac{b^2}{c}=\dfrac{225}{17}\approx13.24\) cm.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 2.4 <span class="st">★★★</span></h4>
+<p>Gegeben sind \(h=12\) cm und \(q=16\) cm. Berechne \(p\), \(c\), \(a\) und \(b\).</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(p=\dfrac{h^2}{q}=\dfrac{144}{16}=9\) cm. \(c=25\) cm. \(a^2=25\cdot9=225\Rightarrow a=15\) cm. \(b^2=25\cdot16=400\Rightarrow b=20\) cm.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 2.5 <span class="st">★★★</span></h4>
+<p>Ein Rechteck mit den Seiten 9 cm und 4 cm soll in ein flächengleiches Quadrat verwandelt werden. Wie lang ist die Quadratseite, und wie lässt sie sich mit dem Höhensatz konstruieren?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(s^2=9\cdot4=36\Rightarrow s=6\) cm.<br>Konstruktion: Strecke \(p+q=9+4=13\) cm zeichnen, Thaleskreis darüber, Senkrechte im Teilpunkt errichten. Die Höhe bis zum Kreis ist \(h=\sqrt{p\cdot q}=6\) cm.</p>
+</details></div>
+</section>
+<section id="anwend"><h2><span class="nr">3</span>Anwendungen</h2>
+<div class="aufg"><h4>Aufgabe 3.1 <span class="st">★</span></h4>
+<p>Ein Bildschirm ist 88.5 cm breit und 49.8 cm hoch. Wie lang ist die Diagonale in cm und in Zoll (1 Zoll = 2.54 cm)?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(d=\sqrt{88.5^2+49.8^2}\approx101.55\) cm, das sind \(101.55:2.54\approx40\) Zoll.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.2 <span class="st">★★</span></h4>
+<p>Eine 6.5 m lange Leiter soll an einer Wand genau 6 m hoch reichen. Wie weit von der Wand muss ihr Fuss stehen?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(x=\sqrt{6.5^2-6^2}=\sqrt{42.25-36}=\sqrt{6.25}=2.5\) m</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.3 <span class="st">★★</span></h4>
+<p>Ein gleichseitiges Dreieck hat die Seitenlänge 8 cm. Berechne die Höhe und die Fläche.</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(h=\sqrt{8^2-4^2}=\sqrt{48}\approx6.93\) cm. \(A=\dfrac{8\cdot6.93}{2}\approx27.71\text{ cm}^2\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.4 <span class="st">★★</span></h4>
+<p>Ein Rhombus hat die Diagonalen 10 cm und 24 cm. Berechne die Seitenlänge, den Umfang und die Fläche.</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Die Diagonalen halbieren sich rechtwinklig: \(s=\sqrt{5^2+12^2}=13\) cm. \(u=52\) cm. \(A=\dfrac{10\cdot24}{2}=120\text{ cm}^2\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.5 <span class="st">★★</span></h4>
+<p>Berechne den Abstand der Punkte: a) \(A(-2\,|\,1)\) und \(B(4\,|\,9)\) &nbsp; b) \(C(1\,|\,-3)\) und \(D(6\,|\,9)\)</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(\Delta x=6\), \(\Delta y=8\), \(d=\sqrt{36+64}=10\) &nbsp; b) \(\Delta x=5\), \(\Delta y=12\), \(d=\sqrt{25+144}=13\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.6 <span class="st">★★★</span></h4>
+<p>Ein Würfel hat die Kantenlänge 6 cm. Berechne die Flächendiagonale und die Raumdiagonale.</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Flächendiagonale: \(e=6\sqrt2\approx8.49\) cm. Raumdiagonale: \(d=\sqrt{6^2+6^2+6^2}=6\sqrt3\approx10.39\) cm.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.7 <span class="st">★★★</span></h4>
+<p>In einem Kreis mit dem Radius 13 cm liegt eine Sehne der Länge 24 cm. Wie weit ist sie vom Mittelpunkt entfernt?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Das Lot vom Mittelpunkt halbiert die Sehne. Radius, halbe Sehne und Abstand bilden ein rechtwinkliges Dreieck: \(x=\sqrt{13^2-12^2}=\sqrt{25}=5\) cm.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 3.8 <span class="st">★★★</span></h4>
+<p>Ein Schilfrohr ragt 1 m aus dem Wasser. Zieht man seine Spitze 3 m zur Seite, berührt sie gerade die Wasseroberfläche. Wie tief ist der Teich?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Tiefe \(x\), Schilflänge \(x+1\). Rechtwinkliges Dreieck: \(x^2+3^2=(x+1)^2\Rightarrow x^2+9=x^2+2x+1\Rightarrow2x=8\Rightarrow x=4\). Der Teich ist 4 m tief.</p>
+</details></div>
+</section>
+<section id="flaechen"><h2><span class="nr">4</span>Flächenberechnungen</h2>
+<div class="aufg"><h4>Aufgabe 4.1 <span class="st">★</span></h4>
+<p>Berechne die Fläche:<br>a) Dreieck mit \(g=12\) cm, \(h=7\) cm &nbsp; b) Trapez mit \(a=9\) cm, \(c=5\) cm, \(h=4\) cm<br>c) Kreis mit \(r=5\) cm (auch den Umfang) &nbsp; d) Rhombus mit \(e=6\) cm, \(f=9\) cm</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>a) \(42\text{ cm}^2\) &nbsp; b) \(\dfrac{9+5}{2}\cdot4=28\text{ cm}^2\) &nbsp; c) \(A=25\pi\approx78.54\text{ cm}^2\), \(u=10\pi\approx31.42\) cm &nbsp; d) \(27\text{ cm}^2\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.2 <span class="st">★★</span></h4>
+<p>Ein rechtwinkliges Dreieck hat die Katheten 9 cm und 12 cm. Berechne die Fläche, die Hypotenuse und die Höhe auf die Hypotenuse.</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(A=\dfrac{9\cdot12}{2}=54\text{ cm}^2\). \(c=\sqrt{81+144}=15\) cm. Aus \(A=\dfrac{c\cdot h}{2}\): \(h=\dfrac{2\cdot54}{15}=7.2\) cm.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.3 <span class="st">★★</span></h4>
+<p>Ein gleichschenkliges Trapez hat die parallelen Seiten \(a=16\) cm und \(c=6\) cm, die Schenkel sind 13 cm lang. Berechne die Höhe und die Fläche.</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Überstand: \((16-6):2=5\) cm. \(h=\sqrt{13^2-5^2}=12\) cm. \(A=\dfrac{16+6}{2}\cdot12=132\text{ cm}^2\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.4 <span class="st">★★</span></h4>
+<p>Ein Kreissektor hat den Radius 6 cm und den Winkel 60°. Berechne die Fläche und die Bogenlänge.</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Anteil \(\dfrac{60}{360}=\dfrac16\). \(A=\dfrac{36\pi}{6}=6\pi\approx18.85\text{ cm}^2\). \(b=\dfrac{12\pi}{6}=2\pi\approx6.28\) cm.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.5 <span class="st">★★</span></h4>
+<p>Ein L-förmiges Zimmer passt in ein Rechteck von 7 m × 5 m. In einer Ecke fehlt ein Rechteck von 3 m × 2 m. Berechne die Bodenfläche und die Länge der Sockelleiste rundherum.</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>\(A=35-6=29\text{ m}^2\). Der Umfang ist gleich lang wie beim ganzen Rechteck, weil die Ecke nur «nach innen geklappt» ist: \(u=2\cdot(7+5)=24\) m.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.6 <span class="st">★★★</span></h4>
+<p>Ein Sportplatz besteht aus einem Rechteck von 100 m × 60 m und zwei Halbkreisen an den kurzen Seiten. Berechne die Fläche und den Umfang.</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Die Halbkreise haben \(r=30\) m und bilden zusammen einen ganzen Kreis.<br>\(A=6000+900\pi\approx8827.43\text{ m}^2\). \(u=2\cdot100+60\pi\approx388.50\) m.</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.7 <span class="st">★★★</span></h4>
+<p>Berechne die Fläche eines regelmässigen Sechsecks mit der Seitenlänge 4 cm.</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Das Sechseck besteht aus 6 gleichseitigen Dreiecken mit der Seite 4 cm. Höhe \(h=\sqrt{16-4}=2\sqrt3\) cm, Fläche je \(\dfrac{4\cdot2\sqrt3}{2}=4\sqrt3\text{ cm}^2\).<br>\(A=6\cdot4\sqrt3=24\sqrt3\approx41.57\text{ cm}^2\)</p>
+</details></div>
+<div class="aufg"><h4>Aufgabe 4.8 <span class="st">★★★</span></h4>
+<p>Aus einem Quadrat mit der Seite 10 cm wird in jeder Ecke ein Viertelkreis mit dem Radius 5 cm weggeschnitten. Wie gross ist die Restfläche?</p>
+<details class="lsg"><summary>Lösung</summary>
+<p>Die vier Viertelkreise ergeben zusammen einen ganzen Kreis mit \(r=5\) cm: \(A=100-25\pi\approx21.46\text{ cm}^2\)</p>
+</details></div>
+</section>
+</main>
+<footer><span>Raphael Arnold Kohler</span><span>IDM EA Mathematik · Übungsaufgaben 3.3</span></footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

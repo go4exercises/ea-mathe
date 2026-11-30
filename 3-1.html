@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 Potenzgesetze – Unterrichtsblock 3</title>
+<link rel="stylesheet" href="schriften.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="b3a">
+<div class="blocknav"><div class="in"><a href="index.html">Block 1</a><a href="index2.html">Block 2</a><a href="index3.html">Block 3</a><a href="index4.html">Block 4</a></div></div>
+
+<header class="kopf">
+  <div class="kopf-in">
+    <div class="crumb">IDM EA Mathematik · Unterrichtsblock 3 · 3.1 Potenzgesetze</div>
+    <h1>Potenzen und Wurzeln</h1>
+    <p class="lead">Eine Potenz ist die Kurzschreibweise für ein Produkt aus lauter gleichen Faktoren. Die Zehnerpotenzen kennst du aus <a href="1-1.html#potenzen">1.1</a>. Hier kommen negative Exponenten, die fünf Potenzgesetze und die Wurzeln als Potenzen dazu. Jedes Beispiel startet mit der Aufgabe: Überlege zuerst selbst, dann klicke auf <b>Schritt ›</b>.</p>
+  </div>
+</header>
+<nav class="top"><div class="in"><a href="#potenz">1 Potenzen</a><a href="#gesetze">2 Potenzgesetze</a><a href="#wiss">3 Wissenschaftliche Darstellung</a><a href="#wurzel">4 Wurzeln</a><a href="#text">5 Textaufgaben</a><a href="#training">6 Trainer</a><a href="#quiz">7 Quiz</a></div></nav>
+<div class="register">Potenzen</div>
+<main>
+
+<div class="kasten">
+  <h3>Das Wichtigste in drei Sätzen</h3>
+  <div class="inhalt voll">
+    <p style="margin:0">1. <b>Gleiche Basis:</b> Beim Multiplizieren werden die Exponenten addiert, beim Dividieren subtrahiert, beim Potenzieren multipliziert. &nbsp; 2. <b>Negativer Exponent</b> bedeutet Kehrwert: \(a^{-n}=\dfrac{1}{a^n}\), und \(a^0=1\). &nbsp; 3. <b>Wurzeln sind Potenzen</b> mit Bruch als Exponent: \(\sqrt[n]{a}=a^{\frac1n}\).</p>
+  </div>
+</div>
+
+<!-- ================= 1 POTENZEN ================= -->
+<section id="potenz">
+<h2><span class="nr">1</span>Potenzen mit ganzen Exponenten</h2>
+<div class="kasten">
+  <h3>Die Potenztreppe: jede Stufe abwärts heisst «durch die Basis dividieren»</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><span class="hint" style="margin:0">Basis:</span><button class="btn on" data-b="2">2</button><button class="btn" data-b="3">3</button><button class="btn" data-b="5">5</button><button class="btn" data-b="10">10</button>
+        <button class="btn play" id="p1step">Stufe abwärts ›</button><button class="btn" id="p1back">zurück</button></div>
+      <div class="tw"><table class="t" id="p1tab" style="margin-top:10px"></table></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Potenz:</b> \(a^n=\underbrace{a\cdot a\cdot\ldots\cdot a}_{n\text{ Faktoren}}\). &nbsp; \(a\) heisst <b>Basis</b>, \(n\) heisst <b>Exponent</b>.</p>
+      <p>Von einer Stufe zur nächsttieferen wird immer durch die Basis dividiert. Führt man das Muster unter \(a^1\) weiter, ergeben sich die Festlegungen:</p>
+      <p class="def"><b>Exponent null:</b> \(a^0=1\) für jede Basis \(a\neq0\).</p>
+      <p class="def"><b>Negativer Exponent:</b> \(a^{-n}=\dfrac{1}{a^n}\) für \(a\neq0\). Ein negativer Exponent macht die Zahl <b>nicht negativ</b>, er bildet den Kehrwert.</p>
+      <p class="def"><b>Vorzeichen:</b> \((-2)^4=16\), aber \(-2^4=-16\). Ohne Klammer gehört das Minus nicht zur Basis. Eine negative Basis gibt bei geradem Exponenten ein positives, bei ungeradem ein negatives Resultat.</p>
+      <p class="hint">Bruch als Basis: \(\left(\dfrac{2}{3}\right)^{-2}=\left(\dfrac{3}{2}\right)^{2}=\dfrac{9}{4}\). Kehrwert bilden, dann potenzieren.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-31.html#potenz" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 2 GESETZE ================= -->
+<section id="gesetze">
+<h2><span class="nr">2</span>Die Potenzgesetze</h2>
+<div class="kasten">
+  <h3>Fünf Gesetze, an Beispielen nachgezählt</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="p2sel"></select><button class="btn play" id="p2step">Schritt ›</button><button class="btn" id="p2all">alle Schritte</button></div>
+      <div class="term steps-k" id="p2" style="text-align:left;font-size:20px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Gleiche Basis</b><br>
+      \(a^m\cdot a^n=a^{m+n}\) &nbsp; Exponenten addieren<br>
+      \(a^m:a^n=\dfrac{a^m}{a^n}=a^{m-n}\) &nbsp; Exponenten subtrahieren<br>
+      \(\left(a^m\right)^n=a^{m\cdot n}\) &nbsp; Exponenten multiplizieren</p>
+      <p class="def"><b>Gleicher Exponent</b><br>
+      \(a^n\cdot b^n=(a\cdot b)^n\)<br>
+      \(\dfrac{a^n}{b^n}=\left(\dfrac{a}{b}\right)^n\)</p>
+      <p>Die Gesetze gelten für alle ganzen Exponenten, auch für negative. Für <b>Summen</b> gibt es kein Potenzgesetz: \(a^2+a^3\) lässt sich nicht zusammenfassen.</p>
+      <p class="hint">Resultate schreibt man üblicherweise ohne negative Exponenten: \(x^{-3}=\dfrac{1}{x^3}\).</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Stimmt das? Die Einsetzprobe entlarvt typische Fehler</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="p3sel"></select><button class="btn play" id="p3go">▶ Zahlen einsetzen</button></div>
+      <div class="term" id="p3t" style="font-size:24px;margin-top:10px"></div>
+      <div id="p3r"></div>
+    </div>
+    <div class="txt">
+      <p>Eine Umformung ist nur richtig, wenn beide Seiten für <b>jede</b> erlaubte Zahl denselben Wert haben. Ein einziges Gegenbeispiel widerlegt sie.</p>
+      <p class="def">Setze einfache Zahlen ein, zum Beispiel \(a=2\) und \(b=3\). Nicht 0 oder 1 nehmen: Dort stimmen auch falsche Regeln oft zufällig.</p>
+      <p class="hint">Die häufigsten Fehler: Exponenten multiplizieren statt addieren, Potenzen von Summen einzeln potenzieren, das Minus ohne Klammer zur Basis zählen.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-31.html#gesetze" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 3 WISSENSCHAFTLICHE DARSTELLUNG ================= -->
+<section id="wiss">
+<h2><span class="nr">3</span>Grosse und kleine Zahlen: wissenschaftliche Darstellung</h2>
+<div class="kasten">
+  <h3>Zahl = Vorfaktor mal Zehnerpotenz</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><input class="inp w" id="w4n" value="384000000" inputmode="decimal"><button class="btn play" id="w4go">▶ umwandeln</button></div>
+      <div class="ctrl"><span class="hint" style="margin:0">Beispiele:</span><button class="btn" data-n="384000000">Distanz Erde–Mond in m</button><button class="btn" data-n="0.00000007">Virus in m</button><button class="btn" data-n="8100000000">Menschen</button><button class="btn" data-n="0.000025">Haar in m</button></div>
+      <div class="term" id="w4t" style="font-size:24px;margin-top:10px"></div>
+      <div class="cap" id="w4c"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Wissenschaftliche Darstellung:</b> \(a\cdot10^n\) mit \(1\le a&lt;10\) und ganzem Exponenten \(n\). Vor dem Dezimalpunkt steht genau <b>eine</b> Ziffer, die nicht null ist.</p>
+      <p class="def"><b>Grosse Zahl:</b> Punkt um \(n\) Stellen nach <b>links</b> schieben, Exponent \(+n\).<br><b>Kleine Zahl:</b> Punkt um \(n\) Stellen nach <b>rechts</b> schieben, Exponent \(-n\).</p>
+      <div class="tw"><table class="t">
+        <tr><th>Vorsatz</th><th>Zeichen</th><th>Faktor</th><th>Vorsatz</th><th>Zeichen</th><th>Faktor</th></tr>
+        <tr><td>Kilo</td><td>k</td><td>\(10^{3}\)</td><td>Milli</td><td>m</td><td>\(10^{-3}\)</td></tr>
+        <tr><td>Mega</td><td>M</td><td>\(10^{6}\)</td><td>Mikro</td><td>µ</td><td>\(10^{-6}\)</td></tr>
+        <tr><td>Giga</td><td>G</td><td>\(10^{9}\)</td><td>Nano</td><td>n</td><td>\(10^{-9}\)</td></tr>
+      </table></div>
+      <p class="hint">Auf dem Taschenrechner: Taste <code>EXP</code>, <code>EE</code> oder <code>×10ˣ</code>. Die Anzeige <code>3.84E8</code> bedeutet \(3.84\cdot10^8\).</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Rechnen mit Zehnerpotenzen</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="w5sel"></select><button class="btn play" id="w5step">Schritt ›</button><button class="btn" id="w5all">alle Schritte</button></div>
+      <div class="term steps-k" id="w5" style="text-align:left;font-size:20px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Multiplizieren und Dividieren:</b> Vorfaktoren und Zehnerpotenzen getrennt verrechnen (Potenzgesetze). Am Schluss prüfen, ob der Vorfaktor zwischen 1 und 10 liegt, sonst den Punkt verschieben.</p>
+      <p class="def"><b>Addieren und Subtrahieren:</b> Zuerst auf die <b>gleiche</b> Zehnerpotenz bringen, dann die Vorfaktoren addieren.</p>
+      <p class="hint">Punkt nach links (Vorfaktor wird kleiner): Exponent wird grösser. Punkt nach rechts: Exponent wird kleiner. Der Wert der Zahl bleibt gleich.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-31.html#wiss" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 4 WURZELN ================= -->
+<section id="wurzel">
+<h2><span class="nr">4</span>Radizieren: Wurzeln als Potenzen</h2>
+<div class="kasten">
+  <h3>Die Quadratwurzel ist die Seitenlänge des Quadrats</h3>
+  <div class="inhalt">
+    <div class="fig" id="f6">
+      <div class="kv"><label>Fläche \(A\) = <input type="range" id="q6a" min="1" max="36" step="1" value="16"></label><button class="btn play" id="q6play">▶ 1 bis 36</button></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Quadratwurzel:</b> \(\sqrt{a}\) ist diejenige <b>nicht negative</b> Zahl, deren Quadrat \(a\) ergibt. Sie ist nur für \(a\ge0\) definiert. \(a\) heisst <b>Radikand</b>.</p>
+      <p class="def"><b>\(n\)-te Wurzel:</b> \(\sqrt[n]{a}\) ist die nicht negative Zahl, deren \(n\)-te Potenz \(a\) ergibt: \(\sqrt[3]{8}=2\), weil \(2^3=8\). \(n\) heisst <b>Wurzelexponent</b>.</p>
+      <div class="live"><span class="k">Quadrat</span><span id="r6">–</span></div>
+      <p class="hint">Die meisten Wurzeln sind keine Brüche, sondern irrationale Zahlen: \(\sqrt2=1.41421\ldots\) bricht nie ab und wird nie periodisch.</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Potenzdarstellung eines Wurzelterms</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="q7sel"></select><button class="btn play" id="q7step">Schritt ›</button><button class="btn" id="q7all">alle Schritte</button></div>
+      <div class="term steps-k" id="q7" style="text-align:left;font-size:20px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Wurzel als Potenz:</b> \[\sqrt[n]{a}=a^{\frac1n}\qquad\sqrt[n]{a^m}=a^{\frac mn}\] Der Wurzelexponent steht im <b>Nenner</b>, der Exponent des Radikanden im <b>Zähler</b>.</p>
+      <p class="lila def" style="border-left-color:#c9b8e6"><b>Warum?</b> Die Potenzgesetze sollen weiter gelten: \(\left(a^{\frac12}\right)^2=a^{\frac12\cdot2}=a^1=a\). Die Zahl \(a^{\frac12}\) ergibt quadriert \(a\), also ist sie \(\sqrt a\).</p>
+      <p>Mit der Potenzschreibweise rechnet man Wurzelterme mit den bekannten fünf Gesetzen. Daraus folgen die Wurzelgesetze, zum Beispiel \(\sqrt{a}\cdot\sqrt{b}=\sqrt{a\cdot b}\).</p>
+      <p class="hint">Voraussetzung: Basis \(a&gt;0\). Für Summen gibt es auch hier kein Gesetz: \(\sqrt{9+16}=5\), aber \(\sqrt9+\sqrt{16}=7\).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-31.html#wurzel" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 5 TEXTAUFGABEN ================= -->
+<section id="text">
+<h2><span class="nr">5</span>Textaufgaben</h2>
+<div class="kasten">
+  <h3>Vom Text zur Rechnung mit Potenzen</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="t8sel"></select><button class="btn play" id="t8step">Schritt ›</button><button class="btn" id="t8all">alle Schritte</button></div>
+      <p id="t8q" style="margin:10px 0 0"></p>
+      <div class="term steps-k" id="t8" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Vorgehen:</b> 1. Gegebene Grössen herausschreiben und in die <b>gleiche Einheit</b> umrechnen. 2. Zahlen als Zehnerpotenzen schreiben. 3. Rechnen: Vorfaktoren und Zehnerpotenzen getrennt. 4. Resultat mit Einheit angeben und überschlagen, ob die Grössenordnung stimmen kann.</p>
+      <p class="def"><b>Wiederholtes Verdoppeln</b> (oder Vervielfachen) führt auf eine Potenz: Nach \(n\) Verdoppelungen ist aus dem Anfangswert \(A\) der Wert \(A\cdot2^n\) geworden.</p>
+      <p class="hint">Volumen und Seitenlänge eines Würfels hängen über die dritte Potenz und die dritte Wurzel zusammen: \(V=s^3\), \(s=\sqrt[3]{V}\).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-31.html#text" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<section id="training">
+<h2><span class="nr">6</span>Trainer</h2>
+<div class="kasten">
+  <h3>Unbegrenzt viele Aufgaben mit Lösungsweg</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 12px"><select class="sel" id="ttyp"></select><button class="btn play" id="tneu">Neue Aufgabe</button><span class="score" id="tscore"></span></div>
+    <p class="sans" style="font-weight:700;color:var(--kopf-d);margin:0 0 4px" id="ttitel"></p>
+    <div id="tq" class="trainer-q"></div>
+    <div class="antwort"><span id="tziel"></span><input id="tin" class="inp w" autocomplete="off" style="width:260px;max-width:100%"><button class="btn" id="tcheck">Prüfen</button><button class="btn" id="tsol">Lösungsweg</button></div>
+    <div class="fb" id="tfb"></div>
+    <div class="loesung" id="tl"></div>
+    <p class="hint">Eingabe: Brüche mit <code>/</code>, z. B. <code>1/8</code>. Wissenschaftliche Darstellung als <code>3.2*10^5</code> oder <code>4.1*10^-3</code>. Dezimalzahlen mit Punkt.</p>
+  </div>
+</div>
+</section>
+<section id="quiz">
+<h2><span class="nr">7</span>Quiz</h2>
+<div class="kasten">
+  <h3>Quiz zu allen Bereichen von 3.1</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 4px"><select class="sel" id="qarea"></select>
+      <select class="sel" id="qn"><option value="5">5 Fragen</option><option value="10" selected>10 Fragen</option><option value="15">15 Fragen</option><option value="20">20 Fragen</option></select>
+      <button class="btn play" id="qneu">Neue Runde</button><span class="score" id="qstat" style="margin-left:auto"></span></div>
+    <div class="bar"><div id="qbar" style="width:0"></div></div>
+    <div class="uebung">
+      <div><div class="ctrl" id="qsk" style="margin:0 0 6px"></div><div class="qbox" id="qbox"></div><p class="hint" id="qhint"></p></div>
+      <div><p class="qtopic" id="qtop"></p><div id="qq"></div><div class="opts" id="qo"></div><div id="qfb"></div><div class="ctrl"><button class="btn" id="qnext" hidden>Nächste Frage ›</button></div></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<footer><span>Raphael Arnold Kohler</span><span>IDM EA Mathematik · Lehrplan 3.1 Potenzgesetze</span></footer>
+
+<script src="common.js"></script>
+<script src="b2.js"></script>
+<script src="b3.js"></script>
+<script src="quiz-31.js"></script>
+<script src="3-1.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

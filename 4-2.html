@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 Einfache kombinatorische Probleme – Unterrichtsblock 4</title>
+<link rel="stylesheet" href="schriften.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="b4t">
+<div class="blocknav"><div class="in"><a href="index.html">Block 1</a><a href="index2.html">Block 2</a><a href="index3.html">Block 3</a><a href="index4.html">Block 4</a></div></div>
+
+<header class="kopf">
+  <div class="kopf-in">
+    <div class="crumb">IDM EA Mathematik · Unterrichtsblock 4 · 4.2 Einfache kombinatorische Probleme</div>
+    <h1>Kombinatorik: geschickt zählen</h1>
+    <p class="lead">Wie viele Menüs, Codes, Sitzordnungen oder Mannschaften sind möglich? Die Kombinatorik zählt, ohne alles aufzuschreiben. Mit wenigen Grundideen übersetzt du solche Fragen in Terme und Gleichungen. Probiere jede Idee zuerst mit kleinen Zahlen aus und beobachte das Muster.</p>
+  </div>
+</header>
+<nav class="top"><div class="in"><a href="#produkt">1 Produktregel</a><a href="#anordnen">2 Anordnen</a><a href="#auswahl">3 Auswählen</a><a href="#terme">4 Terme und Gleichungen</a><a href="#training">5 Trainer</a><a href="#quiz">6 Quiz</a></div></nav>
+<div class="register">Kombinatorik</div>
+<main>
+
+<div class="kasten">
+  <h3>Das Wichtigste in drei Sätzen</h3>
+  <div class="inhalt voll">
+    <p style="margin:0">1. <b>Produktregel:</b> Folgen mehrere Entscheidungen aufeinander, werden die Anzahlen der Möglichkeiten <b>multipliziert</b>. &nbsp; 2. <b>Zwei Fragen</b> klären jede Aufgabe: Spielt die <b>Reihenfolge</b> eine Rolle? Darf sich etwas <b>wiederholen</b>? &nbsp; 3. Spielt die Reihenfolge keine Rolle, wird durch die Anzahl der Anordnungen <b>dividiert</b>.</p>
+  </div>
+</div>
+
+<!-- ================= 1 PRODUKTREGEL ================= -->
+<section id="produkt">
+<h2><span class="nr">1</span>Produktregel und Baumdiagramm</h2>
+<div class="kasten">
+  <h3>Jeder Weg durch den Baum ist eine Möglichkeit</h3>
+  <div class="inhalt">
+    <div class="fig" id="f1">
+      <div class="kv"><label style="color:#2f78a8">Vorspeisen <input type="range" id="b1a" min="1" max="4" step="1" value="2"></label><label style="color:#a65b12">Hauptgänge <input type="range" id="b1b" min="1" max="4" step="1" value="3"></label><label style="color:#2f8f5f">Desserts <input type="range" id="b1c" min="1" max="3" step="1" value="2"></label></div>
+    </div>
+    <div class="txt">
+      <p>Ein Menü besteht aus einer Vorspeise, einem Hauptgang und einem Dessert. Wie viele verschiedene Menüs kann man zusammenstellen?</p>
+      <p class="def"><b>Baumdiagramm:</b> Jede Stufe steht für eine Entscheidung, jede Verzweigung für eine Möglichkeit. Jeder Weg von links nach rechts ist ein Menü.</p>
+      <p class="def"><b>Produktregel:</b> Gibt es für die 1. Entscheidung \(n_1\), für die 2. Entscheidung \(n_2\), für die 3. Entscheidung \(n_3\) Möglichkeiten, dann gibt es insgesamt \[n_1\cdot n_2\cdot n_3\] verschiedene Ergebnisse.</p>
+      <div class="live"><span class="k">Anzahl Menüs</span><span id="r1">–</span></div>
+      <p class="hint">Voraussetzung: Die Anzahl der Möglichkeiten einer Stufe hängt nicht davon ab, was vorher gewählt wurde. «Und» zwischen den Entscheidungen heisst multiplizieren, «oder» heisst addieren.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-42.html#produkt" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 2 ANORDNEN ================= -->
+<section id="anordnen">
+<h2><span class="nr">2</span>Anordnen: alle in eine Reihenfolge bringen</h2>
+<div class="kasten">
+  <h3>Für jeden Platz bleibt eine Möglichkeit weniger</h3>
+  <div class="inhalt">
+    <div>
+      <div class="kv"><label>Anzahl Personen \(n\) = <input type="range" id="a2n" min="1" max="5" step="1" value="3"></label></div>
+      <div class="term" id="a2t" style="font-size:22px;margin-top:6px"></div>
+      <div class="liste" id="a2l"></div>
+      <p class="hint" id="a2h"></p>
+    </div>
+    <div class="txt">
+      <p>Auf wie viele Arten können sich \(n\) Personen in einer Reihe aufstellen?</p>
+      <p class="def">Für den 1. Platz gibt es \(n\) Möglichkeiten, für den 2. Platz noch \(n-1\), für den 3. Platz \(n-2\) und so weiter. Für den letzten Platz bleibt genau eine Person.</p>
+      <p class="def"><b>Fakultät:</b> \[n!=n\cdot(n-1)\cdot(n-2)\cdot\ldots\cdot2\cdot1\] gelesen «\(n\) Fakultät». So viele Reihenfolgen gibt es für \(n\) verschiedene Dinge. Festlegung: \(0!=1\).</p>
+      <div class="tw"><table class="hn"><tr><th>\(n\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>10</td></tr><tr><th>\(n!\)</th><td>1</td><td>2</td><td>6</td><td>24</td><td>120</td><td>720</td><td>5040</td><td>3′628′800</td></tr></table></div>
+      <p class="hint">Fakultäten wachsen extrem schnell. Taschenrechner: Taste <code>x!</code> oder <code>n!</code>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Sonderfälle beim Anordnen</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="a3sel"></select><button class="btn play" id="a3step">Schritt ›</button><button class="btn" id="a3all">alle Schritte</button></div>
+      <p id="a3q" style="margin:10px 0 0"></p>
+      <div class="term steps-k" id="a3" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Gleiche Elemente:</b> Kommen Elemente mehrfach vor, sind manche Anordnungen nicht unterscheidbar. Man dividiert durch die Anzahl der Vertauschungen der gleichen Elemente.</p>
+      <p class="def"><b>Bedingungen:</b> Zuerst die Plätze besetzen, für die eine Einschränkung gilt. Sollen zwei Elemente nebeneinander stehen, fasst man sie zu einem «Block» zusammen.</p>
+      <p class="hint">Fakultäten kürzen: \(\dfrac{7!}{5!}=\dfrac{7\cdot6\cdot5!}{5!}=7\cdot6=42\).</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-42.html#anordnen" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 3 AUSWÄHLEN ================= -->
+<section id="auswahl">
+<h2><span class="nr">3</span>Auswählen: \(k\) aus \(n\)</h2>
+<div class="kasten">
+  <h3>Zwei Fragen entscheiden: Reihenfolge? Wiederholung?</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><button class="btn on" data-w="vw">Reihenfolge wichtig, mit Wiederholung</button><button class="btn" data-w="vo">Reihenfolge wichtig, ohne Wiederholung</button><button class="btn" data-w="ko">Reihenfolge egal, ohne Wiederholung</button></div>
+      <div class="kv"><label>Elemente \(n\) = <input type="range" id="w4n" min="2" max="6" step="1" value="4"></label><label>Auswahl \(k\) = <input type="range" id="w4k" min="1" max="4" step="1" value="2"></label></div>
+      <div class="term" id="w4t" style="font-size:21px;margin-top:6px"></div>
+      <div class="liste" id="w4l"></div>
+      <p class="hint" id="w4h"></p>
+    </div>
+    <div class="txt">
+      <p>Aus \(n\) verschiedenen Elementen werden \(k\) ausgewählt.</p>
+      <div class="tw"><table class="t">
+        <tr><th>Situation</th><th>Anzahl</th><th>Beispiel</th></tr>
+        <tr data-w="vw"><td>Reihenfolge wichtig, <b>mit</b> Wiederholung</td><td>\(n^k\)</td><td>Zahlenschloss, PIN</td></tr>
+        <tr data-w="vo"><td>Reihenfolge wichtig, <b>ohne</b> Wiederholung</td><td>\(n\cdot(n-1)\cdot\ldots\) (\(k\) Faktoren)</td><td>Podest, Ämter verteilen</td></tr>
+        <tr data-w="ko"><td>Reihenfolge <b>egal</b>, ohne Wiederholung</td><td>\(\dfrac{n\cdot(n-1)\cdot\ldots}{k!}\)</td><td>Lotto, Team bilden, Händeschütteln</td></tr>
+      </table></div>
+      <p class="def"><b>Reihenfolge egal:</b> Jede Auswahl von \(k\) Elementen wurde beim Zählen mit Reihenfolge \(k!\)-mal gezählt, einmal für jede Anordnung. Darum wird durch \(k!\) dividiert.</p>
+      <p class="hint">Für die Anzahl Auswahlen ohne Reihenfolge schreibt man auch \(\dbinom{n}{k}\), gelesen «\(n\) tief \(k\)». Taschenrechner: Taste <code>nCr</code>.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-42.html#auswahl" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<!-- ================= 4 TERME UND GLEICHUNGEN ================= -->
+<section id="terme">
+<h2><span class="nr">4</span>Mathematisieren: vom Text zum Term und zur Gleichung</h2>
+<div class="kasten">
+  <h3>Mit kleinen Zahlen probieren, Muster erkennen, Term aufstellen</h3>
+  <div class="inhalt">
+    <div>
+      <div class="ctrl"><select class="sel" id="m5sel"></select><button class="btn play" id="m5step">Schritt ›</button><button class="btn" id="m5all">alle Schritte</button></div>
+      <p id="m5q" style="margin:10px 0 0"></p>
+      <div class="term steps-k" id="m5" style="text-align:left;font-size:19px;margin-top:10px"></div>
+    </div>
+    <div class="txt">
+      <p class="def"><b>Vorgehen:</b> 1. Die Situation mit kleinen Zahlen durchspielen (Skizze, Liste, Baum). 2. Die zwei Fragen stellen: Reihenfolge? Wiederholung? 3. Die Anzahl als <b>Term</b> mit der Variablen \(n\) schreiben. 4. Ist die Anzahl gegeben und \(n\) gesucht, entsteht eine <b>Gleichung</b>.</p>
+      <p class="def"><b>Gleichungen wie \(n\cdot(n-1)=56\)</b> löst man hier durch überlegtes Probieren: Gesucht sind zwei aufeinanderfolgende natürliche Zahlen mit dem Produkt 56. Wegen \(\sqrt{56}\approx7.5\) sind es 7 und 8.</p>
+      <p class="hint">Kontrolliere den Term immer mit einem kleinen Fall, den du von Hand auszählen kannst.</p>
+    </div>
+  </div>
+</div>
+
+<div class="kasten">
+  <h3>Händeschütteln: Jede Verbindung ist ein Händedruck</h3>
+  <div class="inhalt">
+    <div class="fig" id="f6">
+      <div class="kv"><label>Personen \(n\) = <input type="range" id="h6n" min="2" max="10" step="1" value="5"></label></div>
+    </div>
+    <div class="txt">
+      <p>\(n\) Personen begrüssen sich, jede gibt jeder anderen einmal die Hand.</p>
+      <p class="def">Jede der \(n\) Personen schüttelt \(n-1\) Hände: \(n\cdot(n-1)\). Dabei wurde jeder Händedruck <b>doppelt</b> gezählt (einmal von jeder Seite). Also: \[\text{Anzahl}=\dfrac{n\cdot(n-1)}{2}\]</p>
+      <div class="live"><span class="k">Anzahl Händedrücke</span><span id="r6">–</span></div>
+      <p class="hint">Derselbe Term zählt die Spiele eines Turniers «jeder gegen jeden», die Verbindungsstrecken zwischen \(n\) Punkten und die Zweierteams aus \(n\) Personen.</p>
+    </div>
+  </div>
+</div>
+<p class="auflink"><a href="aufgaben-42.html#terme" target="_blank" rel="noopener">✎ Übungsaufgaben mit Lösungen zu diesem Abschnitt (neuer Tab)</a></p>
+</section>
+
+<section id="training">
+<h2><span class="nr">5</span>Trainer</h2>
+<div class="kasten">
+  <h3>Unbegrenzt viele Aufgaben mit Lösungsweg</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 12px"><select class="sel" id="ttyp"></select><button class="btn play" id="tneu">Neue Aufgabe</button><span class="score" id="tscore"></span></div>
+    <p class="sans" style="font-weight:700;color:var(--kopf-d);margin:0 0 4px" id="ttitel"></p>
+    <div id="tq" class="trainer-q"></div>
+    <div class="antwort"><span id="tziel"></span><input id="tin" class="inp w" autocomplete="off" style="width:260px;max-width:100%"><button class="btn" id="tcheck">Prüfen</button><button class="btn" id="tsol">Lösungsweg</button></div>
+    <div class="fb" id="tfb"></div>
+    <div class="loesung" id="tl"></div>
+    <p class="hint">Gib die Anzahl als ganze Zahl ein. Tausender-Apostrophe kannst du weglassen.</p>
+  </div>
+</div>
+</section>
+<section id="quiz">
+<h2><span class="nr">6</span>Quiz</h2>
+<div class="kasten">
+  <h3>Quiz zu allen Bereichen von 4.2</h3>
+  <div class="inhalt voll">
+    <div class="ctrl" style="margin:0 0 4px"><select class="sel" id="qarea"></select>
+      <select class="sel" id="qn"><option value="5">5 Fragen</option><option value="10" selected>10 Fragen</option><option value="15">15 Fragen</option><option value="20">20 Fragen</option></select>
+      <button class="btn play" id="qneu">Neue Runde</button><span class="score" id="qstat" style="margin-left:auto"></span></div>
+    <div class="bar"><div id="qbar" style="width:0"></div></div>
+    <div class="uebung">
+      <div><div class="ctrl" id="qsk" style="margin:0 0 6px"></div><div class="qbox" id="qbox"></div><p class="hint" id="qhint"></p></div>
+      <div><p class="qtopic" id="qtop"></p><div id="qq"></div><div class="opts" id="qo"></div><div id="qfb"></div><div class="ctrl"><button class="btn" id="qnext" hidden>Nächste Frage ›</button></div></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<footer><span>Raphael Arnold Kohler</span><span>IDM EA Mathematik · Lehrplan 4.2 Einfache kombinatorische Probleme</span></footer>
+
+<script src="common.js"></script>
+<script src="b2.js"></script>
+<script src="b3.js"></script>
+<script src="quiz-42.js"></script>
+<script src="4-2.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
