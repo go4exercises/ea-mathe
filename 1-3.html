@@ -97,7 +97,7 @@ window.MathJax = {
       <div class="ctrl">
         <button class="btn play" id="c2play">▶ Schenkel einmal ganz herumdrehen</button>
       </div>
-      <p class="hint">Ziehe \(Q\) (2. Schenkel), \(P\) (1. Schenkel) oder den Scheitel \(S\). Bei 90° und 180° rastet der Schenkel ein.</p>
+      <p class="hint">Ziehe \(Q\) (2. Schenkel), \(P\) (1. Schenkel) oder den Scheitel \(S\). Bei 90°, 180° und 270° rastet der Schenkel ein.</p>
     </div>
     <div class="txt">
       <p class="def">Zwei Strahlen mit gemeinsamem Anfangspunkt bilden einen <b>Winkel</b>. Die Strahlen heissen <b>Schenkel</b>, der gemeinsame Anfangspunkt <b>Scheitel</b> \(S\).</p>
@@ -218,7 +218,7 @@ window.MathJax = {
     <div class="txt">
       <p class="def">Die <b>Ecken</b> werden mit Grossbuchstaben \(A,\ B,\ C\) <b>gegen den Uhrzeigersinn</b> beschriftet.</p>
       <p class="def">Die <b>Seite</b>, die einer Ecke gegenüberliegt, erhält den gleichen Kleinbuchstaben: \(a=|\overline{BC}|\), \(b=|\overline{CA}|\), \(c=|\overline{AB}|\).</p>
-      <p class="def">Die <b>Innenwinkel</b>: \(\alpha\) bei \(A\), \(\beta\) bei \(B\), \(\gamma\) bei \(C\). Zum Beispiel ist \(\gamma=\angle BCA\).</p>
+      <p class="def">Die <b>Innenwinkel</b>: \(\alpha\) bei \(A\), \(\beta\) bei \(B\), \(\gamma\) bei \(C\). Zum Beispiel ist \(\gamma=\angle ACB\).</p>
       <p>Schreibweise für das Dreieck: \(\triangle ABC\)</p>
       <div class="live"><span class="k">Messung</span><span id="r4"></span></div>
     </div>
@@ -389,7 +389,7 @@ window.MathJax = {
       <div class="cap" id="cap9">
         <p data-s="0">Gilt \(\alpha+\beta+\gamma=180^\circ\) für <i>jedes</i> Dreieck? Verändere das Dreieck und beobachte die Summe. Der Beweis zeigt, warum.</p>
         <p data-s="1" hidden><b>Schritt 1:</b> Durch \(C\) wird die Parallele \(p\parallel AB\) gezeichnet.</p>
-        <p data-s="2" hidden><b>Schritt 2:</b> \(\alpha\) wird um \(180^\circ\) um die Mitte von \(\overline{AC}\) gedreht. Es landet bei \(C\) zwischen \(p\) und \(b\): <b>Wechselwinkel</b> an den Parallelen \(p\) und \(AB\).</p>
+        <p data-s="2" hidden><b>Schritt 2:</b> \(\alpha\) wird um \(180^\circ\) um die Mitte von \(\overline{AC}\) gedreht. Er landet bei \(C\) zwischen \(p\) und \(b\): <b>Wechselwinkel</b> an den Parallelen \(p\) und \(AB\).</p>
         <p data-s="3" hidden><b>Schritt 3:</b> Ebenso \(\beta\) um die Mitte von \(\overline{BC}\): wieder ein Wechselwinkel, jetzt zwischen \(a\) und \(p\).</p>
         <p data-s="4" hidden><b>Schritt 4:</b> Bei \(C\) liegen \(\alpha\), \(\gamma\) und \(\beta\) lückenlos nebeneinander auf der Geraden \(p\) und bilden einen gestreckten Winkel. Also gilt \(\alpha+\beta+\gamma=180^\circ\).</p>
       </div>
@@ -772,7 +772,7 @@ window.MathJax = {
       const own={ms:'U',sh:'S',hoe:'H'}[mode];for(const [q,n,c] of[[U,'U',C.or],[S,'S',C.vi],[H,'H',C.rot]]){f.dot(q,4,c);if(!(n===own&&p>=3))f.text(f.inView(V.add(q,{x:-0.38,y:0.38})),n,'lbl sm',{fill:c})}
       eu=V.dist(U,H)>0.05?`<br><b>Eulersche Gerade:</b> <i>U</i>, <i>S</i> und <i>H</i> liegen immer auf einer Geraden, und es gilt <i>|</i><span class="ov">SH</span><i>|</i> = 2 · <i>|</i><span class="ov">US</span><i>|</i> (${fmt(V.dist(S,H),2)} = 2 · ${fmt(V.dist(U,S),2)}).`:'<br>Im gleichseitigen Dreieck fallen <i>U</i>, <i>S</i>, <i>H</i> (und <i>I</i>) zusammen.'}
     const r6=document.getElementById('r6');const s=TRI.sides(A,B,Cc);const wtxt={spitz:'spitzwinklig',recht:'rechtwinklig',stumpf:'stumpfwinklig'}[ty.w];
-    if(mode==='ms'){const U=res.U;const lage=ty.w==='spitz'?'innerhalb des Dreiecks':ty.w==='recht'?'genau in der Mitte der Hypotenuse (Thaleskreis!)':'ausserhalb des Dreiecks';
+    if(mode==='ms'){const U=res.U;const lage=ty.w==='spitz'?'innerhalb des Dreiecks':ty.w==='recht'?'genau in der Mitte der Hypotenuse':'ausserhalb des Dreiecks';
       r6.innerHTML=`<i>|</i><span class="ov">UA</span><i>|</i> = ${cm(V.dist(U,A))} &nbsp; <i>|</i><span class="ov">UB</span><i>|</i> = ${cm(V.dist(U,B))} &nbsp; <i>|</i><span class="ov">UC</span><i>|</i> = ${cm(V.dist(U,Cc))}<br>Das Dreieck ist ${wtxt}: <i>U</i> liegt ${lage}.`}
     else if(mode==='wh'){const I=res.I;const d=(X,Y)=>V.dist(I,footOf(I,X,Y).p);
       r6.innerHTML=`Abstände von <i>I</i> zu den Seiten: ${cm(d(B,Cc))}, ${cm(d(Cc,A))}, ${cm(d(A,B))}<br>Alle gleich: das ist der Inkreisradius <i>ρ</i>. <i>I</i> liegt immer innerhalb.`}
@@ -974,7 +974,7 @@ window.MathJax = {
         f.text(V.add(V.mid(P.C,H),V.mul(d,0.38)),'h_c','lbl sm',{fill:C.rot});
         const x=ang2(P.C,P.A,H);f.angle(P.C,x.a1,x.a2,Object.assign({r:1.1,lab:'ε',right:false},OR))}})}},
     wh(){let al=rnd(30,80),be=rnd(30,140-al);if((180-al-be)%2)be+=1;const ga=180-al-be,de=180-al-ga/2;return{titel:'Dreieck mit Winkelhalbierender',
-      q:String.raw`<p>Im Dreieck \(ABC\) ist \(\alpha=${al}^\circ\) und \(\beta=${be}^\circ\). Die Winkelhalbierende \(w_\gamma\) schneidet die Seite \(c\) im Punkt \(D\). Berechne \(\delta=\angle ADC\).</p>`,ziel:String.raw`\(\delta=\)`,ans:de,
+      q:String.raw`<p>Im Dreieck \(ABC\) ist \(\alpha=${al}^\circ\) und \(\beta=${be}^\circ\). Die Winkelhalbierende \(w_\gamma\) schneidet die Seite \(c\) im Punkt \(D\). Berechne \(\delta=\angle CDA\).</p>`,ziel:String.raw`\(\delta=\)`,ans:de,
       sol:String.raw`\[\gamma=180^\circ-\alpha-\beta=180^\circ-${al}^\circ-${be}^\circ=${ga}^\circ\]\[\tfrac{\gamma}{2}=${ga/2}^\circ\]<p>Im Teildreieck \(ADC\):</p>\[\delta=180^\circ-\alpha-\tfrac{\gamma}{2}=180^\circ-${al}^\circ-${ga/2}^\circ=${de}^\circ\]`,
       draw:f=>sketchTri(f,triFromAngles(al,be),{A:'b',B:'b'},{sides:false,after:(P)=>{const w=ang2(P.C,P.A,P.B),m=(w.a1+w.a2)/2,D=lineX(P.C,V.dir(m),P.A,V.sub(P.B,P.A));
         f.wedge(P.C,w.a1,m,0.8,{c:C.gr,f:C.grh});f.wedge(P.C,m,w.a2,0.8,{c:C.gr,f:C.grh});f.seg(P.C,D,{w:2,c:C.gr});f.dot(D,3.4,C.gr);f.text(V.add(D,{x:0,y:-0.45}),'D','lbl',{fill:C.gr});
@@ -1040,7 +1040,7 @@ window.MathJax = {
 /* ======================= Konstruktionsaufgaben fürs Heft (mit PDF) ======================= */
 (function(){
   const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const $=id=>document.getElementById(id);
-  const mn=v=>String(v).replace('-','−'),kx=v=>mn(fmt(v,1)),pt=p=>`(${kx(p.x)}; ${kx(p.y)})`,ptI=p=>`(${mn(p.x)}; ${mn(p.y)})`;
+  const mn=v=>String(v).replace('-','−'),kx=v=>mn(fmt(v,1)),pt=p=>`(${kx(p.x)} | ${kx(p.y)})`,ptI=p=>`(${mn(p.x)} | ${mn(p.y)})`;
   function tri(){for(;;){const A={x:rnd(-5,-2),y:rnd(-3,-1)},B={x:rnd(2,5),y:rnd(-3,-1)},Cc={x:rnd(-2,2),y:rnd(2,4)};const a=TRI.angles(A,B,Cc);
     if(Math.min(a.al,a.be,a.ga)>30&&Math.max(a.al,a.be,a.ga)<100)return{A,B,C:Cc}}}
   const TASKS={
@@ -1053,12 +1053,12 @@ window.MathJax = {
         draw(f){for(const [v,X,Y] of[[T.A,T.B,T.C],[T.B,T.C,T.A],[T.C,T.A,T.B]]){const M=V.mid(X,Y);f.seg(v,M,{c:C.vi,w:1.8});f.dot(M,3,C.vi)}f.dot(S,4,C.vi);f.text(V.add(S,{x:0.4,y:-0.35}),'S','lbl',{fill:C.vi})}}}},
     hoehen:{t:'Höhenschnittpunkt',q:'Fälle von jeder Ecke das Lot auf die gegenüberliegende Seite (bzw. ihre Verlängerung). Bestimme den Höhenschnittpunkt <i>H</i> und miss die Höhe <i>h<sub>c</sub></i>. Berechne damit den Flächeninhalt <i>A</i> = ½ · <i>c</i> · <i>h<sub>c</sub></i>.',mess:'<i>H</i> = ( ______ ; ______ ) &nbsp;&nbsp; <i>h<sub>c</sub></i> = ______ cm &nbsp;&nbsp; <i>A</i> = ______ cm²',
       sol(T){const H=TRI.H(T.A,T.B,T.C),Fc=footOf(T.C,T.A,T.B).p,hc=V.dist(T.C,Fc),c=V.dist(T.A,T.B),Ar=Math.abs(TRI.area2(T.A,T.B,T.C))/2;
-        return{txt:`<i>H</i> ≈ ${pt(H)}<br><i>h<sub>c</sub></i> ≈ ${cm(hc)}, &nbsp; <i>c</i> ≈ ${cm(c)}<br><i>A</i> = ½ · ${fmt(c,1)} cm · ${fmt(hc,1)} cm ≈ ${fmt(Ar,1)} cm²`,
+        return{txt:`<i>H</i> ≈ ${pt(H)}<br><i>h<sub>c</sub></i> ≈ ${cm(hc)}, &nbsp; <i>c</i> ≈ ${cm(c)}<br><i>A</i> = ½ · <i>c</i> · <i>h<sub>c</sub></i> ≈ ${fmt(Ar,1)} cm² (mit gerundeten Messwerten leicht abweichend)`,
         draw(f){for(const [v,X,Y] of[[T.A,T.B,T.C],[T.B,T.C,T.A],[T.C,T.A,T.B]]){const F=footOf(v,X,Y).p;f.seg(v,F,{c:C.rot,w:1.8});rmarkBetween(f,F,V.norm(V.sub(Y,X)),V.norm(V.sub(v,F)),0.35,C.rot)}
           f.dot(H,4,C.rot);f.text(V.add(H,{x:0.4,y:0.35}),'H','lbl',{fill:C.rot})}}}},
     lot:{t:'Lot fällen und Abstand messen',q:`Fälle das Lot vom Punkt <i>C</i> auf die Gerade <i>AB</i>. Bezeichne den Lotfusspunkt mit <i>F</i> und miss den Abstand <i>d</i> = ${OV('CF')}.`,mess:'<i>F</i> = ( ______ ; ______ ) &nbsp;&nbsp; <i>d</i> = ______ cm',
       sol(T){const F=footOf(T.C,T.A,T.B).p;return{txt:`<i>F</i> ≈ ${pt(F)}, &nbsp; <i>d</i> ≈ ${cm(V.dist(T.C,F))}`,draw(f){f.seg(T.C,F,{c:C.or,w:2});rmarkBetween(f,F,V.norm(V.sub(T.B,T.A)),V.norm(V.sub(T.C,F)),0.4,C.or);f.dot(F,3.6,C.or);f.text(V.add(F,{x:0.35,y:-0.42}),'F','lbl',{fill:C.or})}}}},
-    wh:{t:'Winkel halbieren',q:'Miss die Winkel <i>α</i>, <i>β</i> und <i>γ</i>. Halbiere den Winkel <i>γ</i> mit Zirkel und Lineal; die Winkelhalbierende schneidet <i>c</i> im Punkt <i>D</i>. Miss den Winkel <i>δ</i> = ∠<i>ADC</i> und kontrolliere ihn mit einer Rechnung.',mess:'<i>α</i> = ______° &nbsp; <i>β</i> = ______° &nbsp; <i>γ</i> = ______° &nbsp;&nbsp; <i>δ</i> = ______°',
+    wh:{t:'Winkel halbieren',q:'Miss die Winkel <i>α</i>, <i>β</i> und <i>γ</i>. Halbiere den Winkel <i>γ</i> mit Zirkel und Lineal; die Winkelhalbierende schneidet <i>c</i> im Punkt <i>D</i>. Miss den Winkel <i>δ</i> = ∠<i>CDA</i> und kontrolliere ihn mit einer Rechnung.',mess:'<i>α</i> = ______° &nbsp; <i>β</i> = ______° &nbsp; <i>γ</i> = ______° &nbsp;&nbsp; <i>δ</i> = ______°',
       sol(T){const a=TRI.angles(T.A,T.B,T.C),w=ang2(T.C,T.A,T.B),m=(w.a1+w.a2)/2,D=lineX(T.C,V.dir(m),T.A,V.sub(T.B,T.A)),de=180-a.al-a.ga/2;
         return{txt:`<i>α</i> ≈ ${gr(a.al)}, <i>β</i> ≈ ${gr(a.be)}, <i>γ</i> ≈ ${gr(a.ga)}<br><i>D</i> ≈ ${pt(D)}<br><i>δ</i> = 180° − <i>α</i> − <i>γ</i>/2 ≈ ${gr(de)}`,
         draw(f){f.seg(T.C,D,{c:C.gr,w:2});f.wedge(T.C,w.a1,m,0.8,{c:C.gr,f:C.grh});f.wedge(T.C,m,w.a2,0.8,{c:C.gr,f:C.grh});f.dot(D,3.6,C.gr);f.text(V.add(D,{x:0.3,y:-0.45}),'D','lbl',{fill:C.gr});

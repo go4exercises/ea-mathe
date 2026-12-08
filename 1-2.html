@@ -64,6 +64,7 @@ body.alg{--kopf:#5b7f95;--kopf-d:#46677d;--titel:#2f5f7c}
       <p class="def"><b>Term:</b> sinnvoller Rechenausdruck aus Zahlen, Variablen, Rechenzeichen und Klammern, z. B. \(3x^2-5x+7\).</p>
       <p class="def"><b>Variable:</b> Platzhalter für eine Zahl, meist ein Kleinbuchstabe (\(x,\ a,\ b,\ \ldots\)).</p>
       <p class="def"><b>Koeffizient:</b> der Zahlenfaktor vor der Variablen: In \(-5x\) ist \(-5\) der Koeffizient.</p>
+      <p class="def"><b>Glied, Monom:</b> Die durch Plus und Minus getrennten Teile eines Terms heissen Glieder: \(3x^2-5x+7\) hat die Glieder \(3x^2\), \(-5x\) und \(7\). Ein Term aus nur einem Glied (Zahl mal Variablen) heisst Monom, z. B. \(-5x\) oder \(3a^2b\).</p>
       <p class="def"><b>Gleichartige Terme</b> haben die gleichen Variablen mit den gleichen Exponenten: \(4x^2\) und \(-x^2\) sind gleichartig, \(4x^2\) und \(4x\) nicht. Nur gleichartige Terme kann man addieren: \(4x^2-x^2=3x^2\).</p>
       <div class="live"><span class="k">Rechnung</span><span id="r1"></span></div>
     </div>
@@ -144,9 +145,9 @@ body.alg{--kopf:#5b7f95;--kopf-d:#46677d;--titel:#2f5f7c}
     </div>
     <div class="txt">
       <p class="def"><b>Regel:</b> Jedes Glied wird durch das Monom dividiert: \((a+b):c=a:c+b:c\)</p>
-      <p class="def"><b>Monom durch Monom:</b> Koeffizienten dividieren, gleiche Variablen: Exponenten subtrahieren. \(12x^5:4x^2=3x^{3}\)</p>
+      <p class="def"><b>Monom durch Monom:</b> Koeffizienten dividieren, gleiche Variablen: Exponenten subtrahieren. \(12x^5:(4x^2)=3x^{3}\)</p>
       <p class="def"><b>Probe:</b> Ergebnis mal Divisor muss wieder den Dividenden ergeben.</p>
-      <p>Durch 0 darf nicht dividiert werden: Im Beispiel muss \(x\neq0\) gelten.</p>
+      <p>Durch 0 darf nicht dividiert werden: Die Variablen im Divisor dürfen nicht 0 sein (im ersten Beispiel \(x\neq0\)).</p>
     </div>
   </div>
 </div>
@@ -202,7 +203,7 @@ body.alg{--kopf:#5b7f95;--kopf-d:#46677d;--titel:#2f5f7c}
       <div><b>1. Ausklammern</b>Gemeinsamen Faktor (ggT der Koeffizienten und gemeinsame Variablen) vor die Klammer: \(6x^2y+9xy^2=3xy(2x+3y)\)</div>
       <div><b>2. Binomische Formel?</b>\(a^2-b^2=(a+b)(a-b)\)<br>\(a^2\pm2ab+b^2=(a\pm b)^2\)<br>z. B. \(25a^2-4=(5a+2)(5a-2)\)</div>
       <div><b>3. Zweiklammeransatz</b>\(x^2+px+q=(x+m)(x+n)\) mit \(m+n=p\) und \(m\cdot n=q\)<br>z. B. \(x^2+7x+12=(x+3)(x+4)\)</div>
-      <div><b>4. Kontrolle</b>Ist jede Klammer weiter zerlegbar? Ausmultiplizieren muss den Ausgangsterm ergeben: \(3x^2-12=3(x^2-4)=3(x+2)(x-2)\)</div>
+      <div><b>4. Kontrolle</b>Lässt sich eine Klammer noch weiter zerlegen? Ausmultiplizieren muss den Ausgangsterm ergeben: \(3x^2-12=3(x^2-4)=3(x+2)(x-2)\)</div>
     </div>
   </div>
 </div>
@@ -343,14 +344,14 @@ stepper('c3sel','t3','c3step','c3all','c3back',[
     $('r4').innerHTML=`\\((x${sgn(M)})(x${sgn(N)})=x^2${sgn(N)}x${sgn(M)}x${sgn(M*N)}\\)<br>\\(=${p.tex()}\\)`;typesetEl($('r4'))}
   $('c4play').addEventListener('click',()=>{k=0;$('r4').innerHTML='';tween(4400,t=>{k=t*4;f.render()},txt)});
   const ask=()=>{const sgn=v=>v<0?`-${-v}`:`+${v}`;$('r4').innerHTML=`\\((x${sgn(sm*m)})(x${sgn(sn*n)})=\\;?\\)`;typesetEl($('r4'))};
-  $('c4rnd').addEventListener('click',()=>{m=rnd(1,5);n=rnd(1,5);sm=Math.random()<0.3?-1:1;sn=Math.random()<0.3?-1:1;k=0;f.render();ask()});
+  $('c4rnd').addEventListener('click',()=>{m=rnd(2,5);n=rnd(2,5);sm=Math.random()<0.3?-1:1;sn=Math.random()<0.3?-1:1;k=0;f.render();ask()});
   k=0;f.render();ask();
 })();
 
 /* ======================= 4 Division ======================= */
 stepper('c5sel','t5','c5step','c5all',null,[
-  {name:'(12x³ − 8x² + 4x) : 4x',lines:[['(12x^3-8x^2+4x):4x'],['12x^3:4x-8x^2:4x+4x:4x','jedes Glied durch 4x teilen'],['3x^2-2x+1','Koeffizienten dividieren, Exponenten subtrahieren'],['\\text{Probe: }4x\\cdot(3x^2-2x+1)=12x^3-8x^2+4x\\ \\checkmark','']]},
-  {name:'(15a²b − 10ab²) : 5ab',lines:[['(15a^2b-10ab^2):5ab'],['15a^2b:5ab-10ab^2:5ab','jedes Glied durch 5ab teilen'],['3a-2b','a² : a = a, b : b = 1 usw.']]},
+  {name:'(12x³ − 8x² + 4x) : (4x)',lines:[['(12x^3-8x^2+4x):(4x)'],['12x^3:(4x)-8x^2:(4x)+4x:(4x)','jedes Glied durch 4x teilen'],['3x^2-2x+1','Koeffizienten dividieren, Exponenten subtrahieren'],['\\text{Probe: }4x\\cdot(3x^2-2x+1)=12x^3-8x^2+4x\\ \\checkmark','']]},
+  {name:'(15a²b − 10ab²) : (5ab)',lines:[['(15a^2b-10ab^2):(5ab)'],['15a^2b:(5ab)-10ab^2:(5ab)','jedes Glied durch 5ab teilen'],['3a-2b','a² : a = a, b : b = 1 usw.']]},
   {name:'(−6y⁴ + 9y²) : (−3y²)',lines:[['(-6y^4+9y^2):(-3y^2)'],['(-6y^4):(-3y^2)+9y^2:(-3y^2)','jedes Glied durch −3y² teilen'],['2y^2-3','Vorzeichenregel: (−) : (−) = +, (+) : (−) = −']]}]);
 
 /* ======================= 5 Binomische Formeln ======================= */
@@ -391,7 +392,7 @@ stepper('c5sel','t5','c5step','c5all',null,[
 /* ======================= Formeln anwenden ======================= */
 (function(){
   let rev=false;
-  function ex(){const v=pick(['x','m','u','r']),w={x:'y',m:'n',u:'v',r:'s'}[v],p=rnd(1,5),q=rnd(1,6),typ=rnd(1,3),withW=Math.random()<0.5;
+  function ex(){const v=pick(['x','m','u','r']),w={x:'y',m:'n',u:'v',r:'s'}[v],typ=rnd(1,3),withW=Math.random()<0.5;let p,q;do{p=rnd(1,5);q=rnd(1,6)}while(gcd(p,q)!==1);
     const A=p===1?v:`${p}${v}`,B=withW?(q===1?w:`${q}${w}`):String(q);const Ap=`(${A})`,Bp=withW?`(${B})`:B;
     const pa=Poly.v(v).scale(p),pb=withW?Poly.v(w).scale(q):Poly.c(q);
     const res=typ===1?pa.add(pb).pow(2):typ===2?pa.sub(pb).pow(2):pa.add(pb).mul(pa.sub(pb));
@@ -430,7 +431,7 @@ stepper('c5sel','t5','c5step','c5all',null,[
     if(!reveal){k=0;m=hit?hit[0]:1;n=hit?hit[1]:1;f.render();$('r8').innerHTML=`\\(x^2${sg(p)}x${sg(q)}=(x\\;?\\;)(x\\;?\\;)\\)`;typesetEl($('r8'));return}
     if(hit){[m,n]=hit;$('r8').innerHTML=`\\(x^2${sg(p)}x${sg(q)}=(x${sg(m)})(x${sg(n)})\\)`;k=0;if(p>0&&q>0)tween(4200,t=>{k=t*4;f.render()});else f.render()}
     else{$('r8').innerHTML=`Keine ganzzahligen \\(m\\), \\(n\\) gefunden: \\(x^2${sg(p)}x${sg(q)}\\) lässt sich so nicht zerlegen.`;f.render()}typesetEl($('r8'))}
-  $('c8go').addEventListener('click',()=>go(true));['c8p','c8q'].forEach(id=>$(id).addEventListener('input',()=>go(false)));$('c8rnd').addEventListener('click',()=>{const a=rnd(1,5),b=rnd(1,5),neg=Math.random()<0.35;const A=a,B=neg?-b:b;$('c8p').value=A+B;$('c8q').value=A*B;go(false)});go(false);
+  $('c8go').addEventListener('click',()=>go(true));['c8p','c8q'].forEach(id=>$(id).addEventListener('input',()=>go(false)));$('c8rnd').addEventListener('click',()=>{const a=rnd(1,5);let b=rnd(1,5);const neg=Math.random()<0.35;if(neg&&a===b)b=b%5+1;const A=a,B=neg?-b:b;$('c8p').value=A+B;$('c8q').value=A*B;go(false)});go(false);
 })();
 
 /* ======================= 7 Trainer ======================= */
@@ -441,30 +442,30 @@ stepper('c5sel','t5','c5step','c5all',null,[
   const T={
     vereinf:{label:'Terme addieren und subtrahieren',gen(){const v=L();const r=()=>pick([-5,-4,-3,-2,-1,1,2,3,4,5,6]);const A=[rnd(1,6),r(),r()],B=[rnd(1,4),r(),r()];
       const pa=Poly.v(v,2).scale(A[0]).add(Poly.v(v).scale(A[1])).add(Poly.c(A[2])),pb=Poly.v(v,2).scale(B[0]).add(Poly.v(v).scale(B[1])).add(Poly.c(B[2]));const res=pa.sub(pb);
-      return{q:`<p>Vereinfachen Sie so weit als möglich.</p>\\[(${tex(pa)})-(${tex(pb)})\\]`,ziel:'=',ph:'z. B. 2x^2+3x-1',check:s=>checkAlg(s,res,'vereinfacht'),
+      return{q:`<p>Vereinfache so weit als möglich.</p>\\[(${tex(pa)})-(${tex(pb)})\\]`,ziel:'=',ph:'z. B. 2x^2+3x-1',check:s=>checkAlg(s,res,'vereinfacht'),
         sol:`\\[\\begin{aligned}&(${tex(pa)})-(${tex(pb)})\\\\=\\;&${tex(pa)}${tex(pb.neg()).replace(/^(?!-)/,'+')}\\quad\\text{(Vorzeichen umkehren)}\\\\=\\;&${tex(res)}\\end{aligned}\\]`}}},
     klammern:{label:'Klammern auflösen und vereinfachen',gen(){const v=L();const a=rnd(2,6),b=rnd(2,4),c=rnd(1,6),d=rnd(2,7);
       if(Math.random()<0.5){const inner=Poly.v(v).scale(b).sub(Poly.c(b*c)).sub(Poly.v(v).scale(d));const res=Poly.v(v).scale(a).sub(inner);
-        return{q:`<p>Lösen Sie die Klammern auf und vereinfachen Sie so weit als möglich.</p>\\[${a}${v}-\\big(${b}(${v}-${c})-${d}${v}\\big)\\]`,ziel:'=',check:s=>checkAlg(s,res,'vereinfacht'),
+        return{q:`<p>Löse die Klammern auf und vereinfache so weit als möglich.</p>\\[${a}${v}-\\big(${b}(${v}-${c})-${d}${v}\\big)\\]`,ziel:'=',check:s=>checkAlg(s,res,'vereinfacht'),
           sol:`\\[\\begin{aligned}&${a}${v}-\\big(${b}(${v}-${c})-${d}${v}\\big)\\\\=\\;&${a}${v}-\\big(${b}${v}-${b*c}-${d}${v}\\big)\\\\=\\;&${a}${v}-\\big(${tex(inner)}\\big)\\\\=\\;&${a}${v}${tex(inner.neg()).replace(/^(?!-)/,'+')}\\\\=\\;&${tex(res)}\\end{aligned}\\]`}}
       const e=rnd(2,9);const inner=Poly.c(b).sub(Poly.v(v).scale(c).sub(Poly.c(d)));const res=Poly.v(v).scale(a).sub(inner).add(Poly.c(e));
-      return{q:`<p>Lösen Sie die Klammern auf und vereinfachen Sie so weit als möglich.</p>\\[${a}${v}-\\big[${b}-(${c===1?'':c}${v}-${d})\\big]+${e}\\]`,ziel:'=',check:s=>checkAlg(s,res,'vereinfacht'),
+      return{q:`<p>Löse die Klammern auf und vereinfache so weit als möglich.</p>\\[${a}${v}-\\big[${b}-(${c===1?'':c}${v}-${d})\\big]+${e}\\]`,ziel:'=',check:s=>checkAlg(s,res,'vereinfacht'),
         sol:`\\[\\begin{aligned}&${a}${v}-\\big[${b}-(${c===1?'':c}${v}-${d})\\big]+${e}\\\\=\\;&${a}${v}-\\big[${b}-${c===1?'':c}${v}+${d}\\big]+${e}\\\\=\\;&${a}${v}-\\big[${tex(inner)}\\big]+${e}\\\\=\\;&${a}${v}${tex(inner.neg()).replace(/^(?!-)/,'+')}+${e}\\\\=\\;&${tex(res)}\\end{aligned}\\]`}}},
     ausmult:{label:'Ausmultiplizieren und vereinfachen',gen(){const v=L();const a=rnd(1,6),b=pick([-7,-5,-3,-2,2,3,4,5,7]),c=rnd(1,9),d=pick([-6,-5,-4,-3,-2,2,3,4,6]);
       const P1=Poly.v(v).scale(a).add(Poly.c(b)),P2=Poly.c(c).add(Poly.v(v).scale(d));const res=P1.mul(P2);
       const parts=[Poly.v(v).scale(a).mul(Poly.c(c)),Poly.v(v).scale(a).mul(Poly.v(v).scale(d)),Poly.c(b).mul(Poly.c(c)),Poly.c(b).mul(Poly.v(v).scale(d))];
-      return{q:`<p>Multiplizieren Sie aus und vereinfachen Sie so weit als möglich.</p>\\[(${co(a,v)}${sg(b)})(${c}${d<0?'-':'+'}${co(Math.abs(d),v)})\\]`,ziel:'=',check:s=>checkAlg(s,res,'vereinfacht'),
+      return{q:`<p>Multipliziere aus und vereinfache so weit als möglich.</p>\\[(${co(a,v)}${sg(b)})(${c}${d<0?'-':'+'}${co(Math.abs(d),v)})\\]`,ziel:'=',check:s=>checkAlg(s,res,'vereinfacht'),
         sol:`<p>Jedes Glied mit jedem multiplizieren:</p>\\[\\begin{aligned}&(${co(a,v)}${sg(b)})(${c}${d<0?'-':'+'}${co(Math.abs(d),v)})\\\\=\\;&${parts.map((p,i)=>{const t=tex(p);return i&&!t.startsWith('-')?'+'+t:t}).join('')}\\\\=\\;&${tex(res)}\\end{aligned}\\]`}}},
     binom:{label:'Binomische Formeln anwenden',gen(){const v=L(),w=pick(['y','b','z','n'].filter(q=>q!==v));const p=rnd(1,6),q=rnd(1,7),typ=rnd(1,3),withW=Math.random()<0.4;
       const pa=Poly.v(v).scale(p),pb=withW?Poly.v(w).scale(q):Poly.c(q);const A=tex(pa),B=tex(pb);
       const res=typ===1?pa.add(pb).pow(2):typ===2?pa.sub(pb).pow(2):pa.add(pb).mul(pa.sub(pb));const lhs=typ===1?`(${A}+${B})^2`:typ===2?`(${A}-${B})^2`:`(${A}+${B})(${A}-${B})`;
-      return{q:`<p>Multiplizieren Sie aus (binomische Formel).</p>\\[${lhs}\\]`,ziel:'=',check:s=>checkAlg(s,res,'vereinfacht'),
+      return{q:`<p>Multipliziere aus (binomische Formel).</p>\\[${lhs}\\]`,ziel:'=',check:s=>checkAlg(s,res,'vereinfacht'),
         sol:`<p>${typ}. binomische Formel mit \\(a=${A}\\), \\(b=${B}\\):</p>\\[${lhs}=${typ===3?`(${A})^2-(${B})^2`:`(${A})^2${typ===1?'+':'-'}2\\cdot ${A}\\cdot ${B}+(${B})^2`}=${tex(res)}\\]`}}},
     division:{label:'Division durch ein Monom',gen(){const v=L();const c=rnd(2,6),e=rnd(1,2);const q=[rnd(1,5),pick([-4,-3,-2,2,3,4]),pick([-5,-3,-1,1,2,4])];
       const quot=Poly.v(v,2).scale(q[0]).add(Poly.v(v).scale(q[1])).add(Poly.c(q[2]));const mono=Poly.v(v,e).scale(c);const dvd=quot.mul(mono);
-      return{q:`<p>Dividieren Sie und vereinfachen Sie.</p>\\[(${tex(dvd)}):${tex(mono)}\\]`,ziel:'=',check:s=>checkAlg(s,quot,'vereinfacht'),
-        sol:`<p>Jedes Glied durch \\(${tex(mono)}\\) teilen:</p>\\[(${tex(dvd)}):${tex(mono)}=${tex(quot)}\\]<p>Probe: \\(${tex(mono)}\\cdot(${tex(quot)})=${tex(dvd)}\\)</p>`}}},
-    faktor:{label:'Zerlegen Sie in ein Produkt',gen(){const v=L();const typ=pick(['aus','aus2','b3','b12','zk','komb']);let res,sol,lin;
+      return{q:`<p>Dividiere und vereinfache.</p>\\[(${tex(dvd)}):(${tex(mono)})\\]`,ziel:'=',check:s=>checkAlg(s,quot,'vereinfacht'),
+        sol:`<p>Jedes Glied durch \\(${tex(mono)}\\) teilen:</p>\\[(${tex(dvd)}):(${tex(mono)})=${tex(quot)}\\]<p>Probe: \\(${tex(mono)}\\cdot(${tex(quot)})=${tex(dvd)}\\)</p>`}}},
+    faktor:{label:'In ein Produkt zerlegen',gen(){const v=L();const typ=pick(['aus','aus2','b3','b12','zk','komb']);let res,sol,lin;
       if(typ==='aus'){const g=rnd(2,6),a=rnd(1,5),b=pick([-7,-5,-3,-1,1,2,3,5,7]);if(gcd(a,b)!==1)return this.gen();const inner=Poly.v(v).scale(a).add(Poly.c(b));res=inner.mul(Poly.v(v).scale(g));lin=2;
         sol=`<p>Gemeinsamer Faktor: \\(${g}${v}\\)</p>\\[${tex(res)}=${g}${v}(${tex(inner)})\\]`}
       else if(typ==='aus2'){const w=pick(['y','b','z'].filter(q=>q!==v));const g=rnd(2,5),a=rnd(1,4),b=pick([-5,-3,-2,2,3,5]);if(gcd(a,b)!==1)return this.gen();const mono=Poly.v(v).mul(Poly.v(w)).scale(g);const inner=Poly.v(v).scale(a).add(Poly.v(w).scale(b));res=mono.mul(inner);lin=3;
@@ -473,11 +474,11 @@ stepper('c5sel','t5','c5step','c5all',null,[
         sol=`<p>3. binomische Formel mit \\(a=${tex(pa)}\\), \\(b=${b}\\):</p>\\[${tex(res)}=(${tex(pa)}+${b})(${tex(pa)}-${b})\\]`}
       else if(typ==='b12'){const a=rnd(1,4),b=rnd(1,7),s=pick([1,-1]);if(gcd(a,b)!==1)return this.gen();const pa=Poly.v(v).scale(a);const inner=pa.add(Poly.c(s*b));res=inner.pow(2);lin=2;
         sol=`<p>${s>0?'1.':'2.'} binomische Formel mit \\(a=${tex(pa)}\\), \\(b=${b}\\): Das mittlere Glied ist \\(${s>0?'+':'-'}2\\cdot ${tex(pa)}\\cdot ${b}\\).</p>\\[${tex(res)}=(${tex(inner)})^2\\]`}
-      else if(typ==='zk'){let m=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,10,20]),n=pick([-8,-5,-4,-3,-2,2,3,4,5,6,7]);if(m===-n)n++;const P1=Poly.v(v).add(Poly.c(m)),P2=Poly.v(v).add(Poly.c(n));res=P1.mul(P2);lin=2;
+      else if(typ==='zk'){let m=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,10,20]),n=pick([-8,-5,-4,-3,-2,2,3,4,5,6,7]);if(m===-n||m===n)n++;const P1=Poly.v(v).add(Poly.c(m)),P2=Poly.v(v).add(Poly.c(n));res=P1.mul(P2);lin=2;
         sol=`<p>Zweiklammeransatz: gesucht \\(m\\), \\(n\\) mit \\(m\\cdot n=${m*n}\\) und \\(m+n=${m+n}\\) → \\(m=${m}\\), \\(n=${n}\\).</p>\\[${tex(res)}=(${tex(P1)})(${tex(P2)})\\]`}
       else{const g=rnd(2,5),b=rnd(1,5);const inner=Poly.v(v).pow(2).sub(Poly.c(b*b));res=inner.scale(g);lin=2;
         sol=`<p>Zuerst ausklammern, dann 3. binomische Formel:</p>\\[${tex(res)}=${g}(${tex(inner)})=${g}(${v}+${b})(${v}-${b})\\]`}
-      return{q:`<p>Zerlegen Sie in ein Produkt.</p>\\[${tex(res)}\\]`,ziel:'=',ph:'z. B. 2(x+3)(x-3)',check:s=>checkAlg(s,res,'faktor',lin),sol}}}
+      return{q:`<p>Zerlege in ein Produkt.</p>\\[${tex(res)}\\]`,ziel:'=',ph:'z. B. 2(x+3)(x-3)',check:s=>checkAlg(s,res,'faktor',lin),sol}}}
   };
   runTrainer(T);
 })();

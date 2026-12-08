@@ -1,6 +1,6 @@
 "use strict";
 /* ======================= 4.2 Einfache kombinatorische Probleme ======================= */
-const ABC='ABCDEFGH';
+const ABC='ABCDEFGHIJ';
 const prodT=(n,k)=>Array.from({length:k},(_,i)=>n-i).join(R`\cdot `);
 const fallend=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};
 function perms(a){if(a.length<=1)return[a];const r=[];a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>r.push([x].concat(p))));return r}
@@ -55,7 +55,7 @@ stepper('m5',[
   {name:'Menükarte: lineare Gleichung',q:'Ein Restaurant bietet 3 Vorspeisen, \\(x\\) Hauptgänge und 2 Desserts an. Es wirbt mit «30 verschiedene Menüs». Wie viele Hauptgänge stehen auf der Karte?',lines:[[R`\text{Anzahl Menüs}=3\cdot x\cdot2=6x`,'Produktregel: Term'],[R`6x=30\qquad\big|\,:6`,'Gleichung'],[R`x=5`,''],[R`\text{Es gibt 5 Hauptgänge.}`,'Probe: 3 · 5 · 2 = 30']]},
   {name:'Zahlenschloss: Potenz',q:'Ein Zahlenschloss hat \\(k\\) Rädchen mit je den Ziffern 0 bis 9. a) Wie viele Codes gibt es? b) Wie viele Rädchen braucht es für mindestens eine Million Codes? c) Wie lange dauert es höchstens, ein Schloss mit 3 Rädchen zu knacken (2 Sekunden pro Versuch)?',lines:[[R`\text{Anzahl}=10^k`,'a) Reihenfolge wichtig, Wiederholung erlaubt'],[R`10^k\ge1\,000\,000=10^6\;\Rightarrow\;k\ge6`,'b) Ungleichung mit Zehnerpotenzen'],[R`10^3=1000\text{ Codes}`,'c) drei Rädchen'],[R`1000\cdot2\text{ s}=2000\text{ s}\approx33\text{ min}`,'']]},
   {name:'Diagonalen im Vieleck',q:'a) Wie viele Diagonalen hat ein \\(n\\)-Eck? b) Welches Vieleck hat 20 Diagonalen?',lines:[[R`\text{von jeder Ecke: }n-3\text{ Diagonalen}`,'nicht zu sich selbst und nicht zu den beiden Nachbarn'],[R`\text{Anzahl}=\dfrac{n\cdot(n-3)}{2}`,'jede Diagonale wurde von beiden Enden gezählt'],[R`n=4:\;\dfrac{4\cdot1}{2}=2\;\checkmark\qquad n=5:\;\dfrac{5\cdot2}{2}=5\;\checkmark`,'Kontrolle: Viereck und Fünfeck'],[R`\dfrac{n\cdot(n-3)}{2}=20\;\Rightarrow\;n\cdot(n-3)=40`,'b) Gleichung'],[R`8\cdot5=40\;\Rightarrow\;n=8`,'zwei Zahlen mit Abstand 3'],[R`\text{Das Achteck hat 20 Diagonalen.}`,'']]},
-  {name:'Autokennzeichen',q:'Ein Kennzeichen besteht aus 2 Buchstaben (26 mögliche) und danach 4 Ziffern. Wie viele Kennzeichen sind möglich?',lines:[[R`26\cdot26=26^2=676`,'Buchstaben: Reihenfolge wichtig, Wiederholung erlaubt'],[R`10^4=10\,000`,'Ziffern'],[R`26^2\cdot10^4=6\,760\,000`,'Produktregel: Buchstaben und Ziffern'],[R`\approx6.76\cdot10^6`,'']]},
+  {name:'Autokennzeichen',q:'Ein Kennzeichen besteht aus 2 Buchstaben (je 26 mögliche, auch zweimal derselbe) und danach 4 Ziffern. Wie viele Kennzeichen sind möglich?',lines:[[R`26\cdot26=26^2=676`,'Buchstaben: Reihenfolge wichtig, Wiederholung erlaubt'],[R`10^4=10\,000`,'Ziffern'],[R`26^2\cdot10^4=6\,760\,000`,'Produktregel: Buchstaben und Ziffern'],[R`\approx6.76\cdot10^6`,'']]},
   {name:'PIN ohne gleiche Ziffern',q:'Wie viele vierstellige PIN-Codes gibt es, a) wenn alles erlaubt ist, b) wenn keine Ziffer zweimal vorkommen darf? c) Welcher Anteil der Codes hat lauter verschiedene Ziffern?',lines:[[R`10^4=10\,000`,'a) mit Wiederholung'],[R`10\cdot9\cdot8\cdot7=5040`,'b) für jede Stelle eine Ziffer weniger'],[R`\dfrac{5040}{10\,000}=50.4\,\%`,'c) gut die Hälfte']]}],{noEq:true});
 
 /* ---------------- 6 Händeschütteln ---------------- */

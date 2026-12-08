@@ -16,18 +16,18 @@
   {a:'li',top:'Klammern',gen(){const k=rnd(2,5),p=rnd(1,6),s=rnd(-4,6);const r=k*(s-p);
     return{q:`Löse: \\(${k}(x-${p})=${r}\\)`,opts:[T(`x=${s}`),T(`x=${r/k-p}`),T(`x=${(r+p)/k===s?s+1:Number(((r+p)/k).toFixed(2))}`),T(`x=${r-k*p===k*s?s-1:Number(((r-p)/k).toFixed(2))}`)],expl:`\\(${k}x-${k*p}=${r}\\Rightarrow${k}x=${r+k*p}\\Rightarrow x=${s}\\). Oder zuerst durch ${k} dividieren: \\(x-${p}=${r/k}\\).`}}},
   {a:'li',top:'Gleichung mit Brüchen',gen(){const a=pick([2,3,4]),b=pick([3,5,6].filter(z=>z!==a));const L=lcm(a,b);const s=L*rnd(1,3);const c=s/a+s/b;
-    return{q:`Löse: \\(\\dfrac{x}{${a}}+\\dfrac{x}{${b}}=${c}\\)`,opts:[T(`x=${s}`),T(`x=${c*a}`),T(`x=${c}`),T(`x=${(c*(a+b)/2)}`)],expl:`Mit \\(${L}\\) multiplizieren: \\(${L/a}x+${L/b}x=${c*L}\\Rightarrow${L/a+L/b}x=${c*L}\\Rightarrow x=${s}\\).`}}},
+    return{q:`Löse: \\(\\dfrac{x}{${a}}+\\dfrac{x}{${b}}=${c}\\)`,opts:[T(`x=${s}`),T(`x=${c*a}`),T(`x=${c}`),T(`x=${(c*(a+b)/2)}`)],expl:`Mit \\(${L}\\) multiplizieren: \\(${co(L/a)}+${co(L/b)}=${c*L}\\Rightarrow${co(L/a+L/b)}=${c*L}\\Rightarrow x=${s}\\).`}}},
   {a:'li',top:'Fehler finden',gen:fact([
     ['Wo ist der Fehler? \\(5-(x-2)=8\\;\\Rightarrow\\;5-x-2=8\\;\\Rightarrow\\;x=-5\\)',['Minus vor der Klammer: \\(+2\\) statt \\(-2\\)','beim Zusammenfassen','beim Dividieren','kein Fehler'],'\\(5-(x-2)=5-x+2\\). Richtig: \\(7-x=8\\Rightarrow x=-1\\).'],
     ['Wo ist der Fehler? \\(\\dfrac{x+1}{2}=\\dfrac{x}{3}\\;\\Rightarrow\\;3x+1=2x\\)',['Zähler nicht in Klammern: \\(3(x+1)\\)','HN falsch','Seiten vertauscht','kein Fehler'],'Mit 6 multipliziert: \\(3(x+1)=2x\\Rightarrow3x+3=2x\\Rightarrow x=-3\\).'],
     ['Wo ist der Fehler? \\(-3x=12\\;\\Rightarrow\\;x=4\\)',['Vorzeichen: \\(x=-4\\)','man darf nicht durch −3 dividieren','kein Fehler','es fehlt \\(|+3x\\)'],'\\(12:(-3)=-4\\).']])},
   /* ---------- Bruchgleichungen ---------- */
-  {a:'bg',top:'Definitionsmenge',gen(){const p=rnd(1,6),q=rnd(1,6);return{q:`Definitionsmenge von \\(\\dfrac{3}{x-${p}}=\\dfrac{1}{x+${q}}\\)?`,opts:[T(`\\mathbb{R}\\setminus\\{-${q};\\,${p}\\}`.replace(`{-${q};\\,${p}}`,-q<p?`{-${q};\\,${p}}`:`{${p};\\,-${q}}`)),T(`\\mathbb{R}\\setminus\\{${q};\\,-${p}\\}`),T(`\\mathbb{R}\\setminus\\{${p}\\}`),T('\\mathbb{R}')],expl:`Nenner null: \\(x=${p}\\) oder \\(x=-${q}\\).`}}},
+  {a:'bg',top:'Definitionsmenge',gen(){let p,q;do{p=rnd(1,6);q=rnd(1,6)}while(p===q);return{q:`Definitionsmenge von \\(\\dfrac{3}{x-${p}}=\\dfrac{1}{x+${q}}\\)?`,opts:[T(`\\mathbb{R}\\setminus\\{-${q};\\,${p}\\}`.replace(`{-${q};\\,${p}}`,-q<p?`{-${q};\\,${p}}`:`{${p};\\,-${q}}`)),T(`\\mathbb{R}\\setminus\\{${q};\\,-${p}\\}`),T(`\\mathbb{R}\\setminus\\{${p}\\}`),T('\\mathbb{R}')],expl:`Nenner null: \\(x=${p}\\) oder \\(x=-${q}\\).`}}},
   {a:'bg',top:'Bruchgleichung',gen(){for(;;){const p=rnd(1,5),a=rnd(2,6),s=rnd(-4,8);const b=a*(s)/(s+p);if(!Number.isInteger(b)||b===0||b===a||s===0||s===-p)continue;
-    return{q:`Löse: \\(\\dfrac{${a}}{x+${p}}=\\dfrac{${b}}{x}\\)`,opts:[T(`\\mathbb{L}=\\{${s}\\}`),T(`\\mathbb{L}=\\{${-s}\\}`),T(`\\mathbb{L}=\\{\\,\\}`),T(`\\mathbb{L}=\\{${s+1}\\}`)],expl:`\\(${a}x=${b}(x+${p})\\Rightarrow${a-b}x=${b*p}\\Rightarrow x=${s}\\). \\(${s}\\in\\mathbb{D}\\).`}}}},
+    return{q:`Löse: \\(\\dfrac{${a}}{x+${p}}=\\dfrac{${b}}{x}\\)`,opts:[T(`\\mathbb{L}=\\{${s}\\}`),T(`\\mathbb{L}=\\{${-s}\\}`),T(`\\mathbb{L}=\\{\\,\\}`),T(`\\mathbb{L}=\\{${s+1}\\}`)],expl:`\\(${a}x=${b}(x+${p})\\Rightarrow${co(a-b)}=${b*p}\\Rightarrow x=${s}\\). \\(${s}\\in\\mathbb{D}\\).`}}}},
   {a:'bg',top:'Kontrolle',gen:fact([
     ['\\(\\dfrac{x}{x-3}=\\dfrac{3}{x-3}\\). Lösungsmenge?',[T('\\mathbb{L}=\\{\\,\\}'),T('\\mathbb{L}=\\{3\\}'),T('\\mathbb{L}=\\mathbb{R}'),T('\\mathbb{L}=\\{0\\}')],'Mal \\((x-3)\\): \\(x=3\\). Aber \\(3\\notin\\mathbb{D}\\). Also keine Lösung.'],
-    ['Warum muss man bei Bruchgleichungen am Schluss kontrollieren?',['Die Lösung könnte einen Nenner null machen.','Weil man mit 0 multipliziert hat.','Weil man durch x dividiert hat.','Muss man nicht.'],'Beim Multiplizieren mit dem Hauptnenner geht die Information «Nenner ≠ 0» verloren.'],
+    ['Warum muss man bei Bruchgleichungen am Schluss kontrollieren?',['Die Lösung könnte einen Nenner null machen.','Weil man beim Auflösen der Klammern Fehler macht.','Weil man durch x dividiert hat.','Muss man nicht.'],'Beim Multiplizieren mit dem Hauptnenner geht die Information «Nenner ≠ 0» verloren.'],
     ['Mit welchem Hauptnenner multipliziert man \\(\\dfrac{2}{x}+\\dfrac{1}{x-1}=\\dfrac{5}{x^2-x}\\)?',[T('x(x-1)'),T('x^2(x-1)'),T('x(x^2-x)'),T('x-1')],'\\(x^2-x=x(x-1)\\) ist schon der Hauptnenner.']])},
   /* ---------- Formeln ---------- */
   {a:'fo',top:'Formeln umformen',gen:fact([
@@ -41,9 +41,9 @@
   {a:'te',top:'Gleichung aufstellen',gen:fact([
     ['«Das Doppelte einer Zahl, vermindert um 7, ergibt 15.»',[T('2x-7=15'),T('2(x-7)=15'),T('2x+7=15'),T('x-7\\cdot2=15')],'Zuerst verdoppeln, dann 7 subtrahieren.'],
     ['«Vermindert man eine Zahl um 7 und verdoppelt das Resultat, erhält man 15.»',[T('2(x-7)=15'),T('2x-7=15'),T('x-14=15'),T('2x+7=15')],'Erst vermindern, dann das <b>Resultat</b> verdoppeln: Klammer.'],
-    ['Lea ist 3 Jahre jünger als Tim. Zusammen sind sie 29. \\(x\\) = Alter von Tim.',[T('x+(x-3)=29'),T('x+(x+3)=29'),T('x-3=29'),T('2x=29+3')],'Lea ist jünger: \\(x-3\\).'],
+    ['Lea ist 3 Jahre jünger als Tim. Zusammen sind sie 29. \\(x\\) = Alter von Tim.',[T('x+(x-3)=29'),T('x+(x+3)=29'),T('x-3=29'),T('2x=29-3')],'Lea ist jünger: \\(x-3\\).'],
     ['Ein Rechteck ist doppelt so lang wie breit, sein Umfang ist 42 cm. \\(x\\) = Breite.',[T('2x+2\\cdot2x=42'),T('x+2x=42'),T('x\\cdot2x=42'),T('2(x+2)=42')],'Umfang = 2 · Breite + 2 · Länge.']])},
-  {a:'te',top:'Textaufgabe',gen(){const x=rnd(6,20),d=rnd(2,9);return{q:`Nora ist ${d} Jahre älter als Ivo. Zusammen sind sie ${2*x+d} Jahre alt. Wie alt ist Ivo?`,opts:[String(x),String(x+d),String((2*x+d)/2),String(x-d)].map(String),expl:`\\(x+(x+${d})=${2*x+d}\\Rightarrow2x=${2*x}\\Rightarrow x=${x}\\).`}}}
+  {a:'te',top:'Textaufgabe',gen(){const x=rnd(6,20),d=rnd(2,9);return{q:`Nora ist ${d} Jahre älter als Ivo. Zusammen sind sie ${2*x+d} Jahre alt. Wie alt ist Ivo?`,opts:[String(x),String(x+d),String((2*x+d)/2),String(x+2*d)].map(String),expl:`\\(x+(x+${d})=${2*x+d}\\Rightarrow2x=${2*x}\\Rightarrow x=${x}\\).`}}}
   ];
   qzRegister('22',{ae:'Äquivalenzumformungen',li:'Lineare Gleichungen',bg:'Bruchgleichungen',fo:'Formeln umformen',te:'Textgleichungen'},G);
 })();

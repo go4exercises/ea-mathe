@@ -9,7 +9,7 @@
   {a:'un',top:'Zeichen umdrehen',gen(){const a=rnd(2,6),s=rnd(-4,6),b=rnd(-8,8);return{q:`Löse: \\(${lin(-a,b)}\\ge${-a*s+b}\\)`,opts:[T(`x\\le${s}`),T(`x\\ge${s}`),T(`x\\le${-s===s?s+1:-s}`),T(`x\\ge${-s===s?s-1:-s}`)],expl:`\\(-${a}x\\ge${-a*s}\\). Division durch \\(-${a}\\): Zeichen umdrehen. \\(x\\le${s}\\).`}}},
   {a:'un',top:'Regeln',gen:fact([
     ['Wann muss man das Ungleichheitszeichen umdrehen?',['beim Multiplizieren oder Dividieren mit einer negativen Zahl','beim Subtrahieren einer Zahl','beim Addieren einer negativen Zahl','beim Dividieren durch eine positive Zahl'],'Multiplikation mit einer negativen Zahl spiegelt am Nullpunkt und kehrt die Reihenfolge um.'],
-    ['Es gilt \\(a&lt;b\\). Welche Aussage ist dann sicher richtig?',[T('-a>-b'),T('-a<-b'),T('a^2<b^2'),T('a-b>0')],'Mit \\(-1\\) multiplizieren dreht das Zeichen um.'],
+    ['Es gilt \\(a&lt;b\\). Welche Aussage ist dann sicher richtig?',[T('-a>-b'),T('-a<-b'),T('a^2\\lt b^2'),T('a-b>0')],'Mit \\(-1\\) multiplizieren dreht das Zeichen um.'],
     ['Auf dem Zahlenstrahl ist bei 3 ein <b>voller</b> Kreis, der Strahl zeigt nach links. Welche Ungleichung ist dargestellt?',[T('x\\le3'),T('x<3'),T('x\\ge3'),T('x>3')],'Voller Kreis: 3 gehört dazu. Nach links: kleinere Zahlen.'],
     ['Welche Zahl ist <b>keine</b> Lösung von \\(2x-1>5\\)?',['3','4','3.5','10'],'\\(x>3\\). Die 3 selbst gehört nicht dazu: \\(2\\cdot3-1=5\\) ist nicht grösser als 5.'],
     ['Was ist die Lösungsmenge von \\(x+2>x\\)?',[T('\\mathbb{L}=\\mathbb{R}'),T('\\mathbb{L}=\\{\\,\\}'),T('x>2'),T('x>-2')],'\\(|-x\\): \\(2>0\\) ist immer wahr.'],
@@ -37,10 +37,10 @@
     ['Beim Lösen eines Systems entsteht \\(0=0\\). Was bedeutet das?',['Es gibt unendlich viele Lösungen.','Das System hat keine Lösung.','Die Lösung ist \\((0\\,|\\,0)\\).','Man muss ein anderes Verfahren nehmen.'],'Beide Gleichungen beschreiben dieselbe Gerade.']])},
   /* ---------- Textaufgaben ---------- */
   {a:'te',top:'System aufstellen',gen:fact([
-    ['3 Kaffee und 2 Gipfeli kosten 17 Fr., 1 Kaffee und 4 Gipfeli kosten 11.50 Fr. (\\(x\\): Kaffee, \\(y\\): Gipfeli)',[T(sys('3x+2y=17','x+4y=11.5')),T(sys('3x+2y=11.5','x+4y=17')),T(sys('2x+3y=17','4x+y=11.5')),T(sys('5xy=17','5xy=11.5'))],'Jeder Einkauf gibt eine Gleichung: Anzahl mal Preis, addiert.'],
-    ['20 Tiere, Hühner (\\(x\\)) und Schafe (\\(y\\)), haben zusammen 56 Füsse.',[T(sys('x+y=20','2x+4y=56')),T(sys('x+y=56','2x+4y=20')),T(sys('x+y=20','4x+2y=56')),T(sys('2x+4y=20','x+y=56'))],'Köpfe zählen einfach, Füsse zählen 2 und 4.'],
-    ['Die Summe zweier Zahlen ist 30, die erste ist um 4 grösser als die zweite.',[T(sys('x+y=30','x=y+4')),T(sys('x+y=30','y=x+4')),T(sys('x+y=4','x-y=30')),T(sys('xy=30','x=4y'))],'«um 4 grösser»: \\(x=y+4\\).'],
-    ['«Höchstens 50 Fr. ausgeben» für \\(x\\) Hefte zu 4 Fr. und eine Mappe zu 12 Fr.',[T('4x+12\\le50'),T('4x+12<50'),T('4x+12\\ge50'),T('4(x+12)\\le50')],'«Höchstens» schliesst 50 mit ein: \\(\\le\\).']])},
+    ['3 Kaffee und 2 Gipfeli kosten 17 Fr., 1 Kaffee und 4 Gipfeli kosten 11.50 Fr. Welches Gleichungssystem passt? (\\(x\\): Preis eines Kaffees, \\(y\\): Preis eines Gipfelis, in Fr.)',[T(sys('3x+2y=17','x+4y=11.5')),T(sys('3x+2y=11.5','x+4y=17')),T(sys('2x+3y=17','4x+y=11.5')),T(sys('5xy=17','5xy=11.5'))],'Jeder Einkauf gibt eine Gleichung: Anzahl mal Preis, addiert.'],
+    ['20 Tiere, Hühner (\\(x\\)) und Schafe (\\(y\\)), haben zusammen 56 Füsse. Welches Gleichungssystem passt?',[T(sys('x+y=20','2x+4y=56')),T(sys('x+y=56','2x+4y=20')),T(sys('x+y=20','4x+2y=56')),T(sys('2x+4y=20','x+y=56'))],'Köpfe zählen einfach, Füsse zählen 2 und 4.'],
+    ['Die Summe zweier Zahlen ist 30, die erste (\\(x\\)) ist um 4 grösser als die zweite (\\(y\\)). Welches Gleichungssystem passt?',[T(sys('x+y=30','x=y+4')),T(sys('x+y=30','y=x+4')),T(sys('x+y=4','x-y=30')),T(sys('xy=30','x=4y'))],'«um 4 grösser»: \\(x=y+4\\).'],
+    ['«Höchstens 50 Fr. ausgeben» für \\(x\\) Hefte zu 4 Fr. und eine Mappe zu 12 Fr. Welche Ungleichung passt?',[T('4x+12\\le50'),T('4x+12<50'),T('4x+12\\ge50'),T('4(x+12)\\le50')],'«Höchstens» schliesst 50 mit ein: \\(\\le\\).']])},
   {a:'te',top:'Textaufgabe',gen(){const y=rnd(4,20),d=rnd(2,12),x=y+d;return{q:`Die Summe zweier Zahlen ist ${x+y}, ihre Differenz ${d}. Wie heisst die grössere Zahl?`,opts:[String(x),String(y),String((x+y)/2),String(x+d)],expl:`\\(x+y=${x+y}\\) und \\(x-y=${d}\\) addieren: \\(2x=${2*x}\\Rightarrow x=${x}\\).`}}}
   ];
   qzRegister('32',{un:'Ungleichungen',gr:'Grafische Lösung',ve:'Rechnerische Verfahren',te:'Textaufgaben'},G);

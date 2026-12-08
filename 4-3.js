@@ -1,6 +1,7 @@
 "use strict";
 /* ======================= 4.3 Geometrie: Ähnlichkeit ======================= */
 const r2=x=>nf(x,2),r2m=x=>nfm(x,2);
+const ap=x=>Math.abs(x-Math.round(x*100)/100)<1e-9?'=':'\\approx';
 const lab=(f,p,t,col,st)=>f.text(p,t,'ann',Object.assign({fontSize:'14px',fill:col||C.ink,fontWeight:'700'},st||{}));
 const img=(Z,P,k)=>V.add(Z,V.mul(V.sub(P,Z),k));
 
@@ -72,7 +73,7 @@ stepper('a2',[
   const EX=[
     {name:'Baumhöhe aus dem Schatten',q:'Ein 1.5 m langer Stab wirft einen 2 m langen Schatten. Zur gleichen Zeit ist der Schatten eines Baums 12 m lang. Wie hoch ist der Baum?',
       draw(){f.seg(P(-0.5,0),P(13,0),{w:1.6});f.seg(P(0,0),P(12,9),{c:C.or,w:1.4,d:'6 4'});f.seg(P(2,0),P(2,1.5),{c:C.blau,w:3});f.seg(P(12,0),P(12,9),{c:C.gr,w:4});f.circ(P(12,8.2),1.3,{c:C.gr,f:C.grh,w:1.5,o:0.8});
-        f.rmark(P(2,0),PI/2,0.35);f.rmark(P(12,0),PI/2,0.45);lab(f,P(1,-0.5),'2 m');lab(f,P(6.5,-0.5),'12 m');lab(f,P(2.9,0.75),'1.5 m',C.blau);lab(f,P(12.6,4),'h',C.rot,{fontSize:'17px'})},
+        f.rmark(P(2,0),PI/2,0.35);f.rmark(P(12,0),PI/2,0.45);lab(f,P(1,-0.5),'2 m');lab(f,P(7.6,-0.5),'ganzer Schatten des Baums: 12 m');lab(f,P(2.9,0.75),'1.5 m',C.blau);lab(f,P(12.6,4),'h',C.rot,{fontSize:'17px'})},
       lines:[[R`\dfrac{h}{12}=\dfrac{1.5}{2}`,'Höhe zu Schatten ist bei beiden gleich'],[R`h=\dfrac{1.5\cdot12}{2}`,'mal 12'],[R`h=9\text{ m}`,'']]},
     {name:'Flussbreite',q:'Am anderen Ufer steht ein Baum T, genau gegenüber von P. Man geht dem Ufer entlang 30 m bis zum Pfahl Z, dann 12 m weiter bis R, und von dort rechtwinklig 16 m vom Fluss weg bis S. Von S aus liegen Z und T auf einer Linie. Wie breit ist der Fluss?',
       draw(){f.poly(rectPts(P(-1.5,3),P(20,9.15)),{c:'none',f:'#dcecf6',w:0});f.seg(P(-1.5,3),P(20,3),{w:1.6});f.seg(P(-1.5,9.15),P(20,9.15),{w:1.6});const T=P(1,9.15),Pp=P(1,3),Z=P(5.62,3),Rr=P(7.46,3),S=P(7.46,0.54);
@@ -89,7 +90,7 @@ stepper('a2',[
       lines:[[R`\dfrac{x}{4}=\dfrac{2}{5}`,'2. Strahlensatz, Z ist der Dachrand'],[R`x=\dfrac{2\cdot4}{5}=1.6\text{ m}`,'']]},
     {name:'Karte: Länge und Fläche',q:'Auf einer Wanderkarte 1 : 50 000 ist ein Weg 3.6 cm lang und ein See 2 cm² gross. Wie lang ist der Weg, wie gross der See in Wirklichkeit?',
       draw(){f.text(P(9,5),'1 : 50 000','ann',{fontSize:'34px',fill:'#c3cfd8'});lab(f,P(9,2.6),'1 cm auf der Karte = 500 m in der Natur',C.grau)},
-      lines:[[R`3.6\text{ cm}\cdot50\,000=180\,000\text{ cm}=1.8\text{ km}`,'Längen: mal k'],[R`1\text{ cm}\;\widehat{=}\;0.5\text{ km}\;\Rightarrow\;1\text{ cm}^2\;\widehat{=}\;0.25\text{ km}^2`,'Flächen: mal k²'],[R`2\text{ cm}^2\;\widehat{=}\;2\cdot0.25\text{ km}^2=0.5\text{ km}^2`,'']]}];
+      lines:[[R`3.6\text{ cm}\cdot50\,000=180\,000\text{ cm}=1.8\text{ km}`,'Längen: mal Massstabszahl'],[R`1\text{ cm}\;\widehat{=}\;0.5\text{ km}\;\Rightarrow\;1\text{ cm}^2\;\widehat{=}\;0.25\text{ km}^2`,'Flächen: mal Quadrat der Massstabszahl'],[R`2\text{ cm}^2\;\widehat{=}\;2\cdot0.25\text{ km}^2=0.5\text{ km}^2`,'']]}];
   f.draw=()=>{if(E)E.draw()};
   stepper('w5',EX,{noEq:true,onLoad:e=>{E=e;f.render()}});
 })();
@@ -101,8 +102,8 @@ runTrainer({
   seite:{label:'Fehlende Seite in ähnlichen Dreiecken',gen(){const a=rnd(2,6),b=a+rnd(1,5),k=pick([1.5,2,2.5,3,0.5]);return{q:`Zwei Dreiecke sind ähnlich. Im ersten ist \\(a=${a}\\) cm und \\(b=${b}\\) cm, im zweiten ist \\(a'=${r2(a*k)}\\) cm. Berechne \\(b'\\).`,ziel:"\\(b'=\\)",ph:'cm',check:numCheck(b*k,TOL),sol:`<p>\\(k=\\dfrac{${r2(a*k)}}{${a}}=${r2(k)}\\), also \\(b'=${r2(k)}\\cdot${b}=${r2(b*k)}\\text{ cm}\\)</p>`}}},
   flaeche:{label:'Fläche bei Vergrösserung',gen(){const A=rnd(4,20),k=pick([2,3,1.5,0.5,4]);return{q:`Eine Figur mit der Fläche ${A} cm² wird mit dem Faktor \\(k=${k}\\) zentrisch gestreckt. Wie gross ist die Fläche der Bildfigur?`,ziel:"\\(A'=\\)",ph:'cm²',check:numCheck(A*k*k,TOL),sol:`<p>\\(A'=k^2\\cdot A=${r2(k*k)}\\cdot${A}=${r2(A*k*k)}\\text{ cm}^2\\)</p>`}}},
   s1:{label:'1. Strahlensatz',gen(){const za=rnd(2,6),k=pick([1.5,2,2.5,3]),zb=rnd(2,7);return{q:`Zwei Strahlen von \\(Z\\) werden von zwei Parallelen geschnitten. \\(\\overline{ZA}=${za}\\) cm, \\(\\overline{ZA'}=${r2(za*k)}\\) cm, \\(\\overline{ZB}=${zb}\\) cm. Berechne \\(\\overline{ZB'}\\).`,ziel:"\\(\\overline{ZB'}=\\)",ph:'cm',check:numCheck(zb*k,TOL),sol:`<p>\\(\\dfrac{x}{${zb}}=\\dfrac{${r2(za*k)}}{${za}}\\Rightarrow x=\\dfrac{${r2(za*k)}\\cdot${zb}}{${za}}=${r2(zb*k)}\\text{ cm}\\)</p>`}}},
-  s2:{label:'2. Strahlensatz (mit Teilstrecke)',gen(){const za=rnd(2,6),aa=rnd(1,6),ab=rnd(2,6),x=ab*(za+aa)/za;return{q:`Zwei Strahlen von \\(Z\\) werden von zwei Parallelen geschnitten. \\(\\overline{ZA}=${za}\\) cm, \\(\\overline{AA'}=${aa}\\) cm, \\(\\overline{AB}=${ab}\\) cm. Berechne die Parallelstrecke \\(\\overline{A'B'}\\).`,ziel:"\\(\\overline{A'B'}=\\)",ph:'cm',check:numCheck(x,TOL),sol:`<p>Zuerst \\(\\overline{ZA'}=${za}+${aa}=${za+aa}\\text{ cm}\\). Dann \\(\\dfrac{x}{${ab}}=\\dfrac{${za+aa}}{${za}}\\Rightarrow x=${r2(x)}\\text{ cm}\\)</p>`}}},
-  schatten:{label:'Höhe aus dem Schatten',gen(){const st=pick([1,1.2,1.5,2]),ss=pick([0.8,1,1.5,2,2.5]),bs=rnd(6,20);const h=st*bs/ss;return{q:`Ein ${st} m langer Stab wirft einen ${ss} m langen Schatten. Zur gleichen Zeit ist der Schatten eines Turms ${bs} m lang. Wie hoch ist der Turm?`,ziel:'\\(h=\\)',ph:'m',check:numCheck(h,TOL),sol:`<p>\\(\\dfrac{h}{${bs}}=\\dfrac{${st}}{${ss}}\\Rightarrow h=\\dfrac{${st}\\cdot${bs}}{${ss}}=${r2(h)}\\text{ m}\\)</p>`}}},
-  mass:{label:'Massstab',gen(){const M=pick([10000,25000,50000,100000]),cm=pick([1.2,2.4,3.5,4.8,6,7.5]);const km=cm*M/100000;return{q:`Auf einer Karte im Massstab 1 : ${sep(M)} misst eine Strecke ${cm} cm. Wie lang ist sie in Wirklichkeit (in km)?`,ziel:'Länge:',ph:'km',check:numCheck(km,TOL),sol:`<p>\\(${cm}\\text{ cm}\\cdot${M}=${Math.round(cm*M)}\\text{ cm}=${r2(cm*M/100)}\\text{ m}=${r2(km)}\\text{ km}\\)</p>`}}}
+  s2:{label:'2. Strahlensatz (mit Teilstrecke)',gen(){const za=rnd(2,6),aa=rnd(1,6),ab=rnd(2,6),x=ab*(za+aa)/za;return{q:`Zwei Strahlen von \\(Z\\) werden von zwei Parallelen geschnitten. \\(\\overline{ZA}=${za}\\) cm, \\(\\overline{AA'}=${aa}\\) cm, \\(\\overline{AB}=${ab}\\) cm. Berechne die Parallelstrecke \\(\\overline{A'B'}\\).`,ziel:"\\(\\overline{A'B'}=\\)",ph:'cm',check:numCheck(x,TOL),sol:`<p>Zuerst \\(\\overline{ZA'}=${za}+${aa}=${za+aa}\\text{ cm}\\). Dann \\(\\dfrac{x}{${ab}}=\\dfrac{${za+aa}}{${za}}\\Rightarrow x${ap(x)}${r2(x)}\\text{ cm}\\)</p>`}}},
+  schatten:{label:'Höhe aus dem Schatten',gen(){const st=pick([1,1.2,1.5,2]),ss=pick([0.8,1,1.5,2,2.5]),bs=rnd(6,20);const h=st*bs/ss;return{q:`Ein ${st} m langer Stab wirft einen ${ss} m langen Schatten. Zur gleichen Zeit ist der Schatten eines Turms ${bs} m lang. Wie hoch ist der Turm?`,ziel:'\\(h=\\)',ph:'m',check:numCheck(h,TOL),sol:`<p>\\(\\dfrac{h}{${bs}}=\\dfrac{${st}}{${ss}}\\Rightarrow h=\\dfrac{${st}\\cdot${bs}}{${ss}}${ap(h)}${r2(h)}\\text{ m}\\)</p>`}}},
+  mass:{label:'Massstab',gen(){const M=pick([10000,25000,50000,100000]),cm=pick([1.2,2.4,3.5,4.8,6,7.5]);const km=cm*M/100000;return{q:`Auf einer Karte im Massstab 1 : ${sep(M)} misst eine Strecke ${cm} cm. Wie lang ist sie in Wirklichkeit (in km)?`,ziel:'Länge:',ph:'km',check:numCheck(km,TOL),sol:`<p>\\(${cm}\\text{ cm}\\cdot${sep(M).replace(/′/g,'\\\\,')}=${sep(Math.round(cm*M)).replace(/′/g,'\\\\,')}\\text{ cm}=${r2(cm*M/100)}\\text{ m}=${r2(km)}\\text{ km}\\)</p>`}}}
 });
 runQuiz(['43']);

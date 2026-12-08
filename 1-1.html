@@ -184,8 +184,8 @@ body.alg{--kopf:#5b7f95;--kopf-d:#46677d;--titel:#2f5f7c}
       <div class="ctrl"><input class="inp" id="c6a" value="24" style="width:80px"><input class="inp" id="c6b" value="36" style="width:80px"><button class="btn play" id="c6go">▶ bestimmen</button><button class="btn" id="c6rnd">Zufallspaar</button></div>
     </div>
     <div class="txt">
-      <p class="def"><b>ggT:</b> das Produkt der <b>gemeinsamen</b> Primfaktoren (Schnittmenge).</p>
-      <p class="def"><b>kgV:</b> das Produkt <b>aller</b> Primfaktoren, gemeinsame nur einmal gezählt (Vereinigungsmenge).</p>
+      <p class="def"><b>ggT:</b> das Produkt der <b>gemeinsamen</b> Primfaktoren. Jeder Faktor zählt so oft, wie er in <b>beiden</b> Zerlegungen vorkommt (im Bild: die Mitte).</p>
+      <p class="def"><b>kgV:</b> das Produkt <b>aller</b> Primfaktoren. Jeder Faktor zählt so oft, wie er in der Zerlegung vorkommt, in der er am häufigsten steht (im Bild: alle Faktoren, die gemeinsamen nur einmal).</p>
       <p class="def"><b>Wofür?</b> Mit dem ggT kürzt man Brüche vollständig und klammert in der Algebra aus. Das kgV ist der <b>Hauptnenner</b> beim Addieren von Brüchen.</p>
       <div class="live"><span class="k">Ergebnis</span><span id="r6"></span></div>
     </div>
@@ -218,6 +218,7 @@ body.alg{--kopf:#5b7f95;--kopf-d:#46677d;--titel:#2f5f7c}
       <p class="def"><b>Wissenschaftliche Schreibweise:</b> \(a\cdot10^{n}\) mit \(1\le a<10\) und \(n\in\mathbb{Z}\).</p>
       <p class="def">Der Dezimalpunkt wird hinter die <b>erste von null verschiedene Ziffer</b> verschoben. Die Anzahl Stellen ergibt den Exponenten: nach links → \(n\) positiv (grosse Zahl), nach rechts → \(n\) negativ (kleine Zahl).</p>
       <p class="def">\(10^{-n}=\dfrac{1}{10^{n}}\), z. B. \(10^{-3}=\dfrac{1}{1000}=0.001\)</p>
+      <p class="def">Zehnerpotenzen multiplizieren und dividieren: \(10^{a}\cdot10^{b}=10^{a+b}\) und \(10^{a}:10^{b}=10^{a-b}\), z. B. \(10^{4}\cdot10^{3}=10^{7}\)</p>
       <p>Taschenrechner zeigen \(4.82\cdot10^{-5}\) oft als <code>4.82E-5</code> an.</p>
       <div class="live"><span class="k">Ergebnis</span><span id="r8"></span></div>
     </div>
@@ -239,7 +240,7 @@ body.alg{--kopf:#5b7f95;--kopf-d:#46677d;--titel:#2f5f7c}
         <tr><td>Kilo</td><td>k</td><td>\(10^{3}\)</td><td>Milli</td><td>m</td><td>\(10^{-3}\)</td></tr>
         <tr><td>Hekto</td><td>h</td><td>\(10^{2}\)</td><td>Mikro</td><td>µ</td><td>\(10^{-6}\)</td></tr>
       </table></div>
-      <p class="def"><b>Umwandlungszahl:</b> Länge 10, Fläche \(10^2=100\), Volumen \(10^3=1000\) pro Stufe. Grosse Einheit → kleine Einheit: multiplizieren; klein → gross: dividieren.</p>
+      <p class="def"><b>Umwandlungszahl:</b> Länge 10 (Ausnahme: 1 km = 1000 m), Fläche \(10^2=100\), Volumen \(10^3=1000\), Masse 1000 pro Stufe. Grosse Einheit → kleine Einheit: multiplizieren; klein → gross: dividieren.</p>
       <p>\(1\ \text{dm}^3=1\ \ell\), \(1\ \text{cm}^3=1\ \text{m}\ell\), \(1\ \text{a}=100\ \text{m}^2\), \(1\ \text{ha}=100\ \text{a}\)</p>
       <div class="live"><span class="k">Ergebnis</span><span id="r9"></span></div>
     </div>
@@ -578,7 +579,7 @@ const $=id=>document.getElementById(id);
     f.text({x:0,y:y0-0.7},`${a*k} von ${b*k} gleichen Teilen`,'ann',{fontSize:'15px'});
     f.text({x:-6,y:y0+h+0.5},'0','ann');f.text({x:6,y:y0+h+0.5},'1','ann')};
   function upd(){a=+$('c10z').value;b=+$('c10n').value;const nk=+$('c10k').value;$('c10kv').textContent=nk;kOld=k;k=nk;
-    tween(600,tt=>{t=ease(tt);f.render()});$('r10').innerHTML=`${frH(a,b)} = ${frH(a+' · '+k,b+' · '+k)} = ${frH(a*k,b*k)} &nbsp; Wert: ${sep(Number((a/b).toPrecision(6)))}${String(a/b).length>8?'…':''}`}
+    tween(600,tt=>{t=ease(tt);f.render()});$('r10').innerHTML=`${frH(a,b)} = ${frH(a+' · '+k,b+' · '+k)} = ${frH(a*k,b*k)} &nbsp; Wert: ${sep(Number((a/b).toFixed(9).slice(0,8)))}${String(a/b).length>8?'…':''}`}
   $('c10n').addEventListener('change',()=>{fillZ();upd()});$('c10z').addEventListener('change',upd);$('c10k').addEventListener('input',upd);
   $('c10kurz').addEventListener('click',()=>{const ex=pick([[2,3,6],[3,4,4],[3,5,3],[1,2,6],[5,6,2]]);a=ex[0];b=ex[1];$('c10n').value=b;fillZ();$('c10z').value=a;kOld=ex[2];k=ex[2];t=1;$('c10k').value=k;$('c10kv').textContent=k;f.render();
     const z=a*ex[2],n=b*ex[2];$('r10').innerHTML=`Start: ${frH(z,n)}, ggT(${z}; ${n}) = ${ex[2]}`;
@@ -674,28 +675,28 @@ function randomTerm(){const t=rnd(1,5);
       else if(typ===3){res=x.sub(y).div(z);tex=`\\left(${x.tex()}-${y.tex()}\\right):${z.tex()}`;steps=[tex];const h=hn(x,y,'-');if(h)steps.push(`\\left(${h.replace(/\\quad.*$/,'')}\\right):${z.tex()}\\quad\\text{(Klammer zuerst)}`);
         steps.push(`${x.sub(y).tex()}:${z.tex()}`,`${x.sub(y).tex()}\\cdot${fr(z.d,z.n).tex()}\\quad\\text{(Kehrwert)}`,`${res.tex()}`)}
       else{res=x.div(y).add(z);tex=`${x.tex()}:${y.tex()}+${z.tex()}`;steps=[tex,`${x.tex()}\\cdot${fr(y.d,y.n).tex()}+${z.tex()}\\quad\\text{(Kehrwert)}`,`${x.div(y).tex()}+${z.tex()}`];add(steps,hn(x.div(y),z,'+'));steps.push(res.tex())}
-      return{q:`<p>Schreiben Sie das Resultat als gewöhnlichen und vollständig gekürzten Bruch.</p>\\[${tex}\\]`,ziel:'Resultat:',ph:'z. B. 7/12',
+      return{q:`<p>Schreibe das Resultat als gewöhnlichen und vollständig gekürzten Bruch.</p>\\[${tex}\\]`,ziel:'Resultat:',ph:'z. B. 7/12',
         check(s){const p=parseFrac(s);if(!p||p.d===0)return{ok:false,msg:'Bitte als Bruch eingeben, z. B. 7/12 oder −5/6.'};const q=new Q(p.n,p.d);if(!q.eq(res))return{ok:false,msg:'Das Resultat stimmt noch nicht.'};
           if(gcd(p.n,p.d)!==1||p.d<0)return{ok:false,msg:'Der Wert stimmt, aber der Bruch ist noch nicht vollständig gekürzt.'};return{ok:true}},
         sol:`\\[\\begin{aligned}${steps[0]}&=${steps.slice(1).join('\\\\&=')}\\end{aligned}\\]`}}},
     stufen:{label:'Operationsstufen: Term berechnen',gen(){const t=randomTerm(),r=termSolve(t);
-      return{q:`<p>Berechnen Sie ohne Taschenrechner.</p><div class="term" style="font-size:24px">${termHTML(termNorm(tokTerm(t)))}</div>`,ziel:'Resultat:',
+      return{q:`<p>Berechne ohne Taschenrechner.</p><div class="term" style="font-size:24px">${termHTML(termNorm(tokTerm(t)))}</div>`,ziel:'Resultat:',
         check(s){const v=parseNum(s);return{ok:Math.abs(v-r.value)<1e-9,msg:'Prüfe die Reihenfolge: Klammern, Potenzen, Punkt vor Strich.'}},sol:`<div class="weg">${r.lines.map((l,i)=>`<div style="opacity:1">${i?'= ':''}${l}</div>`).join('')}</div>`}}},
     ggt:{label:'ggT und kgV',gen(){const g=pick([2,3,4,5,6,8,9,12,15]);let a=g*rnd(2,9),b=g*rnd(2,9);while(a===b)b=g*rnd(2,9);const which=pick(['ggT','kgV']);
       const G=gcd(a,b),L=lcm(a,b),fa=primeFactors(a),fb=primeFactors(b);const ans=which==='ggT'?G:L;
-      return{q:`<p>Bestimmen Sie ${which==='ggT'?'den grössten gemeinsamen Teiler':'das kleinste gemeinsame Vielfache'}.</p><p style="font-size:22px">${which}(${a}; ${b}) = ?</p>`,ziel:`${which}(${a}; ${b}) =`,
+      return{q:`<p>Bestimme ${which==='ggT'?'den grössten gemeinsamen Teiler':'das kleinste gemeinsame Vielfache'}.</p><p style="font-size:22px">${which}(${a}; ${b}) = ?</p>`,ziel:`${which}(${a}; ${b}) =`,
         check(s){return{ok:parseNum(s)===ans,msg:which==='ggT'?'Nimm nur die gemeinsamen Primfaktoren.':'Nimm alle Primfaktoren, die gemeinsamen nur einmal.'}},
         sol:`<p>${a} = ${fa.join(' · ')}, &nbsp; ${b} = ${fb.join(' · ')}</p><p>ggT(${a}; ${b}) = ${G} &nbsp; kgV(${a}; ${b}) = ${sep(L)}</p>`}}},
     wiss:{label:'Wissenschaftliche Schreibweise',gen(){const m=rnd(101,999)/100,e=pick([-7,-6,-5,-4,-3,-2,3,4,5,6,7,8]);const v=Number((m*Math.pow(10,e)).toPrecision(3));const dec=sep((fx=>fx.includes('.')?fx.replace(/0+$/,'').replace(/\.$/,''):fx)(v.toFixed(Math.max(0,-e+2))));
-      const ms=String(m);if(Math.random()<0.5)return{q:`<p>Schreiben Sie die Zahl in wissenschaftlicher Schreibweise.</p><p style="font-size:22px">${dec}</p>`,ziel:'=',ph:'z. B. 4.82*10^-5',
+      const ms=String(m);if(Math.random()<0.5)return{q:`<p>Schreibe die Zahl in wissenschaftlicher Schreibweise.</p><p style="font-size:22px">${dec}</p>`,ziel:'=',ph:'z. B. 4.82*10^-5',
         check(s){const r=parseSci(s);if(!r)return{ok:false,msg:'Eingabe z. B. als 4.82*10^-5.'};if(!(Math.abs(r.a)>=1&&Math.abs(r.a)<10))return{ok:false,msg:'Für die wissenschaftliche Schreibweise muss 1 ≤ a < 10 gelten.'};return{ok:Math.abs(r.v-v)<=Math.abs(v)*1e-9,msg:'Zähle nochmals, um wie viele Stellen der Dezimalpunkt wandert.'}},
         sol:`<p>Der Dezimalpunkt wird hinter die erste von null verschiedene Ziffer verschoben: ${Math.abs(e)} Stellen nach ${e>0?'links':'rechts'}.</p><p>${dec} = ${ms} · 10<sup>${mn(e)}</sup></p>`};
-      return{q:`<p>Schreiben Sie die Zahl als Dezimalzahl.</p><p style="font-size:22px">${ms} · 10<sup>${mn(e)}</sup></p>`,ziel:'=',ph:'Dezimalzahl',check(s){return{ok:Math.abs(parseNum(s)-v)<=Math.abs(v)*1e-9,msg:'Verschiebe den Dezimalpunkt um '+Math.abs(e)+' Stellen.'}},sol:`<p>${ms} · 10<sup>${mn(e)}</sup> = ${dec}: Dezimalpunkt um ${Math.abs(e)} Stellen nach ${e>0?'rechts':'links'} verschieben.</p>`}}},
+      return{q:`<p>Schreibe die Zahl als Dezimalzahl.</p><p style="font-size:22px">${ms} · 10<sup>${mn(e)}</sup></p>`,ziel:'=',ph:'Dezimalzahl',check(s){return{ok:Math.abs(parseNum(s)-v)<=Math.abs(v)*1e-9,msg:'Verschiebe den Dezimalpunkt um '+Math.abs(e)+' Stellen.'}},sol:`<p>${ms} · 10<sup>${mn(e)}</sup> = ${dec}: Dezimalpunkt um ${Math.abs(e)} Stellen nach ${e>0?'rechts':'links'} verschieben.</p>`}}},
     einheit:{label:'Einheiten umwandeln',gen(){const K=pick([['L',['km','m','dm','cm','mm'],[1000,10,10,10]],['F',['km²','ha','a','m²','dm²','cm²','mm²'],[100,100,100,100,100,100]],['V',['m³','dm³','cm³','mm³'],[1000,1000,1000]],['M',['t','kg','g','mg'],[1000,1000,1000]]]);
       const u=K[1];const mx=(K[0]==='V'||K[0]==='M')?2:3;let i=rnd(0,u.length-1),j=rnd(0,u.length-1);while(j===i||Math.abs(j-i)>mx)j=rnd(0,u.length-1);
       const v=pick([rnd(2,999),rnd(11,99)/10,rnd(101,999)/100,rnd(1001,99999)]);let fac=1;const dir=Math.sign(j-i);for(let x=i;x!==j;x+=dir)fac*=K[2][dir>0?x:x-1];const res=Number((dir>0?v*fac:v/fac).toPrecision(12));
-      return{q:`<p>Wandeln Sie in die vorgegebene Einheit um.</p><p style="font-size:22px">${sep(v)} ${u[i]} = ? ${u[j]}</p>`,ziel:`in ${u[j]}:`,
-        check(s){return{ok:Math.abs(parseNum(s)-res)<=Math.abs(res)*1e-9,msg:`Zwischen ${u[i]} und ${u[j]} liegen ${Math.abs(j-i)} Stufen.`}},sol:`<p>${dir>0?'Grosse → kleine Einheit: multiplizieren':'Kleine → grosse Einheit: dividieren'} mit ${sep(fac)}.</p><p>${sep(v)} ${u[i]} = ${sep(res)} ${u[j]}</p>`}}}
+      return{q:`<p>Wandle in die vorgegebene Einheit um.</p><p style="font-size:22px">${sep(v)} ${u[i]} = ? ${u[j]}</p>`,ziel:`in ${u[j]}:`,
+        check(s){return{ok:Math.abs(parseNum(s)-res)<=Math.abs(res)*1e-9,msg:`Der Umrechnungsfaktor zwischen ${u[i]} und ${u[j]} ist ${sep(fac)}.`}},sol:`<p>${dir>0?'Grosse → kleine Einheit: multiplizieren mit':'Kleine → grosse Einheit: dividieren durch'} ${sep(fac)}.</p><p>${sep(v)} ${u[i]} = ${sep(res)} ${u[j]}</p>`}}}
   };
   runTrainer(T);
 })();

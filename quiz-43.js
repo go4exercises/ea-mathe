@@ -1,6 +1,6 @@
 /* ======================= Quiz-Fragen Kapitel 4.3 Ähnlichkeit ======================= */
 (function(){
-  const T=t=>`\\(${t}\\)`;const n2=x=>String(Number(x.toFixed(2)));const uq=A=>A.map((o,i)=>A.indexOf(o)<i?o+' ':o);
+  const T=t=>`\\(${t}\\)`;const n2=x=>String(Number(x.toFixed(2)));const uq=A=>A;
   /* Strahlensatzfigur mit Beschriftung */
   function strahl(f,L){const Z={x:-7,y:-3.5},d=V.dir(0.6),A={x:-2,y:-3.5},A2={x:4,y:-3.5},B=V.add(Z,V.mul(d,4.2)),B2=V.add(Z,V.mul(d,4.2*11/5));
     f.seg(Z,{x:6.5,y:-3.5},{c:C.ink,w:1.6});f.seg(Z,V.add(Z,V.mul(d,11)),{c:C.ink,w:1.6});f.seg(A,B,{c:C.blau,w:3});f.seg(A2,B2,{c:C.or,w:3});f.dot(Z,4.5,C.rot);
@@ -39,7 +39,7 @@
   {a:'an',top:'Schatten',gen(){const st=pick([1,1.5,2]),ss=pick([1,2,3]),bs=pick([6,9,12,18]);return{q:`Ein ${st} m hoher Stab wirft einen ${ss} m langen Schatten, ein Baum zur gleichen Zeit einen ${bs} m langen. Wie hoch ist der Baum?`,opts:uq([n2(st*bs/ss),n2(ss*bs/st),n2(bs-ss+st),n2(st*bs)]).map(o=>o.trim()+' m'+(o.endsWith(' ')?' ':'')),expl:`\\(\\dfrac{h}{${bs}}=\\dfrac{${st}}{${ss}}\\Rightarrow h=${n2(st*bs/ss)}\\) m.`}}},
   {a:'an',top:'Anwenden',gen:fact([
     ['Warum kann man mit Schatten Höhen bestimmen?',['Sonnenstrahlen sind parallel, es entstehen ähnliche Dreiecke.','Schatten sind immer gleich lang wie der Gegenstand.','Weil der Schatten senkrecht steht.','Weil die Sonne im Zentrum steht.'],'Stab und Baum bilden mit ihren Schatten ähnliche rechtwinklige Dreiecke.'],
-    ['Ein Plan hat den Massstab 1 : 100. Ein Zimmer ist auf dem Plan 4 cm × 5 cm gross. Wie gross ist es wirklich?',['20 m²','20 cm²','2000 cm²','200 m²'],'4 m × 5 m = 20 m². Flächen wachsen mit \\(k^2=10\\,000\\).'],
+    ['Ein Plan hat den Massstab 1 : 100. Ein Zimmer ist auf dem Plan 4 cm × 5 cm gross. Wie gross ist es wirklich?',['20 m²','20 cm²','2000 cm²','200 m²'],'4 m × 5 m = 20 m². Flächen wachsen mit dem Quadrat der Massstabszahl: \\(100^2=10\\,000\\).'],
     ['Zwei Orte sind 6 km voneinander entfernt. Wie weit auf einer Karte 1 : 25 000?',['24 cm','2.4 cm','15 cm','150 cm'],'\\(600\\,000\\text{ cm}:25\\,000=24\\text{ cm}\\).'],
     ['Der 2 cm breite Daumen am 60 cm langen Arm deckt genau ein 10 m breites Haus. Entfernung?',['300 m','120 m','30 m','600 m'],'\\(x=0.6\\cdot\\dfrac{10}{0.02}=300\\) m.']])}
   ];

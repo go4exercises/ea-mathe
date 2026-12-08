@@ -19,7 +19,7 @@ function ell(f,c,rx,ry,o,part='full'){const[cx,cy]=f.S(c),RX=rx*f.s,RY=ry*f.s;co
     f.seg(P(0,0,0),P(1,1,0),{c:C.rot,w:1.3,d:'3 3'});f.seg(P(0,0,0),P(1,1,1),{c:C.rot,w:2.2});
     lab(f,{x:a/2,y:-0.4},`a = ${nf(a)}`,C.blau);const m=P(1,0.5,0);lab(f,{x:m.x+0.3,y:m.y-0.3},`b = ${nf(b)}`,'#a65b12',{textAnchor:'start'});const k=P(1,1,0.5);lab(f,{x:k.x+0.25,y:k.y},`c = ${nf(c)}`,C.gr,{textAnchor:'start'});
     const dm=P(0.5,0.5,0.5);lab(f,{x:dm.x-0.1,y:dm.y+0.4},'d',C.rot)};
-  function upd(){f.render();const {a,b,c}=D;$('r1').innerHTML=`\\(V=${nf(a)}\\cdot${nf(b)}\\cdot${nf(c)}=${r2(a*b*c)}\\text{ cm}^3\\)<br>\\(O=2\\,(${r2(a*b)}+${r2(a*c)}+${r2(b*c)})=${r2(2*(a*b+a*c+b*c))}\\text{ cm}^2\\)<br>\\(d=\\sqrt{${r2(a*a)}+${r2(b*b)}+${r2(c*c)}}\\approx${r2(Math.hypot(a,b,c))}\\text{ cm}\\)`;typesetEl($('r1'))}
+  function upd(){f.render();const {a,b,c}=D;$('r1').innerHTML=`\\(V=${nf(a)}\\cdot${nf(b)}\\cdot${nf(c)}${ap(a*b*c)}${r2(a*b*c)}\\text{ cm}^3\\)<br>\\(O=2\\,(${r2(a*b)}+${r2(a*c)}+${r2(b*c)})=${r2(2*(a*b+a*c+b*c))}\\text{ cm}^2\\)<br>\\(d=\\sqrt{${r2(a*a)}+${r2(b*b)}+${r2(c*c)}}${ap(Math.hypot(a,b,c))}${r2(Math.hypot(a,b,c))}\\text{ cm}\\)`;typesetEl($('r1'))}
   for(const k of['a','b','c'])slider('q1'+k,v=>{D[k]=v;upd()});
   $('q1w').addEventListener('click',()=>{D.a=D.b=D.c=4;for(const k of['a','b','c'])$('q1'+k).value=4;upd()});upd();
 })();
@@ -38,7 +38,7 @@ function ell(f,c,rx,ry,o,part='full'){const[cx,cy]=f.S(c),RX=rx*f.s,RY=ry*f.s;co
       ell(f,c1,r,ry,{c:C.ink,f:C.orh,w:2});f.seg(c1,{x:c1.x+r,y:c1.y},{c:C.rot,w:2});f.dot(c1,3);lab(f,{x:c1.x+r/2,y:c1.y+0.3},`r = ${nf(r)}`,C.rot);lab(f,{x:c1.x-r/2,y:c1.y-0.1},'G','#a65b12',{fontSize:'17px'});
       lab(f,{x:c0.x+r+0.3,y:c0.y+h/2},`h = ${nf(h)}`,C.gr,{textAnchor:'start'})}};
   function upd(){f.render();const {a,b,h}=D;let t;
-    if(mode==='dp'){const c=Math.hypot(a,b),G=a*b/2,u=a+b+c,M=u*h;t=`\\(G=\\dfrac{${nf(a)}\\cdot${nf(b)}}{2}=${r2(G)}\\text{ cm}^2\\), &nbsp; \\(V=G\\cdot h=${r2(G)}\\cdot${nf(h)}=${r2(G*h)}\\text{ cm}^3\\)<br>Hypotenuse \\(\\sqrt{${r2(a*a)}+${r2(b*b)}}${ap(c)}${r2(c)}\\), &nbsp; \\(u${ap(u)}${r2(u)}\\text{ cm}\\)<br>\\(M=u\\cdot h${ap(M)}${r2(M)}\\text{ cm}^2\\), &nbsp; \\(O=2G+M${ap(2*G+M)}${r2(2*G+M)}\\text{ cm}^2\\)`}
+    if(mode==='dp'){const c=Math.hypot(a,b),G=a*b/2,u=a+b+c,M=u*h;t=`\\(G=\\dfrac{${nf(a)}\\cdot${nf(b)}}{2}${ap(G)}${r2(G)}\\text{ cm}^2\\), &nbsp; \\(V=G\\cdot h=${r2(G)}\\cdot${nf(h)}${ap(G*h)}${r2(G*h)}\\text{ cm}^3\\)<br>Hypotenuse \\(\\sqrt{${r2(a*a)}+${r2(b*b)}}${ap(c)}${r2(c)}\\), &nbsp; \\(u${ap(u)}${r2(u)}\\text{ cm}\\)<br>\\(M=u\\cdot h${ap(M)}${r2(M)}\\text{ cm}^2\\), &nbsp; \\(O=2G+M${ap(2*G+M)}${r2(2*G+M)}\\text{ cm}^2\\)`}
     else{const r=a,G=PI*r*r,M=2*PI*r*h;t=`\\(G=\\pi\\cdot${nf(r)}^2${ap(G)}${r2(G)}\\text{ cm}^2\\), &nbsp; \\(V=G\\cdot h${ap(G*h)}${r2(G*h)}\\text{ cm}^3\\)<br>\\(M=2\\pi\\cdot${nf(r)}\\cdot${nf(h)}${ap(M)}${r2(M)}\\text{ cm}^2\\)<br>\\(O=2G+M${ap(2*G+M)}${r2(2*G+M)}\\text{ cm}^2\\)`}
     $('r2').innerHTML=t;typesetEl($('r2'))}
   btnGroup('#f2 [data-k]','k',v=>{mode=v;$('l2b').style.display=v==='dp'?'':'none';$('t2a').innerHTML=v==='dp'?'Kathete \\(a\\)':'Radius \\(r\\)';typesetEl($('t2a'));if(v==='zy'&&D.a>4){D.a=4;$('p2a').value=4}upd()});
@@ -62,7 +62,7 @@ function ell(f,c,rx,ry,o,part='full'){const[cx,cy]=f.S(c),RX=rx*f.s,RY=ry*f.s;co
     for(const k of[1,2])f.seg({x:x0,y:y0+H*k/3},{x:x0+0.35,y:y0+H*k/3},{w:1.3});
     lab(f,{x:15,y:y0+H+0.9},mode==='py'?'Prisma':'Zylinder');lab(f,{x:15,y:y0+H+0.35},'gleiches G und h',C.grau,{fontSize:'12px'});lab(f,{x:15,y:0.35},`${Math.round(fill)} von 3 Füllungen`,C.blau,{fontSize:'13px'})};
   function upd(){f.render();const {a,h}=D;let t;
-    if(mode==='py'){const hs=Math.hypot(h,a/2),M=2*a*hs;t=`\\(V=\\dfrac13\\cdot${nf(a)}^2\\cdot${nf(h)}=${r2(a*a*h/3)}\\text{ cm}^3\\)<br>\\(h_s=\\sqrt{${nf(h)}^2+${nf(a/2)}^2}${ap(hs)}${r2(hs)}\\text{ cm}\\)<br>\\(M=2\\cdot${nf(a)}\\cdot${r2(hs)}${ap(M)}${r2(M)}\\text{ cm}^2\\), &nbsp; \\(O=${r2(a*a)}+${r2(M)}${ap(a*a+M)}${r2(a*a+M)}\\text{ cm}^2\\)`}
+    if(mode==='py'){const hs=Math.hypot(h,a/2),M=2*a*hs;t=`\\(V=\\dfrac13\\cdot${nf(a)}^2\\cdot${nf(h)}${ap(a*a*h/3)}${r2(a*a*h/3)}\\text{ cm}^3\\)<br>\\(h_s=\\sqrt{${nf(h)}^2+${nf(a/2)}^2}${ap(hs)}${r2(hs)}\\text{ cm}\\)<br>\\(M=2\\cdot${nf(a)}\\cdot${r2(hs)}${ap(M)}${r2(M)}\\text{ cm}^2\\), &nbsp; \\(O=${r2(a*a)}+${r2(M)}${ap(a*a+M)}${r2(a*a+M)}\\text{ cm}^2\\)`}
     else{const r=a/2,s=Math.hypot(h,r),M=PI*r*s;t=`\\(V=\\dfrac13\\pi\\cdot${nf(r)}^2\\cdot${nf(h)}${ap(PI*r*r*h/3)}${r2(PI*r*r*h/3)}\\text{ cm}^3\\)<br>\\(s=\\sqrt{${nf(h)}^2+${nf(r)}^2}${ap(s)}${r2(s)}\\text{ cm}\\)<br>\\(M=\\pi\\cdot${nf(r)}\\cdot${r2(s)}${ap(M)}${r2(M)}\\text{ cm}^2\\), &nbsp; \\(O${ap(PI*r*r+M)}${r2(PI*r*r+M)}\\text{ cm}^2\\)`}
     $('r3').innerHTML=t;typesetEl($('r3'))}
   btnGroup('#f3 [data-k]','k',v=>{mode=v;fill=0;$('t3a').innerHTML=v==='py'?'Grundkante \\(a\\)':'Durchmesser \\(d\\)';typesetEl($('t3a'));upd()});

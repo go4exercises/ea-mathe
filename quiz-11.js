@@ -22,7 +22,7 @@
   {a:'os',top:'Operationsstufen',gen(){const t=randTermQ();const r=termSolve(t).value;const wrong=leftToRight(t);
     return{q:`Welchen Wert hat der Term? <div class="term" style="font-size:22px;margin-top:6px">${termHTML(termNorm(tokTerm(t)))}</div>`,opts:numOpt(r,[wrong,r+pick([2,-2,4,10]),-r,r*2]),expl:`Rechenweg: ${termSolve(t).lines.map((l,i)=>(i?'= ':'')+l).join(' ')}`}}},
   {a:'os',top:'Operationsstufen',gen:fact([
-    ['Was rechnet man in \\(5+3\\cdot2^2\\) zuerst?',['\\(2^2\\)','\\(5+3\\)','\\(3\\cdot2\\)','von links nach rechts \\(5+3\\)'],'Potenzen vor Punkt vor Strich.'],
+    ['Was rechnet man in \\(5+3\\cdot2^2\\) zuerst?',['\\(2^2\\)','\\(5+3\\)','\\(3\\cdot2\\)','\\(5+3\\cdot2\\)'],'Potenzen vor Punkt vor Strich.'],
     ['\\(-3^2=\\;?\\)',['\\(-9\\)','\\(9\\)','\\(-6\\)','\\(6\\)'],'Die Potenz bindet stärker als das Minuszeichen: \\(-3^2=-(3\\cdot3)=-9\\).'],
     ['\\((-3)^2=\\;?\\)',['\\(9\\)','\\(-9\\)','\\(-6\\)','\\(6\\)'],'Die Klammer gehört zur Basis: \\((-3)\\cdot(-3)=9\\).'],
     ['\\(24:4\\cdot2=\\;?\\)',['\\(12\\)','\\(3\\)','\\(48\\)','\\(6\\)'],'Gleiche Stufe: von links nach rechts, \\(24:4=6\\), dann \\(6\\cdot2=12\\).'],
@@ -37,7 +37,7 @@
     return{q:`Bestimme ${w}(${a}; ${b}).`,opts:w==='ggT'?numOpt(G2,[L,a*b,G2*2,G2/2,1]):numOpt(L,[a*b,G2,L*2,L/2]),expl:`${a} = ${primeFactors(a).join(' · ')}, ${b} = ${primeFactors(b).join(' · ')}. ggT = ${G2}, kgV = ${L}.`}}},
   {a:'tb',top:'Primfaktorzerlegung',gen(){const n=pick([72,84,90,96,108,120,126,150,180,200,252,270,300,360,450,504]);const f=primeFactors(n);const m={};f.forEach(p=>m[p]=(m[p]||0)+1);
     const ps=Object.keys(m),tex=ps.map(p=>p+(m[p]>1?`^{${m[p]}}`:'')).join('\\cdot');
-    const w1=ps.map(p=>p+(m[p]>1?`^{${m[p]+1}}`:'')).join('\\cdot'),w2=ps.map(p=>p+'\\cdot'+m[p]).join('\\cdot'),w3=`2\\cdot${n/2}`;
+    const w1=ps.map(p=>p+(m[p]>1?`^{${m[p]+1}}`:'')).join('\\cdot'),w2=ps.map(p=>p+(m[p]>1?'':'^{2}')).join('\\cdot'),w3=`2\\cdot${n/2}`;
     return{q:`Welche Primfaktorzerlegung von ${n} ist richtig?`,opts:[`\\(${tex}\\)`,`\\(${w1}\\)`,`\\(${w3}\\)`,`\\(${w2}\\)`],expl:`${n} = ${f.join(' · ')}. ${n/2} ist keine Primzahl.`}}},
   {a:'tb',top:'Teiler',gen:fact([
     ['Ist 1 eine Primzahl?',['Nein, eine Primzahl hat genau zwei verschiedene Teiler.','Ja, sie ist nur durch sich selbst teilbar.','Ja, sie ist die kleinste Primzahl.','Nur in \\(\\mathbb{N}_0\\).'],'1 hat nur einen Teiler. Die kleinste Primzahl ist 2.'],
@@ -48,7 +48,7 @@
   /* ---------- Zehnerpotenzen ---------- */
   {a:'zp',top:'Wissenschaftliche Schreibweise',gen(){const m=rnd(101,999)/100,e=pick([-6,-5,-4,-3,-2,3,4,5,6,7]);const v=Number((m*10**e).toPrecision(3));const dec=sep((fx=>fx.includes('.')?fx.replace(/0+$/,'').replace(/\.$/,''):fx)(v.toFixed(Math.max(0,-e+2))));
     const sx=(a,b)=>`\\(${a}\\cdot10^{${b}}\\)`;
-    return{q:`Wie lautet ${dec} in wissenschaftlicher Schreibweise?`,opts:[sx(m,e),sx(m,-e),sx(Number((m*10).toPrecision(3)),e-1),sx(m,e+(e>0?1:-1))],expl:`Dezimalpunkt hinter die erste von null verschiedene Ziffer: ${Math.abs(e)} Stellen nach ${e>0?'links':'rechts'} ⇒ Exponent ${e}. Zudem muss \\(1\\le a<10\\) gelten.`}}},
+    return{q:`Wie lautet ${dec} in wissenschaftlicher Schreibweise?`,opts:[sx(m,e),sx(m,-e),sx(Number((m*10).toPrecision(3)),e-1),sx(m,e+(e>0?1:-1))],expl:`Dezimalpunkt hinter die erste von null verschiedene Ziffer: ${Math.abs(e)} Stellen nach ${e>0?'links':'rechts'} ⇒ Exponent ${mn(e)}. Zudem muss \\(1\\le a<10\\) gelten.`}}},
   {a:'zp',top:'Zehnerpotenzen',gen:fact([
     ['\\(10^{-3}=\\;?\\)',['\\(0.001\\)','\\(-1000\\)','\\(0.0001\\)','\\(-0.001\\)'],'\\(10^{-3}=\\tfrac{1}{1000}\\). Ein negativer Exponent ergibt eine kleine positive Zahl.'],
     ['\\(10^{0}=\\;?\\)',['\\(1\\)','\\(0\\)','\\(10\\)','nicht definiert'],'Jede Zahl (ausser 0) hoch 0 ergibt 1.'],

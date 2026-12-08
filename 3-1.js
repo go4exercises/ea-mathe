@@ -9,7 +9,7 @@ function sciOf(x){let n=Math.floor(Math.log10(Math.abs(x)));let a=Number((x/10**
   function row(e){let bed,val;
     if(e>0){bed=Array(e).fill(b).join(R`\cdot `);val=sep(b**e)}
     else if(e===0){bed='1';val='1'}
-    else{bed=R`\dfrac{1}{${b}^{${-e}}}=\dfrac{1}{${sep(b**-e).replace(/′/g,R`\,`)}}`;const d=1/b**-e;val=(b===3)?'0.'+String(d.toFixed(5)).slice(2)+'…':sep(Number(d.toPrecision(10)))}
+    else{bed=R`\dfrac{1}{${b}^{${-e}}}=\dfrac{1}{${sep(b**-e).replace(/′/g,R`\,`)}}`;const d=1/b**-e;val=(b===3)?'0.'+String(Math.floor(d*1e5+1e-9)).padStart(5,'0')+'…':sep(Number(d.toPrecision(10)))}
     return`<tr data-e="${e}"><td>\\(${b}^{${e}}\\)</td><td>\\(${bed}\\)</td><td>${val}</td><td class="hint" style="white-space:nowrap">${e<4?'↓ : '+b:''}</td></tr>`}
   function show(){document.querySelectorAll('#p1tab tr[data-e]').forEach((r,i)=>{r.style.display=i<shown?'':'none';r.classList.toggle('on',i===shown-1&&shown>4)})}
   function build(){$('p1tab').innerHTML='<tr><th>Potenz</th><th>Bedeutung</th><th>Wert</th><th></th></tr>'+E.map(row).join('');typesetEl($('p1tab'));show()}
@@ -49,7 +49,7 @@ stepper('p2',[
   function load(){const c=CL[+sel.value];$('p3t').innerHTML=`\\(${c.l}\\;\\overset{?}{=}\\;${c.r}\\)`;$('p3r').innerHTML='';typesetEl($('p3t'))}
   $('p3go').addEventListener('click',()=>{const c=CL[+sel.value],a=2,b=3;const L=c.fl(a,b),Rr=c.fr(a,b);const two=c.fl.length>1||c.fr.length>1;
     $('p3r').innerHTML=`<p>Mit \\(a=2\\)${two?' und \\(b=3\\)':''}: &nbsp; links \\(${nf(L,4)}\\), rechts \\(${nf(Rr,4)}\\)</p>`+
-      (c.ok?`<div class="verdict ja">Gleiche Werte. Die Umformung ist richtig: ${c.why}</div>`:`<div class="verdict nein">Verschiedene Werte. Die Umformung ist falsch: ${c.why}</div><p>Richtig: \\(${c.fix}\\)</p>`);typesetEl($('p3r'))});
+      (c.ok?`<div class="verdict ja">Gleiche Werte: Die Probe widerlegt die Umformung nicht. Sie ist tatsächlich richtig: ${c.why}</div>`:`<div class="verdict nein">Verschiedene Werte. Die Umformung ist falsch: ${c.why}</div><p>Richtig: \\(${c.fix}\\)</p>`);typesetEl($('p3r'))});
   sel.addEventListener('change',load);load();
 })();
 

@@ -21,7 +21,7 @@
     ['Für welche Zahl ist \\(\\dfrac{x^2-4}{x-2}\\) nicht definiert?',[T('x=2'),T('x=-2'),T('x=\\pm2'),T('\\text{für keine}')],'Massgebend ist der ursprüngliche Nenner \\(x-2\\). Auch nach dem Kürzen zu \\(x+2\\) bleibt \\(x=2\\) ausgeschlossen.'],
     ['\\(\\mathbb{D}\\) von \\(\\dfrac{5}{x^2-9}\\)?',[T('\\mathbb{R}\\setminus\\{-3;\\,3\\}'),T('\\mathbb{R}\\setminus\\{3\\}'),T('\\mathbb{R}\\setminus\\{9\\}'),T('\\mathbb{R}')],'\\(x^2-9=(x+3)(x-3)\\) ist null für \\(x=3\\) und \\(x=-3\\).'],
     ['\\(\\mathbb{D}\\) von \\(\\dfrac{x}{x^2+1}\\)?',[T('\\mathbb{R}'),T('\\mathbb{R}\\setminus\\{-1\\}'),T('\\mathbb{R}\\setminus\\{0\\}'),T('\\mathbb{R}\\setminus\\{-1;\\,1\\}')],'\\(x^2+1\\geq1\\) wird nie null.'],
-    ['\\(\\mathbb{D}\\) von \\(\\dfrac{1}{2x-3}\\)?',[T('\\mathbb{R}\\setminus\\{1.5\\}'),T('\\mathbb{R}\\setminus\\{3\\}'),T('\\mathbb{R}\\setminus\\{-1.5\\}'),T('\\mathbb{R}\\setminus\\{2;\\,3\\}')],'\\(2x-3=0\\Rightarrow x=1.5\\).']])},
+    ['\\(\\mathbb{D}\\) von \\(\\dfrac{1}{2x-3}\\)?',[T('\\mathbb{R}\\setminus\\{\\tfrac32\\}'),T('\\mathbb{R}\\setminus\\{3\\}'),T('\\mathbb{R}\\setminus\\{-\\tfrac32\\}'),T('\\mathbb{R}\\setminus\\{2;\\,3\\}')],'\\(2x-3=0\\Rightarrow x=\\tfrac32\\).']])},
   /* ---------- ggT / kgV ---------- */
   {a:'gk',top:'ggT von Monomen',gen(){const a=pick([4,6,8,12]),b=pick([6,9,10,15,18].filter(z=>z!==a));const e1=rnd(1,3),e2=rnd(1,3),f1=rnd(1,3),f2=rnd(1,3);const g=gcd(a,b);
     const pw=(v,e)=>e===1?v:`${v}^{${e}}`;
@@ -33,7 +33,7 @@
     ['Hauptnenner von \\(\\dfrac{a}{2a+2}\\) und \\(\\dfrac{1}{a^2+a}\\)?',[T('2a(a+1)'),T('(2a+2)(a^2+a)'),T('2a^2(a+1)'),T('2(a+1)')],'\\(2a+2=2(a+1)\\), \\(a^2+a=a(a+1)\\). kgV: \\(2\\cdot a\\cdot(a+1)\\).'],
     ['kgV von \\(x^2-1\\) und \\(x^2+2x+1\\)?',[T('(x+1)^2(x-1)'),T('(x+1)(x-1)'),T('(x^2-1)(x^2+2x+1)'),T('(x+1)^3(x-1)')],'\\((x+1)(x-1)\\) und \\((x+1)^2\\): jeder Faktor mit der höchsten Potenz.']])},
   /* ---------- Addition / Subtraktion ---------- */
-  {a:'as',top:'Gleichnamige Brüche',gen(){const a=rnd(2,7),b=rnd(1,6);
+  {a:'as',top:'Gleichnamige Brüche',gen(){const a=rnd(2,7);let b;do{b=rnd(1,6)}while(b===a-1);
     return{q:`\\(\\dfrac{${a}x}{x+1}-\\dfrac{x-${b}}{x+1}=\\;?\\)`,opts:[T(`\\dfrac{${a-1===1?'':a-1}x+${b}}{x+1}`),T(`\\dfrac{${a-1===1?'':a-1}x-${b}}{x+1}`),T(`\\dfrac{${a+1}x-${b}}{x+1}`),T(`\\dfrac{${a-1===1?'':a-1}x+${b}}{0}`)],
       expl:`Minus vor dem Bruch: Der ganze Zähler wird subtrahiert: \\(${a}x-(x-${b})=${a-1===1?'':a-1}x+${b}\\).`}}},
   {a:'as',top:'Addition',gen(){const a=rnd(1,5),b=rnd(1,5);const p=rnd(1,4);
@@ -49,7 +49,7 @@
     return{q:`Berechne und kürze vollständig: \\(\\dfrac{${a}x}{${c}}\\cdot\\dfrac{${b}}{${a}x^2}\\)`,opts:[T(`\\dfrac{${b/gcd(b,c)}}{${c/gcd(b,c)}x}`.replace(/\\dfrac\{(\d+)\}\{1x\}/,'\\dfrac{$1}{x}')),T(`\\dfrac{${a*b}x}{${c*a}x^2}`),T(`\\dfrac{${b}x}{${c}}`),T(`\\dfrac{${a+b}}{${c+a}x}`)],
       expl:`Auf einen Bruchstrich und kürzen: \\(\\dfrac{${a}\\cdot x\\cdot${b}}{${c}\\cdot${a}\\cdot x\\cdot x}\\). Es bleibt \\(\\dfrac{${b}}{${c}x}\\), dann die Zahlen kürzen.`}}},
   {a:'md',top:'Division',gen:fact([
-    ['\\(\\dfrac{a}{b}:\\dfrac{c}{d}=\\;?\\)',[T('\\dfrac{ad}{bc}'),T('\\dfrac{ac}{bd}'),T('\\dfrac{bc}{ad}'),T('\\dfrac{a:c}{b:d}')],'Mit dem Kehrwert multiplizieren: \\(\\dfrac ab\\cdot\\dfrac dc\\).'],
+    ['\\(\\dfrac{a}{b}:\\dfrac{c}{d}=\\;?\\)',[T('\\dfrac{ad}{bc}'),T('\\dfrac{ac}{bd}'),T('\\dfrac{bc}{ad}'),T('\\dfrac{a+d}{b+c}')],'Mit dem Kehrwert multiplizieren: \\(\\dfrac ab\\cdot\\dfrac dc\\).'],
     ['\\(\\dfrac{x^2-1}{x}:(x+1)=\\;?\\)',[T('\\dfrac{x-1}{x}'),T('\\dfrac{(x^2-1)(x+1)}{x}'),T('x-1'),T('\\dfrac{x+1}{x}')],'\\(\\dfrac{(x+1)(x-1)}{x}\\cdot\\dfrac{1}{x+1}=\\dfrac{x-1}{x}\\).'],
     ['\\(\\dfrac{4}{x}:\\dfrac{2}{x^2}=\\;?\\)',[T('2x'),T('\\dfrac{8}{x^3}'),T('\\dfrac{2}{x}'),T('8x')],'\\(\\dfrac4x\\cdot\\dfrac{x^2}{2}=2x\\).'],
     ['Was ist der Kehrwert von \\(\\dfrac{x-3}{2x}\\)?',[T('\\dfrac{2x}{x-3}'),T('\\dfrac{x+3}{2x}'),T('-\\dfrac{x-3}{2x}'),T('\\dfrac{2x}{3-x}')],'Zähler und Nenner vertauschen.']])},

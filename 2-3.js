@@ -131,7 +131,7 @@ function repList(id,items,n){const ol=$(id);ol.innerHTML=items.slice(0,n).map((t
     wsw:[['c',4,9,0.5,'c','cm'],['al',20,120,5,'α','°'],['be',20,120,5,'β','°']],ssw:[['c',4,9,0.5,'c','cm'],['a',1.5,9,0.25,'a','cm'],['al',20,80,5,'α','°']]};
   const Y0=-3.4;
   function geo(){const d=D[kind];const c=d.c;const A={x:-c/2,y:Y0},B={x:c/2,y:Y0};let Cs=[],ray=null,ray2=null,note='';
-    if(kind==='sss'){Cs=ccInt(A,d.b,B,d.a).filter(p=>p.y>Y0);if(!Cs.length)note=`Kein Dreieck: ${fmt(d.a)} + ${fmt(d.b)} ${d.a+d.b<=c?'≤':'>'} ${fmt(c)}. Zwei Seiten zusammen müssen länger sein als die dritte.`;}
+    if(kind==='sss'){Cs=ccInt(A,d.b,B,d.a).filter(p=>p.y>Y0);if(!Cs.length){const s3=[d.a,d.b,c].sort((x,y)=>x-y);note=`Kein Dreieck: ${fmt(s3[0])} + ${fmt(s3[1])} ≤ ${fmt(s3[2])}. Je zwei Seiten zusammen müssen länger sein als die dritte.`}}
     if(kind==='sws'){ray=V.dir(d.al*PI/180);Cs=[V.add(A,V.mul(ray,d.b))]}
     if(kind==='wsw'){ray=V.dir(d.al*PI/180);ray2=V.dir(PI-d.be*PI/180);const X=d.al+d.be<180?lineX(A,ray,B,ray2):null;if(X)Cs=[X];else note=`Kein Dreieck: α + β = ${d.al+d.be}° ≥ 180°.`}
     if(kind==='ssw'){ray=V.dir(d.al*PI/180);Cs=clInt(B,d.a,A,ray).filter(p=>V.dot(V.sub(p,A),ray)>1e-6);
@@ -171,7 +171,7 @@ const QT={
   allg:{n:'allgemeines Viereck',p:[{x:-3.6,y:-2},{x:3,y:-2.5},{x:2.3,y:2},{x:-2.4,y:1.3}]},
   trapez:{n:'Trapez',p:[{x:-3.6,y:-2},{x:3.6,y:-2},{x:1.9,y:1.6},{x:-2.4,y:1.6}]},
   gltrapez:{n:'gleichschenkliges Trapez',p:[{x:-3.6,y:-2},{x:3.6,y:-2},{x:2,y:1.6},{x:-2,y:1.6}]},
-  drachen:{n:'Drachenviereck',p:[{x:-3.8,y:-0.2},{x:0,y:-2.3},{x:2.1,y:-0.2},{x:0,y:1.9}]},
+  drachen:{n:'Drachenviereck',p:[{x:-3.8,y:-0.2},{x:0,y:-2.3},{x:2.6,y:-0.2},{x:0,y:1.9}]},
   parall:{n:'Parallelogramm',p:[{x:-3.6,y:-2},{x:2.4,y:-2},{x:3.6,y:1.6},{x:-2.4,y:1.6}]},
   rechteck:{n:'Rechteck',p:[{x:-3.2,y:-2},{x:3.2,y:-2},{x:3.2,y:1.6},{x:-3.2,y:1.6}]},
   raute:{n:'Raute (Rhombus)',p:[{x:-3.5,y:-0.2},{x:0,y:-2.2},{x:3.5,y:-0.2},{x:0,y:1.8}]},
@@ -283,7 +283,7 @@ const AXES={allg:0,trapez:0,gltrapez:1,drachen:1,parall:0,rechteck:2,raute:2,qua
     $('r8').innerHTML=h;typesetEl($('r8'))}
   function sliders(){$('a8sl').innerHTML=(mode==='pa'||mode==='ra'?`<div class="ctrl" style="margin:0 0 4px"><span class="hint" style="margin:0 6px 0 0">Seite ${mode==='pa'?'b':'a'}:</span><button class="btn${pyth?'':' on'}" data-py="0">messen</button><button class="btn${pyth?' on':''}" data-py="1">mit Pythagoras berechnen</button></div>`:'')+SL[mode].map(([k,lo,hi,st,nm])=>`<label class="sld">${nm} = <input type="range" min="${lo}" max="${hi}" step="${st}" value="${D[mode][k]}" data-k="${k}"><b>${D[mode][k]}${k==='p'?'':' cm'}</b></label>`).join('');
     $('a8sl').querySelectorAll('[data-py]').forEach(b=>b.addEventListener('click',()=>{pyth=b.dataset.py==='1';$('a8sl').querySelectorAll('[data-py]').forEach(x=>x.classList.toggle('on',x===b));calc();f.render()}));
-    $('a8sl').querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const k=inp.dataset.k;D[mode][k]=+inp.value;if(mode==='tr'&&D.tr.c>=D.tr.a){D.tr.c=D.tr.a-0.5}inp.nextElementSibling.textContent=inp.value+(k==='p'?'':' cm');on=false;t=0;calc();f.render()}))}
+    $('a8sl').querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const k=inp.dataset.k;D[mode][k]=+inp.value;if(mode==='tr'&&D.tr.c>=D.tr.a){D.tr.c=D.tr.a-0.5;const ci=$('a8sl').querySelector('input[data-k="c"]');if(ci){ci.value=D.tr.c;ci.nextElementSibling.textContent=D.tr.c+' cm'}}inp.nextElementSibling.textContent=inp.value+(k==='p'?'':' cm');on=false;t=0;calc();f.render()}))}
   function load(){$('a8txt').innerHTML=TXT[mode];typesetEl($('a8txt'));on=false;t=0;sliders();calc();f.render()}
   btnGroup('#flaechen [data-f]','f',v=>{mode=v;load()});$('a8play').addEventListener('click',()=>{on=true;t=0;calc();tween(mode==='re'?2200:1600,x=>{t=x;f.render()},()=>{t=1;f.render()})});load();
 })();
@@ -325,7 +325,7 @@ const AXES={allg:0,trapez:0,gltrapez:1,drachen:1,parall:0,rechteck:2,raute:2,qua
     if(two){const aC2=V.ang(V.sub(C2,M));other=inArc(aC2,s1,s1+sw);g2=pw(C2,other?'δ':"γ'",other?C.rot:'#2f8f5f',other?'#f6d2cf':'#cde8d8')}
     f.dot(M,4);f.text({x:0.3,y:-0.4},'M','lbl');[['A',A],['B',B],['C',Cc]].concat(two?[[other?'D':"C'",C2]]:[]).forEach(([s,p])=>{f.dot(p,4);f.text(V.add(p,V.mul(V.norm(V.sub(p,M)),0.45)),s,'lbl')});
     if(meas){const phi=sw*DEG;let h=`\\(\\varphi=${fmt(phi)}^\\circ\\), \\(\\gamma=${fmt(g1)}^\\circ\\), \\(\\dfrac{\\varphi}{2}=${fmt(phi/2)}^\\circ\\)`;
-      if(two)h+=other?`<br>\\(D\\) liegt auf dem Ergänzungsbogen: \\(\\delta=${fmt(g2)}^\\circ\\), \\(\\gamma+\\delta=${fmt(g1+g2)}^\\circ\\)`:`<br>\\(\\gamma'=${fmt(g2)}^\\circ=\\gamma\\)`;
+      if(two)h+=other?`<br>\\(D\\) liegt auf dem Bogen \\(b\\): \\(\\delta=${fmt(g2)}^\\circ\\), \\(\\gamma+\\delta=${fmt(g1+g2)}^\\circ\\)`:`<br>\\(\\gamma'=${fmt(g2)}^\\circ=\\gamma\\)`;
       const r=$('r10');if(r.dataset.h!==h){r.dataset.h=h;r.innerHTML=h;typesetEl(r)}}};
   $('k10show').addEventListener('click',()=>{meas=true;f.render()});$('k10c2').addEventListener('click',()=>{two=!two;h2.hidden=!two;$('k10c2').classList.toggle('on',two);f.render()});f.render();
 })();
@@ -348,7 +348,7 @@ const AXES={allg:0,trapez:0,gltrapez:1,drachen:1,parall:0,rechteck:2,raute:2,qua
     else h=`\\(A=\\pi(R^2-r^2)=\\pi(${d.R}^2-${d.r}^2)\\approx${n2(PI*(d.R*d.R-d.r*d.r))}\\text{ cm}^2\\)`;
     $('r11').innerHTML=h;typesetEl($('r11'))}
   function sliders(){$('c11sl').innerHTML=SL[mode].map(([k,lo,hi,st,nm,u])=>`<label class="sld">${nm} = <input type="range" min="${lo}" max="${hi}" step="${st}" value="${D[mode][k]}" data-k="${k}"><b>${D[mode][k]} ${u}</b></label>`).join('');
-    $('c11sl').querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const k=inp.dataset.k;D[mode][k]=+inp.value;if(mode==='ri'&&D.ri.r>=D.ri.R-0.2){D.ri.r=+(D.ri.R-0.3).toFixed(1);}inp.nextElementSibling.textContent=inp.value+(k==='phi'?' °':' cm');on=false;calc();f.render()}))}
+    $('c11sl').querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const k=inp.dataset.k;D[mode][k]=+inp.value;if(mode==='ri'&&D.ri.r>=D.ri.R-0.2){D.ri.r=+(D.ri.R-0.3).toFixed(1);const ri=$('c11sl').querySelector('input[data-k="r"]');if(ri){ri.value=D.ri.r;ri.nextElementSibling.textContent=D.ri.r+' cm'}}inp.nextElementSibling.textContent=inp.value+(k==='phi'?' °':' cm');on=false;calc();f.render()}))}
   function load(){on=false;sliders();calc();f.render()}
   btnGroup('#kreis [data-c]','c',v=>{mode=v;load()});$('c11go').addEventListener('click',()=>{on=true;calc();f.render()});load();
 })();
@@ -377,7 +377,7 @@ runTrainer({
   pyth:{label:'Seite mit Pythagoras (Variante)',gen(){const [p,q,r]=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);
     if(Math.random()<0.5)return{q:`Raute mit den Diagonalen \\(e=${2*p}\\) cm und \\(f=${2*q}\\) cm. Berechne die Seite \\(a\\) mit dem Satz des Pythagoras.`,ziel:'\\(a=\\)',ph:'cm',check:s=>chkVal(s,r),
       sol:`<p>Die Diagonalen halbieren sich und stehen senkrecht: rechtwinkliges Dreieck mit den Katheten \\(${p}\\) cm und \\(${q}\\) cm.</p><p>\\(a=\\sqrt{${p}^2+${q}^2}=\\sqrt{${p*p+q*q}}=${r}\\text{ cm}\\)</p>`};
-    return{q:`Parallelogramm: Die Höhe ist \\(h_a=${q}\\) cm, der Fusspunkt der Höhe liegt \\(${p}\\) cm von \\(A\\) entfernt. Berechne die Seite \\(b=\\overline{AD}\\).`,ziel:'\\(b=\\)',ph:'cm',check:s=>chkVal(s,r),
+    return{q:`Parallelogramm \\(ABCD\\): Die Höhe von \\(D\\) auf \\(a\\) ist \\(h_a=${q}\\) cm, ihr Fusspunkt \\(F\\) liegt \\(${p}\\) cm von \\(A\\) entfernt. Berechne die Seite \\(b=|\\overline{AD}|\\).`,ziel:'\\(b=\\)',ph:'cm',check:s=>chkVal(s,r),
       sol:`<p>Rechtwinkliges Dreieck \\(AFD\\): \\(b=\\sqrt{${p}^2+${q}^2}=\\sqrt{${p*p+q*q}}=${r}\\text{ cm}\\)</p>`}}},
   kreis:{label:'Kreisberechnungen',gen(){const t=rnd(1,5);const r=rnd(2,15)/(Math.random()<0.5?1:2);const R2=v=>Math.round(v*100)/100;
     if(t===1)return{q:`Kreis mit \\(r=${r}\\) cm. Berechne den Umfang.`,ziel:'\\(u\\approx\\)',ph:'cm',check:s=>chkVal(s,R2(2*PI*r)),sol:`<p>\\(u=2\\pi r=2\\cdot\\pi\\cdot${r}\\approx${R2(2*PI*r).toFixed(2)}\\text{ cm}\\)</p>`};
@@ -412,7 +412,7 @@ runQuiz(['23']);
       if(mode==='vs')f.seg(p,q,{c:'#999',w:1.3,d:'5 4',me:'k'})})}
     f.poly(I,{c:C.or,w:2.4,f:'rgba(217,130,43,.18)'});if(k>=1)I.forEach((p,i)=>{f.dot(p,4,C.or);lab(f,p,L[i]+"'",TRI.S(...I),{st:{fill:'#a65b12'}})});
     if(k>=1){const o1=TRI.area2(...T)>0,o2=TRI.area2(...I)>0;const s=TRI.sides(...T);
-      const fix={as:'alle Punkte auf \\(g\\)',ps:'nur \\(Z\\)',dr:'nur \\(Z\\)',vs:'keine'}[mode];
+      const fix={as:'alle Punkte auf \\(g\\)',ps:'nur \\(Z\\)',dr:phi===0?'alle Punkte (φ = 0°)':'nur \\(Z\\)',vs:'keine'}[mode];
       const h=`\\(|\\overline{BC}|=|\\overline{B'C'}|=${fmt(s.a)}\\) cm, \\(|\\overline{CA}|=|\\overline{C'A'}|=${fmt(s.b)}\\) cm, \\(|\\overline{AB}|=|\\overline{A'B'}|=${fmt(s.c)}\\) cm<br>Umlaufsinn: ${o1===o2?'<b>gleich</b>':'<b>umgekehrt</b>'} (\\(ABC\\) ${o1?'gegen':'im'} Uhrzeigersinn, \\(A'B'C'\\) ${o2?'gegen':'im'} Uhrzeigersinn)<br>Fixpunkte: ${fix}`;
       const r=$('r12');if(r.dataset.h!==h){r.dataset.h=h;r.innerHTML=h;typesetEl(r)}}};
   function sl(){$('g12sl').innerHTML=mode==='dr'?`<label class="sld">φ = <input type="range" min="-180" max="180" step="5" value="${phi}" id="g12phi"><b>${phi}°</b></label>`:'';
@@ -427,7 +427,7 @@ runQuiz(['23']);
 /* ======================= 8 Konstruktionsaufgaben fürs Heft ======================= */
 (function(){
   const OV=s=>`<span style="text-decoration:overline;font-style:italic">${s}</span>`,I=s=>`<i>${s}</i>`;
-  const kx=v=>mn(fmt(v,1)),pt=p=>`(${kx(p.x)}; ${kx(p.y)})`,ptI=p=>`(${mn(p.x)}; ${mn(p.y)})`;
+  const kx=v=>mn(fmt(v,1)),pt=p=>`(${kx(p.x)} | ${kx(p.y)})`,ptI=p=>`(${mn(p.x)} | ${mn(p.y)})`;
   const step=(a,b,s)=>a+s*rnd(0,Math.round((b-a)/s));
   const base=c=>({A:{x:-c/2,y:-4},B:{x:c/2,y:-4}});
   function axes(f){f.seg({x:f.xmin,y:0},{x:f.xmax-0.1,y:0},{c:'#55636e',w:1.3,me:'k'});f.seg({x:0,y:f.ymin},{x:0,y:f.ymax-0.1},{c:'#55636e',w:1.3,me:'k'});
@@ -439,7 +439,7 @@ runQuiz(['23']);
   const angs=(A,B,Cc)=>{const a=TRI.angles(A,B,Cc);return`${I('α')} ≈ ${gr(a.al)}, ${I('β')} ≈ ${gr(a.be)}, ${I('γ')} ≈ ${gr(a.ga)}`};
   const TASKS={
     sss:{t:'Dreieck SSS',gen(){for(;;){const c=step(5,8,0.5),a=step(4,8,0.5),b=step(4,8,0.5);const d=base(c);const X=ccInt(d.A,b,d.B,a).filter(p=>p.y>-4);if(!X.length)continue;const w=TRI.angles(d.A,d.B,X[0]);if(Math.min(w.al,w.be,w.ga)>28&&X[0].y<6)return Object.assign(d,{a,b,c,C:X[0]})}},
-      q:d=>`Die Seite ${I('c')} = ${OV('AB')} = ${fmt(d.c)} cm ist gezeichnet. Konstruiere das Dreieck mit ${I('a')} = ${fmt(d.a)} cm und ${I('b')} = ${fmt(d.b)} cm. Schreibe den Konstruktionsbericht und miss die drei Winkel.`,
+      q:d=>`Die Seite ${I('c')} = |${OV('AB')}| = ${fmt(d.c)} cm ist gezeichnet. Konstruiere das Dreieck mit ${I('a')} = ${fmt(d.a)} cm und ${I('b')} = ${fmt(d.b)} cm. Schreibe den Konstruktionsbericht und miss die drei Winkel.`,
       mess:()=>`${I('α')} = ______° &nbsp; ${I('β')} = ______° &nbsp; ${I('γ')} = ______°`,pre:AB,
       sol:d=>({txt:`Bericht: 1. ${I('k')}<sub>1</sub>(${I('A')}; ${fmt(d.b)} cm) &nbsp;2. ${I('k')}<sub>2</sub>(${I('B')}; ${fmt(d.a)} cm) &nbsp;3. ${I('C')} ∈ ${I('k')}<sub>1</sub> ∩ ${I('k')}<sub>2</sub><br>${angs(d.A,d.B,d.C)}`,
         draw(f){compArc(f,d.A,d.b,d.C,22);compArc(f,d.B,d.a,d.C,22);triSol(f,d,[d.C])}})},
@@ -457,15 +457,15 @@ runQuiz(['23']);
         const d=base(c);const Cs=clInt(d.B,a,d.A,V.dir(al*PI/180)).filter(p=>V.dot(V.sub(p,d.A),V.dir(al*PI/180))>1e-6);if(Cs.length!==(two?2:1)||Cs.some(p=>p.y>6||p.y<-3.3))continue;return Object.assign(d,{c,a,al,Cs})}},
       q:d=>`Die Seite ${I('c')} = ${fmt(d.c)} cm ist gezeichnet. Konstruiere alle Dreiecke mit ${I('a')} = ${fmt(d.a)} cm und ${I('α')} = ${d.al}°. Wie viele Lösungen gibt es? Miss jeweils ${I('b')}.`,
       mess:()=>`Anzahl Lösungen: ______ &nbsp;&nbsp; ${I('b')} = ______ cm &nbsp; (${I('b')}<sub>2</sub> = ______ cm)`,pre:AB,
-      sol:d=>({txt:`Bericht: 1. ${I('α')} in ${I('A')} antragen, Strahl ${I('s')} &nbsp;2. ${I('k')}(${I('B')}; ${fmt(d.a)} cm) &nbsp;3. ${I('C')} ∈ ${I('k')} ∩ ${I('s')}<br>${d.Cs.length} Lösung${d.Cs.length>1?'en':''}: ${d.Cs.map((p,i)=>`${I('b')}${d.Cs.length>1?'<sub>'+(i+1)+'</sub>':''} ≈ ${cm(V.dist(d.A,p))}`).join(', ')}<br>${d.Cs.length>1?`Zwei Lösungen, weil ${I('α')} der kleineren Seite gegenüberliegt (${I('a')} < ${I('c')}).`:`Eine Lösung, weil ${I('α')} der grösseren Seite gegenüberliegt (${I('a')} ≥ ${I('c')}).`}`,
+      sol:d=>({txt:`Bericht: 1. ${I('α')} in ${I('A')} antragen, Strahl ${I('s')} &nbsp;2. ${I('k')}(${I('B')}; ${fmt(d.a)} cm) &nbsp;3. ${I('C')} ∈ ${I('k')} ∩ ${I('s')}<br>${d.Cs.length} Lösung${d.Cs.length>1?'en':''}: ${d.Cs.map((p,i)=>`${I('b')}${d.Cs.length>1?'<sub>'+(i+1)+'</sub>':''} ≈ ${cm(V.dist(d.A,p))}`).join(', ')}<br>${d.Cs.length>1?`Zwei Lösungen, weil ${I('α')} der kleineren Seite gegenüberliegt (${I('a')} < ${I('c')}).`:`Eine Lösung, weil ${I('α')} nicht der kleineren Seite gegenüberliegt (${I('a')} ≥ ${I('c')}).`}`,
         draw(f){f.seg(d.A,V.add(d.A,V.mul(V.dir(d.al*PI/180),11)),{c:VI,w:1.4});f.angle(d.A,0,d.al*PI/180,{r:0.8,c:VI,f:VIH,lab:'α'});d.Cs.forEach(p=>compArc(f,d.B,d.a,p,14));triSol(f,d,d.Cs)}})},
     thales:{t:'Rechtwinkliges Dreieck mit dem Thaleskreis',gen(){const c=step(6,9,0.5),a=step(3,c-1.5,0.5);const d=base(c);const M=V.mid(d.A,d.B);const X=ccInt(M,c/2,d.B,a).filter(p=>p.y>-4);return Object.assign(d,{c,a,C:X[0]})},
-      q:d=>`Die Hypotenuse ${I('c')} = ${fmt(d.c)} cm ist gezeichnet. Konstruiere das rechtwinklige Dreieck mit ${I('γ')} = 90° und der Kathete ${I('a')} = ${fmt(d.a)} cm. Miss ${I('b')} und ${I('α')}.`,
+      q:d=>`Die Hypotenuse ${I('c')} = ${fmt(d.c)} cm ist gezeichnet. Konstruiere das rechtwinklige Dreieck mit ${I('γ')} = 90° und der Kathete ${I('a')} = ${fmt(d.a)} cm. Miss ${I('b')}, ${I('α')} und ${I('β')}.`,
       mess:()=>`${I('b')} = ______ cm &nbsp; ${I('α')} = ______° &nbsp; ${I('β')} = ______°`,pre:AB,
       sol:d=>{const M=V.mid(d.A,d.B);return{txt:`Bericht: 1. ${I('M')} = Mitte von ${OV('AB')} (Mittelsenkrechte) &nbsp;2. Thaleskreis ${I('k')}<sub>T</sub>(${I('M')}; ${fmt(d.c/2,2)} cm) &nbsp;3. ${I('k')}(${I('B')}; ${fmt(d.a)} cm) &nbsp;4. ${I('C')} ∈ ${I('k')} ∩ ${I('k')}<sub>T</sub><br>${I('b')} ≈ ${cm(V.dist(d.A,d.C))}, ${angs(d.A,d.B,d.C)}`,
         draw(f){f.arc(M,0,PI,d.c/2,{c:VI,w:1.4,d:'6 4'});f.dot(M,3,VI);f.text({x:M.x,y:M.y-0.4},'M','lbl',{fill:VI});compArc(f,d.B,d.a,d.C,18);triSol(f,d,[d.C]);const w=ang2(d.C,d.A,d.B);f.rmark(d.C,w.a1,0.4,C.rot)}}}},
     tang:{t:'Tangenten an einen Kreis',gen(){const r=step(2,3,0.5),dd=step(6,7.5,0.5);const M={x:-3.5,y:0.5};return{M,r,dd,P:{x:M.x+dd,y:0.5}}},
-      q:d=>`Gegeben sind der Kreis ${I('k')}(${I('M')}; ${fmt(d.r)} cm) und der Punkt ${I('P')} mit ${OV('MP')} = ${fmt(d.dd)} cm. Konstruiere die beiden Tangenten von ${I('P')} an ${I('k')}. Miss die Tangentenabschnitte ${OV('PT')} und den Winkel ∠${I('T')}<sub>1</sub>${I('P')}${I('T')}<sub>2</sub>.`,
+      q:d=>`Gegeben sind der Kreis ${I('k')}(${I('M')}; ${fmt(d.r)} cm) und der Punkt ${I('P')} mit |${OV('MP')}| = ${fmt(d.dd)} cm. Konstruiere die beiden Tangenten von ${I('P')} an ${I('k')}. Miss die Tangentenabschnitte ${OV('PT')} und den Winkel ∠${I('T')}<sub>1</sub>${I('P')}${I('T')}<sub>2</sub>.`,
       mess:()=>`${OV('PT<sub>1</sub>')} = ______ cm &nbsp; ∠${I('T')}<sub>1</sub>${I('P')}${I('T')}<sub>2</sub> = ______°`,
       pre:(f,d)=>{f.circ(d.M,d.r,{w:2.2});f.dot(d.M,3.8);f.text({x:d.M.x-0.35,y:d.M.y-0.4},'M','lbl');f.dot(d.P,3.8);f.text({x:d.P.x+0.35,y:d.P.y+0.3},'P','lbl');f.text(V.add(d.M,V.mul(V.dir(2.3),d.r+0.35)),'k','lbl')},
       sol:d=>{const H=V.mid(d.M,d.P),T=ccInt(d.M,d.r,H,d.dd/2);const pt_=Math.sqrt(d.dd*d.dd-d.r*d.r),an=2*Math.asin(d.r/d.dd)*DEG;
@@ -479,10 +479,10 @@ runQuiz(['23']);
       sol:d=>({txt:`Bericht: 1. ${I('m')}<sub>AB</sub> &nbsp;2. ${I('k')}(${I('C')}; ${fmt(d.r)} cm) &nbsp;3. {${I('P')}<sub>1</sub>, ${I('P')}<sub>2</sub>} = ${I('m')}<sub>AB</sub> ∩ ${I('k')}<br>${I('P')}<sub>1</sub> ≈ ${pt(d.X[0])}, ${I('P')}<sub>2</sub> ≈ ${pt(d.X[1])}`,
         draw(f){f.line(V.mid(d.A,d.B),V.perp(V.sub(d.B,d.A)),{c:C.blau,w:1.8});f.seg(d.A,d.B,{c:'#999',w:1,d:'3 3'});f.circ(d.C,d.r,{c:C.or,w:1.8});d.X.forEach((p,i)=>{f.dot(p,4.5,C.rot);f.text(V.add(p,{x:0.45,y:-0.35}),'P_'+(i+1),'lbl',{fill:C.rot})})}})},
     para:{t:'Parallelogramm',gen(){const a=step(5,8,0.5),b=step(3,5,0.5),al=step(45,75,5);const A={x:-(a+b*Math.cos(al*PI/180))/2,y:-3.5};const B={x:A.x+a,y:A.y};const D=V.add(A,V.mul(V.dir(al*PI/180),b));return{a,b,al,A,B,D,C:V.add(D,{x:a,y:0})}},
-      q:d=>`Die Seite ${I('a')} = ${OV('AB')} = ${fmt(d.a)} cm ist gezeichnet. Konstruiere das Parallelogramm ${I('ABCD')} mit ${I('b')} = ${fmt(d.b)} cm und ${I('α')} = ${d.al}°. Miss die Diagonalen ${I('e')}, ${I('f')} und die Höhe ${I('h')}<sub>a</sub>. Berechne den Flächeninhalt.`,
+      q:d=>`Die Seite ${I('a')} = |${OV('AB')}| = ${fmt(d.a)} cm ist gezeichnet. Konstruiere das Parallelogramm ${I('ABCD')} mit ${I('b')} = ${fmt(d.b)} cm und ${I('α')} = ${d.al}°. Miss die Diagonalen ${I('e')}, ${I('f')} und die Höhe ${I('h')}<sub>a</sub>. Berechne den Flächeninhalt.`,
       mess:()=>`${I('e')} = ______ cm &nbsp; ${I('f')} = ______ cm &nbsp; ${I('h')}<sub>a</sub> = ______ cm &nbsp; ${I('A')} = ______ cm²`,
       pre:(f,d)=>{f.seg(d.A,d.B,{w:2.4});f.dot(d.A,3.8);f.dot(d.B,3.8);f.text({x:d.A.x-0.35,y:d.A.y-0.35},'A','lbl');f.text({x:d.B.x+0.35,y:d.B.y-0.35},'B','lbl');f.text({x:(d.A.x+d.B.x)/2,y:d.A.y-0.45},'a','lbl')},
-      sol:d=>{const h=d.b*Math.sin(d.al*PI/180);return{txt:`Bericht: 1. ${I('α')} in ${I('A')} antragen, ${I('D')} auf dem Strahl mit ${OV('AD')} = ${fmt(d.b)} cm &nbsp;2. ${I('k')}(${I('D')}; ${fmt(d.a)} cm) &nbsp;3. ${I('k')}(${I('B')}; ${fmt(d.b)} cm) &nbsp;4. ${I('C')} = Schnittpunkt<br>${I('e')} ≈ ${cm(V.dist(d.A,d.C))}, ${I('f')} ≈ ${cm(V.dist(d.B,d.D))}, ${I('h')}<sub>a</sub> ≈ ${cm(h)}, ${I('A')} = ${I('a')} · ${I('h')}<sub>a</sub> ≈ ${fmt(d.a*h,1)} cm²`,
+      sol:d=>{const h=d.b*Math.sin(d.al*PI/180);return{txt:`Bericht: 1. ${I('α')} in ${I('A')} antragen, ${I('D')} auf dem Strahl mit |${OV('AD')}| = ${fmt(d.b)} cm &nbsp;2. ${I('k')}(${I('D')}; ${fmt(d.a)} cm) &nbsp;3. ${I('k')}(${I('B')}; ${fmt(d.b)} cm) &nbsp;4. ${I('C')} = Schnittpunkt<br>${I('e')} ≈ ${cm(V.dist(d.A,d.C))}, ${I('f')} ≈ ${cm(V.dist(d.B,d.D))}, ${I('h')}<sub>a</sub> ≈ ${cm(h)}, ${I('A')} = ${I('a')} · ${I('h')}<sub>a</sub> ≈ ${fmt(d.a*h,1)} cm²`,
         draw(f){f.angle(d.A,0,d.al*PI/180,{r:0.8,c:VI,f:VIH,lab:'α'});compArc(f,d.D,d.a,d.C,14);compArc(f,d.B,d.b,d.C,14);f.poly([d.A,d.B,d.C,d.D],{c:C.blau,w:2,f:'rgba(47,120,168,.1)'});f.seg(d.A,d.C,{c:'#888',w:1.2,d:'5 4'});f.seg(d.B,d.D,{c:'#888',w:1.2,d:'5 4'});
           const F={x:d.D.x,y:d.A.y};f.seg(d.D,F,{c:C.rot,w:1.4,d:'4 3'});f.rmark(F,0,0.3,C.rot);[['C',d.C],['D',d.D]].forEach(([s,p])=>f.text(V.add(p,{x:0,y:0.4}),s,'lbl',{fill:C.blau}))}}}},
     spieg:{t:'Kongruenzabbildung (freiwillig)',axes:true,gen(){const T=()=>{for(;;){const A={x:rnd(-6,-2),y:rnd(-5,-1)},B={x:A.x+rnd(2,4),y:A.y+rnd(-1,1)},Cc={x:A.x+rnd(0,3),y:A.y+rnd(2,4)};if(Math.abs(TRI.area2(A,B,Cc))>3)return[A,B,Cc]}};

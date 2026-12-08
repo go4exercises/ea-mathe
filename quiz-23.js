@@ -67,7 +67,7 @@
   {a:'kr',top:'Kreiswinkel',gen(){const phi=2*rnd(25,85);return{q:`Zentriwinkel \\(\\varphi=${phi}^\\circ\\). Peripheriewinkel über demselben Bogen?`,opts:[deg(phi/2),deg(2*phi),deg(180-phi),deg(phi)],expl:'Zentriwinkelsatz: \\(\\gamma=\\dfrac{\\varphi}{2}\\).'}}},
   {a:'kr',top:'Kreisberechnungen',gen(){const r=rnd(2,10);const t=rnd(1,3);
     if(t===1)return{q:`Umfang eines Kreises mit \\(r=${r}\\) cm?`,opts:[`${(2*PI*r).toFixed(2)} cm`,`${(PI*r*r).toFixed(2)} cm`,`${(PI*r).toFixed(2)} cm`,`${(2*r).toFixed(2)} cm`],expl:'\\(u=2\\pi r\\).'};
-    if(t===2)return{q:`Fläche eines Kreises mit \\(d=${2*r}\\) cm?`,opts:[`${(PI*r*r).toFixed(2)} cm²`,`${(PI*4*r*r).toFixed(2)} cm²`,`${(2*PI*r).toFixed(2)} cm²`,`${(PI*2*r).toFixed(1)} cm²`],expl:'Zuerst \\(r=\\dfrac d2\\), dann \\(A=\\pi r^2\\).'};
+    if(t===2)return{q:`Fläche eines Kreises mit \\(d=${2*r}\\) cm?`,opts:[`${(PI*r*r).toFixed(2)} cm²`,`${(PI*4*r*r).toFixed(2)} cm²`,`${(2*PI*r).toFixed(2)} cm²`,`${(PI*r).toFixed(2)} cm²`],expl:'Zuerst \\(r=\\dfrac d2\\), dann \\(A=\\pi r^2\\).'};
     const phi=pick([45,60,90,120,180]);return{q:`Welcher Anteil der Kreisfläche ist ein Sektor mit \\(\\varphi=${phi}^\\circ\\)?`,opts:[T(`\\dfrac{${phi}}{360}=\\dfrac{1}{${360/phi}}`),T(`\\dfrac{${phi}}{180}`),T(`\\dfrac{1}{${phi}}`),T(`\\dfrac{${phi}}{100}`)],expl:'Ein Sektor ist der Anteil \\(\\dfrac{\\varphi}{360^\\circ}\\) des Kreises.'}}}
   ];
   qzRegister('23',{ol:'Ortslinien',th:'Thaleskreis',ka:'Kongruenzabbildungen (freiwillig)',dk:'Dreieckskonstruktionen',vi:'Vierecksarten',vb:'Berechnungen an Vierecken',kr:'Kreis'},G);

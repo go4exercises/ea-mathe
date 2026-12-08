@@ -7,7 +7,7 @@
   const TR=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25],[12,16,20],[20,21,29]];
   const G=[
   /* ---------- Pythagoras ---------- */
-  {a:'py',top:'Hypotenuse',gen(){const [a,b,c]=pick(TR);return{q:'Wie lang ist die rot markierte Seite (in cm)? Die Figur ist nicht massstäblich.',draw:f=>tri(f,`${a} cm`,`${b} cm`,'?'),opts:[String(c),String(a+b),r2(Math.sqrt(a*b)),String(c+2)],expl:`\\(c^2=${a}^2+${b}^2=${c*c}\\), also \\(c=${c}\\) cm.`}}},
+  {a:'py',top:'Hypotenuse',gen(){const [a,b,c]=pick(TR);return{q:'Wie lang ist die Seite mit dem roten Fragezeichen (in cm)? Die Figur ist nicht massstäblich.',draw:f=>tri(f,`${a} cm`,`${b} cm`,'?'),opts:[String(c),String(a+b),r2(Math.sqrt(a*b)),String(c+2)],expl:`\\(c^2=${a}^2+${b}^2=${c*c}\\), also \\(c=${c}\\) cm.`}}},
   {a:'py',top:'Kathete',gen(){const [a,b,c]=pick(TR);return{q:'Wie lang ist die Seite mit dem Fragezeichen (in cm)? Die Figur ist nicht massstäblich.',draw:f=>tri(f,'?',`${b} cm`,`${c} cm`),opts:[String(a),String(c-b),r2(Math.hypot(b,c)),String(a+1)].map((o,i,A)=>A.indexOf(o)<i?String(a+i+1):o),expl:`Kathete gesucht: \\(a^2=${c}^2-${b}^2=${a*a}\\), also \\(a=${a}\\) cm.`}}},
   {a:'py',top:'Rechtwinklig?',gen(){const ok=Math.random()<0.5;const [a,b,c]=pick(TR.slice(0,6));const c2=ok?c:c+1;return{q:`Ein Dreieck hat die Seiten ${a} cm, ${b} cm und ${c2} cm. Ist es rechtwinklig?`,
     opts:ok?[`ja, denn ${a}² + ${b}² = ${c2}²`,`nein, denn ${a}² + ${b}² ≠ ${c2}²`,`ja, denn ${a} + ${b} > ${c2}`,'das lässt sich nicht entscheiden']:[`nein, denn ${a}² + ${b}² ≠ ${c2}²`,`ja, denn ${a}² + ${b}² = ${c2}²`,`ja, denn ${a} + ${b} > ${c2}`,'das lässt sich nicht entscheiden'],

@@ -239,15 +239,15 @@ runTrainer({
     check:s=>checkRat(s,RF.prodP(e.n),RF.prodP(e.d)),sol:solHTML(L)}}},
   ggt:{label:'ggT und kgV',gen(){const e=ggtRandom();const w=pick(['ggT','kgV']);const P=w==='ggT'?RF.prodP(e.cm):RF.prodP(e.ca.concat(e.cm,e.cb));
     const A=sortF(e.ca.concat(e.cm)),B=sortF(e.cm.concat(e.cb));
-    return{q:`Bestimme den ${w} von \\(${e.ta}\\) und \\(${e.tb}\\).`,ziel:w+' =',ph:'z. B. 6ab oder 3(x+1)',check:s=>checkPolyPM(s,P),
+    return{q:`Bestimme ${w==='ggT'?'den':'das'} ${w} von \\(${e.ta}\\) und \\(${e.tb}\\).`,ziel:w+' =',ph:'z. B. 6ab oder 3(x+1)',check:s=>checkPolyPM(s,P),
       sol:`<p>\\(${e.ta}=${dotList(A)}\\)</p><p>\\(${e.tb}=${dotList(B)}\\)</p><p>\\(\\text{ggT}=${compress(e.cm,{dot:true})}\\), \\(\\text{kgV}=${compress(sortF(e.ca.concat(e.cm,e.cb)),{dot:true})}\\)</p>`}}},
   addsub:{label:'Addieren und Subtrahieren',gen(){const e=addRandom();const r=addCompute(e);return{q:`Berechne und kürze: \\(${r.lines[0][0].replace(/\\;=\\;\?$/,'')}\\)`,ph:PH,check:s=>checkRat(s,r.N0,r.D0),sol:solHTML(r.lines)}}},
   muldiv:{label:'Multiplizieren und Dividieren',gen(){const e=mdRandom();const r=mdCompute(e);return{q:`Berechne und kürze: \\(${r.lines[0][0].replace(/\\;=\\;\?$/,'')}\\)`,ph:PH,check:s=>checkRat(s,r.N0,r.D0),sol:solHTML(r.lines)}}},
   doppel:{label:'Doppelbrüche',gen(){const t=rnd(1,3);const X=Poly.v('x');
     if(t===1){const p=rnd(1,5);return{q:`Vereinfache: \\(\\dfrac{1+\\frac{${p}}{x}}{1-\\frac{${p*p}}{x^2}}\\)`,ph:PH,check:s=>checkRat(s,X,X.sub(Poly.c(p))),
-      sol:`<p>mit \\(x^2\\) erweitern: \\(\\dfrac{x^2+${p}x}{x^2-${p*p}}=\\dfrac{x(x+${p})}{(x+${p})(x-${p})}=\\dfrac{x}{x-${p}}\\)</p>`}}
+      sol:`<p>mit \\(x^2\\) erweitern: \\(\\dfrac{x^2+${p===1?'':p}x}{x^2-${p*p}}=\\dfrac{x(x+${p})}{(x+${p})(x-${p})}=\\dfrac{x}{x-${p}}\\)</p>`}}
     if(t===2){const k=pick([2,3,4,6,8,9,10]),m=pick([3,4,6,9,12,15].filter(z=>z!==k));const g=gcd(k,m);return{q:`Vereinfache: \\(\\dfrac{\\frac{${k}}{x}}{\\frac{${m}}{x^2}}\\)`,ph:PH,check:s=>checkRat(s,X.scale(k/g),Poly.c(m/g)),
-      sol:`<p>\\(\\dfrac{${k}}{x}\\cdot\\dfrac{x^2}{${m}}=\\dfrac{${k}x}{${m}}${g>1?`=\\dfrac{${k/g}x}{${m/g}}`:''}\\)</p>`}}
+      sol:`<p>\\(\\dfrac{${k}}{x}\\cdot\\dfrac{x^2}{${m}}=\\dfrac{${k}x}{${m}}${g>1?'='+(m/g===1?`${k/g===1?'':k/g}x`:`\\dfrac{${k/g===1?'':k/g}x}{${m/g}}`):''}\\)</p>`}}
     const p=rnd(1,5);return{q:`Vereinfache: \\(\\dfrac{x-\\frac{${p*p}}{x}}{1+\\frac{${p}}{x}}\\)`,ph:PH,check:s=>checkRat(s,X.sub(Poly.c(p)),Poly.c(1)),
       sol:`<p>mit \\(x\\) erweitern: \\(\\dfrac{x^2-${p*p}}{x+${p}}=\\dfrac{(x+${p})(x-${p})}{x+${p}}=x-${p}\\)</p>`}}}
 });

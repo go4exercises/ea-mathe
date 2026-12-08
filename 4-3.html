@@ -42,7 +42,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <div class="kasten">
   <h3>Das Wichtigste in drei Sätzen</h3>
   <div class="inhalt voll">
-    <p style="margin:0">1. <b>Zentrische Streckung</b> mit Zentrum \(Z\) und Faktor \(k\): Alle Längen werden mit \(k\) multipliziert, alle Winkel bleiben gleich, Flächen wachsen mit \(k^2\). &nbsp; 2. <b>Ähnliche Figuren</b> stimmen in allen Winkeln und in allen Seitenverhältnissen überein. &nbsp; 3. <b>Strahlensätze:</b> Schneiden zwei Parallelen zwei Strahlen mit gemeinsamem Anfangspunkt, dann stehen entsprechende Strecken im gleichen Verhältnis.</p>
+    <p style="margin:0">1. <b>Zentrische Streckung</b> mit Zentrum \(Z\) und Faktor \(k\): Alle Längen werden mit \(|k|\) multipliziert, alle Winkel bleiben gleich, Flächen wachsen mit \(k^2\). &nbsp; 2. <b>Ähnliche Figuren</b> stimmen in allen Winkeln und in allen Seitenverhältnissen überein. &nbsp; 3. <b>Strahlensätze:</b> Schneiden zwei Parallelen zwei Strahlen mit gemeinsamem Anfangspunkt, dann stehen entsprechende Strecken im gleichen Verhältnis.</p>
   </div>
 </div>
 
@@ -56,8 +56,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
       <div class="kv"><label>Streckfaktor \(k\) = <input type="range" id="s1k" min="-2" max="3" step="0.25" value="2"></label><button class="btn play" id="s1play">▶ von 1 bis k strecken</button></div>
     </div>
     <div class="txt">
-      <p class="def"><b>Konstruktion des Bildpunkts \(P'\):</b> 1. Strahl von \(Z\) durch \(P\) zeichnen. 2. Die Strecke \(\overline{ZP}\) mit \(k\) multiplizieren und von \(Z\) aus abtragen: \(\overline{ZP'}=k\cdot\overline{ZP}\).</p>
-      <p class="def"><b>Eigenschaften:</b> Jede Bildstrecke ist \(|k|\)-mal so lang wie die Originalstrecke und <b>parallel</b> zu ihr. Alle <b>Winkel</b> bleiben gleich gross. Die Fläche wird mit \(k^2\) multipliziert.</p>
+      <p class="def"><b>Konstruktion des Bildpunkts \(P'\):</b> 1. Strahl von \(Z\) durch \(P\) zeichnen. 2. Die Strecke \(\overline{ZP}\) mit \(k\) multiplizieren und von \(Z\) aus abtragen: \(\overline{ZP'}=|k|\cdot\overline{ZP}\) (bei negativem \(k\) auf der anderen Seite von \(Z\)).</p>
+      <p class="def"><b>Eigenschaften:</b> Die Länge jeder Bildstrecke ist \(|k|\) mal die Länge der Originalstrecke, und die Bildstrecke ist <b>parallel</b> zur Originalstrecke. Alle <b>Winkel</b> bleiben gleich gross. Die Fläche wird mit \(k^2\) multipliziert.</p>
       <div class="live"><span class="k">Messwerte (Z und die Ecken lassen sich ziehen)</span><span id="r1">–</span></div>
       <p class="def">\(|k|&gt;1\): Vergrösserung. &nbsp; \(|k|&lt;1\): Verkleinerung. &nbsp; \(k=1\): Bild = Original.<br>\(k&lt;0\): Das Bild liegt auf der anderen Seite von \(Z\) und steht «auf dem Kopf».</p>
     </div>

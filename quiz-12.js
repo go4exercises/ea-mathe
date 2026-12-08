@@ -13,10 +13,10 @@
     ['Welcher Ausdruck lässt sich <b>nicht</b> weiter zusammenfassen?',['\\(3x+2y\\)','\\(3x+2x\\)','\\(5y-y\\)','\\(x^2+x^2\\)'],'\\(3x\\) und \\(2y\\) sind nicht gleichartig.']])},
   {a:'be',top:'Termwert',gen(){const a=rnd(1,4),b=pick([-5,-3,-2,2,3,5]),c=rnd(-6,6),x=pick([-3,-2,-1,2,3]);const v=a*x*x+b*x+c;const p=Poly.v('x',2).scale(a).add(Poly.v('x').scale(b)).add(Poly.c(c));
     const wrong1=-a*x*x+b*x+c,wrong2=a*x*x-b*x+c,wrong3=a*2*x+b*x+c;
-    return{q:`Welchen Wert hat \\(T(x)=${p.tex()}\\) für \\(x=${x}\\)?`,opts:[String(v),String(wrong1),String(wrong2),String(wrong3)].map(s=>mn(s)),expl:`\\(T(${x})=${a===1?'':a+'\\cdot'}(${x})^2${b<0?'-':'+'}${Math.abs(b)}\\cdot(${x})${sg(c)}=${v}\\). Negative Zahlen in Klammern einsetzen.`}}},
+    return{q:`Welchen Wert hat \\(T(x)=${p.tex()}\\) für \\(x=${x}\\)?`,opts:[String(v),String(wrong1),String(wrong2),String(wrong3)].map(s=>mn(s)),expl:`\\(T(${x})=${a===1?'':a+'\\cdot'}(${x})^2${b<0?'-':'+'}${Math.abs(b)}\\cdot(${x})${c?sg(c):''}=${v}\\). Negative Zahlen in Klammern einsetzen.`}}},
   /* ---------- Klammern ---------- */
   {a:'kl',top:'Klammern auflösen',gen(){const v=L();const a=rnd(2,6),b=rnd(1,6),c=rnd(1,6);const res=Poly.v(v).scale(a).sub(Poly.v(v).scale(b).sub(Poly.c(c)));
-    const w1=Poly.v(v).scale(a).sub(Poly.v(v).scale(b)).sub(Poly.c(c)),w2=Poly.v(v).scale(a+b).add(Poly.c(c)),w3=Poly.v(v).scale(a-b).add(Poly.c(-c));
+    const w1=Poly.v(v).scale(a).sub(Poly.v(v).scale(b)).sub(Poly.c(c)),w2=Poly.v(v).scale(a+b).add(Poly.c(c)),w3=Poly.v(v).scale(a+b).add(Poly.c(-c));
     return{q:`\\(${a}${v}-(${b===1?'':b}${v}-${c})=\\;?\\)`,opts:[P(res),P(w1),P(w2),P(w3)],expl:'Minus vor der Klammer: <b>alle</b> Vorzeichen in der Klammer umkehren.'}}},
   {a:'kl',top:'Klammern auflösen',gen(){const v=L();const k=rnd(2,5),a=rnd(1,5),b=rnd(1,6);const res=Poly.v(v).scale(-k*a).add(Poly.c(k*b));
     return{q:`\\(-${k}(${a===1?'':a}${v}-${b})=\\;?\\)`,opts:[P(res),P(Poly.v(v).scale(-k*a).sub(Poly.c(b))),P(Poly.v(v).scale(-k*a).sub(Poly.c(k*b))),P(Poly.v(v).scale(-a).add(Poly.c(k*b)))],expl:`\\(-${k}\\) mit <b>jedem</b> Glied multiplizieren: \\((-${k})\\cdot(-${b})=+${k*b}\\).`}}},
@@ -25,15 +25,15 @@
   /* ---------- Multiplikation / Division ---------- */
   {a:'mu',top:'Monome multiplizieren',gen(){const v=L();const a=rnd(2,6),b=rnd(2,5),e=rnd(2,4),f=rnd(1,3);
     return{q:`\\(${a}${v}^{${e}}\\cdot${b}${v}${f>1?`^{${f}}`:''}=\\;?\\)`,opts:[`\\(${a*b}${v}^{${e+f}}\\)`,`\\(${a*b}${v}^{${e*f}}\\)`,`\\(${a+b}${v}^{${e+f}}\\)`,`\\(${a*b}${v}^{${e}}\\)`],expl:'Koeffizienten multiplizieren, Exponenten gleicher Basis addieren.'}}},
-  {a:'mu',top:'Ausmultiplizieren',gen(){const m=pick([-5,-4,-3,-2,2,3,4,5]),n=pick([-6,-3,-2,1,2,3,4,6]);const res=X.add(Poly.c(m)).mul(X.add(Poly.c(n)));
+  {a:'mu',top:'Ausmultiplizieren',gen(){const m=pick([-5,-4,-3,-2,2,3,4,5]),n=pick([-6,-3,-2,2,3,4,6]);const res=X.add(Poly.c(m)).mul(X.add(Poly.c(n)));
     return{q:`\\((x${sg(m)})(x${sg(n)})=\\;?\\)`,opts:[P(res),P(X.pow(2).add(Poly.c(m*n))),P(X.pow(2).add(X.scale(m*n)).add(Poly.c(m+n))),P(X.pow(2).add(X.scale(m+n)).add(Poly.c(-m*n)))],expl:`Jedes Glied mit jedem: \\(x^2${sg(n)}x${sg(m)}x${sg(m*n)}\\), zusammenfassen.`}}},
   {a:'mu',top:'Division durch ein Monom',gen(){const v=L();const c=rnd(2,5),a=rnd(1,4),b=pick([-3,-2,2,3]);const q=Poly.v(v).scale(a).add(Poly.c(b));const m=Poly.v(v).scale(c);const d=q.mul(m);
-    return{q:`\\((${d.tex()}):${m.tex()}=\\;?\\)`,opts:[P(q),P(Poly.v(v).scale(a).add(Poly.c(b*c))),P(Poly.v(v,2).scale(a).add(Poly.v(v).scale(b))),P(Poly.v(v).scale(a*c).add(Poly.c(b)))],expl:`Jedes Glied durch \\(${m.tex()}\\) teilen. Probe: \\(${m.tex()}\\cdot(${q.tex()})=${d.tex()}\\).`}}},
+    return{q:`\\((${d.tex()}):(${m.tex()})=\\;?\\)`,opts:[P(q),P(Poly.v(v).scale(a).add(Poly.c(b*c))),P(Poly.v(v,2).scale(a).add(Poly.v(v).scale(b))),P(Poly.v(v).scale(a*c).add(Poly.c(b)))],expl:`Jedes Glied durch \\(${m.tex()}\\) teilen. Probe: \\(${m.tex()}\\cdot(${q.tex()})=${d.tex()}\\).`}}},
   {a:'mu',top:'Vorzeichenregeln',gen:fact([
     ['\\((-2x)\\cdot(-3x)=\\;?\\)',['\\(6x^2\\)','\\(-6x^2\\)','\\(6x\\)','\\(-5x^2\\)'],'Minus mal Minus ergibt Plus; \\(x\\cdot x=x^2\\).'],
     ['\\(-a\\cdot(b-c)=\\;?\\)',['\\(-ab+ac\\)','\\(-ab-ac\\)','\\(ab-ac\\)','\\(-ab-c\\)'],'Jedes Glied mit \\(-a\\) multiplizieren: \\((-a)\\cdot(-c)=+ac\\).'],
     ['\\(x^3\\cdot x^4=\\;?\\)',['\\(x^7\\)','\\(x^{12}\\)','\\(2x^7\\)','\\(x^{34}\\)'],'Exponenten addieren.'],
-    ['\\(12a^5:3a^2=\\;?\\)',['\\(4a^3\\)','\\(4a^{2.5}\\)','\\(9a^3\\)','\\(4a^7\\)'],'Koeffizienten dividieren, Exponenten subtrahieren.']])},
+    ['\\(12a^5:(3a^2)=\\;?\\)',['\\(4a^3\\)','\\(4a^{2.5}\\)','\\(9a^3\\)','\\(4a^7\\)'],'Koeffizienten dividieren, Exponenten subtrahieren.']])},
   /* ---------- Binomische Formeln ---------- */
   {a:'bf',top:'Binomische Formeln',gen(){const v=L();const a=rnd(1,5),b=rnd(1,7),typ=rnd(1,3);const pa=Poly.v(v).scale(a),pb=Poly.c(b);
     const res=typ===1?pa.add(pb).pow(2):typ===2?pa.sub(pb).pow(2):pa.add(pb).mul(pa.sub(pb));const A=pa.tex();
@@ -51,8 +51,8 @@
     const fmt=(m,p)=>`\\(${m}(${p.tex()})\\)`;
     return{q:`Klammere den grösstmöglichen Faktor aus: \\(${res.tex()}\\)`,opts:[fmt(g+v,inner),fmt(g,Poly.v(v,2).scale(a).add(Poly.v(v).scale(b))),fmt(g+v,Poly.v(v).scale(a).add(Poly.c(b*g))),fmt(v,Poly.v(v).scale(g*a).add(Poly.c(g*b+1)))],expl:`Gemeinsamer Faktor \\(${g}${v}\\). Probe durch Ausmultiplizieren.`}}},
   {a:'fa',top:'Faktorisieren',gen(){const v=L();const a=rnd(1,5),b=rnd(1,8);if(gcd(a,b)!==1)return this.gen();const pa=Poly.v(v).scale(a);const res=pa.pow(2).sub(Poly.c(b*b));const A=pa.tex();
-    return{q:`\\(${res.tex()}=\\;?\\)`,opts:[`\\((${A}+${b})(${A}-${b})\\)`,`\\((${A}-${b})^2\\)`,`\\((${A}+${b})^2\\)`,`\\((${A}-${b*b})(${A}+1)\\)`],expl:`3. binomische Formel rückwärts: \\(a^2-b^2=(a+b)(a-b)\\) mit \\(a=${A}\\), \\(b=${b}\\).`}}},
-  {a:'fa',top:'Zweiklammeransatz',gen(){let m=pick([-6,-5,-4,-3,-2,2,3,4,5,6]),n=pick([-5,-4,-3,-2,1,2,3,4,7]);if(m===-n)n++;const res=X.add(Poly.c(m)).mul(X.add(Poly.c(n)));
+    return{q:`\\(${res.tex()}=\\;?\\)`,opts:[`\\((${A}+${b})(${A}-${b})\\)`,`\\((${A}-${b})^2\\)`,`\\((${A}+${b})^2\\)`,`\\(${A}(${A}-${b*b})\\)`],expl:`3. binomische Formel rückwärts: \\(a^2-b^2=(a+b)(a-b)\\) mit \\(a=${A}\\), \\(b=${b}\\).`}}},
+  {a:'fa',top:'Zweiklammeransatz',gen(){let m=pick([-6,-5,-4,-3,-2,2,3,4,5,6]),n=pick([-5,-4,-3,-2,1,2,3,4,7]);if(m===-n||m===n)n++;const res=X.add(Poly.c(m)).mul(X.add(Poly.c(n)));
     const f=(a,b)=>`\\((x${sg(a)})(x${sg(b)})\\)`;
     return{q:`\\(${res.tex()}=\\;?\\)`,opts:[f(m,n),f(-m,-n),f(m,-n),f(m*n,1)],expl:`Gesucht: \\(m\\cdot n=${m*n}\\) und \\(m+n=${m+n}\\), also \\(${m}\\) und \\(${n}\\).`}}},
   {a:'fa',top:'Faktorisieren',gen:fact([

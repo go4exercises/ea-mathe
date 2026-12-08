@@ -127,7 +127,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <tr data-w="vo"><td>Reihenfolge wichtig, <b>ohne</b> Wiederholung</td><td>\(n\cdot(n-1)\cdot\ldots\) (\(k\) Faktoren)</td><td>Podest, Ämter verteilen</td></tr>
         <tr data-w="ko"><td>Reihenfolge <b>egal</b>, ohne Wiederholung</td><td>\(\dfrac{n\cdot(n-1)\cdot\ldots}{k!}\)</td><td>Lotto, Team bilden, Händeschütteln</td></tr>
       </table></div>
-      <p class="def"><b>Reihenfolge egal:</b> Jede Auswahl von \(k\) Elementen wurde beim Zählen mit Reihenfolge \(k!\)-mal gezählt, einmal für jede Anordnung. Darum wird durch \(k!\) dividiert.</p>
+      <p class="def"><b>Reihenfolge egal:</b> Jede Auswahl von \(k\) Elementen wurde beim Zählen mit Reihenfolge so oft gezählt, wie es Anordnungen gibt, also \(k!\) mal, einmal für jede Anordnung. Darum wird durch \(k!\) dividiert.</p>
       <p class="hint">Für die Anzahl Auswahlen ohne Reihenfolge schreibt man auch \(\dbinom{n}{k}\), gelesen «\(n\) tief \(k\)». Taschenrechner: Taste <code>nCr</code>.</p>
     </div>
   </div>
@@ -167,7 +167,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
       <p>\(n\) Personen begrüssen sich, jede gibt jeder anderen einmal die Hand.</p>
       <p class="def">Jede der \(n\) Personen schüttelt \(n-1\) Hände: \(n\cdot(n-1)\). Dabei wurde jeder Händedruck <b>doppelt</b> gezählt (einmal von jeder Seite). Also: \[\text{Anzahl}=\dfrac{n\cdot(n-1)}{2}\]</p>
       <div class="live"><span class="k">Anzahl Händedrücke</span><span id="r6">–</span></div>
-      <p class="hint">Derselbe Term zählt die Spiele eines Turniers «jeder gegen jeden», die Verbindungsstrecken zwischen \(n\) Punkten und die Zweierteams aus \(n\) Personen.</p>
+      <p class="hint">Derselbe Term zählt die Spiele eines Turniers «jeder gegen jeden» ohne Rückspiel, die Verbindungsstrecken zwischen \(n\) Punkten und die Zweierteams aus \(n\) Personen.</p>
     </div>
   </div>
 </div>

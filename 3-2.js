@@ -48,9 +48,9 @@ stepper('u3',[
   f.draw=()=>{axes(f);gLine(f,g.m1,g.q1,{c:C.blau,w:2.6});gLine(f,g.m2,g.q2,{c:C.or,w:2.6,d:g.m1===g.m2&&g.q1===g.q2?'10 8':null});
     f.dot({x:0,y:g.q1},4,C.blau);f.dot({x:0,y:g.q2},4,C.or);
     if(g.m1!==g.m2){const x=(g.q2-g.q1)/(g.m1-g.m2),y=g.m1*x+g.q1;if(x>f.xmin&&x<f.xmax&&y>f.ymin&&y<f.ymax){f.seg({x,y:0},{x,y},{c:C.gr,w:1.4,d:'5 4'});f.seg({x:0,y},{x,y},{c:C.gr,w:1.4,d:'5 4'});f.dot({x,y},6,C.gr);
-      f.text({x:x+0.25,y:y+0.5},`S(${nfm(x)} | ${nfm(y)})`,'ann',{fill:C.gr,fontSize:'15px',fontWeight:'700',textAnchor:'start'})}}};
+      f.text({x:x+0.25,y:y+0.5},`S${Math.abs(x*100-Math.round(x*100))>1e-9||Math.abs(y*100-Math.round(y*100))>1e-9?' ≈ ':''}(${nfm(x)} | ${nfm(y)})`,'ann',{fill:C.gr,fontSize:'15px',fontWeight:'700',textAnchor:'start'})}}};
   function upd(){f.render();let h=`\\(\\color{#2f78a8}{y=${linT(g.m1,g.q1)}}\\) &nbsp; und &nbsp; \\(\\color{#a65b12}{y=${linT(g.m2,g.q2)}}\\)<br>`;
-    if(g.m1!==g.m2){const x=(g.q2-g.q1)/(g.m1-g.m2),y=g.m1*x+g.q1;h+=`Verschiedene Steigungen: genau eine Lösung. \\(\\mathbb{L}=\\{(${nf(x)}\\,|\\,${nf(y)})\\}\\)<br><span class="hint" style="margin:0">Probe: \\(${nf(g.m1)}\\cdot${x<0?`(${nf(x)})`:nf(x)}${sgT(g.q1)}=${nf(y)}\\) und \\(${nf(g.m2)}\\cdot${x<0?`(${nf(x)})`:nf(x)}${sgT(g.q2)}=${nf(y)}\\) ✓</span>`}
+    if(g.m1!==g.m2){const x=(g.q2-g.q1)/(g.m1-g.m2),y=g.m1*x+g.q1;const xq=qT(qOf(x,24)),yq=qT(qOf(y,48)),xk=x<0?`\\left(${xq}\\right)`:xq;h+=`Verschiedene Steigungen: genau eine Lösung. \\(\\mathbb{L}=\\left\\{\\left(${xq}\\,\\Big|\\,${yq}\\right)\\right\\}\\)<br><span class="hint" style="margin:0">Probe: \\(${nf(g.m1)}\\cdot${xk}${g.q1?sgT(g.q1):''}=${yq}\\) und \\(${nf(g.m2)}\\cdot${xk}${g.q2?sgT(g.q2):''}=${yq}\\) ✓</span>`}
     else if(g.q1!==g.q2)h+='Gleiche Steigung, verschiedene Achsenabschnitte: Die Geraden sind parallel. \\(\\mathbb{L}=\\{\\,\\}\\)';
     else h+='Beide Gleichungen beschreiben dieselbe Gerade: Jeder Punkt der Geraden ist eine Lösung, es gibt unendlich viele.';
     $('r4').innerHTML=h;typesetEl($('r4'))}
@@ -83,29 +83,29 @@ stepper('t6',[
 function checkIneq(s,op,v){const t=String(s).replace(/\s/g,'').replace(/−/g,'-').replace(/≤|=</g,'<=').replace(/≥|=>/g,'>=');const m=t.match(/^x(<=|>=|<|>)(.+)$/);
   if(!m)return{ok:false,msg:'Eingabe in der Form x<4 oder x>=-3.'};const x=parseNum(m[2]);if(isNaN(x))return{ok:false,msg:'Rechts muss eine Zahl stehen.'};
   if(Math.abs(x-v)>1e-9)return{ok:false,msg:'Der Randwert stimmt noch nicht.'};if(m[1]!==op)return{ok:false,msg:'Der Randwert stimmt. Prüfe das Ungleichheitszeichen: Hast du durch eine negative Zahl dividiert?'};return{ok:true}}
-const flip={'<':'>','>':'<','<=':'>=','>=':'<='},opTex={'<':'<','>':'>','<=':R`\le`,'>=':R`\ge`};
+const flip={'<':'>','>':'<','<=':'>=','>=':'<='},opTex={'<':R`\lt `,'>':R`\gt `,'<=':R`\le`,'>=':R`\ge`};
 function eqT(a,b,c){return R`${coT(a)}${b===1?'+y':b===-1?'-y':sgT(b)+'y'}=${c}`}
 function randSys(){for(;;){const x=rnd(-4,6),y=rnd(-4,6),a=rnd(1,5),b=pick([-3,-2,-1,1,2,3]),c=rnd(1,5),d=pick([-4,-3,-2,-1,1,2,3]);if(a*d-b*c===0)continue;return{x,y,a,b,c,d,e:a*x+b*y,f:c*x+d*y}}}
 runTrainer({
   ungl:{label:'Ungleichung lösen',gen(){let a,c;do{a=rnd(-6,6);c=rnd(-4,4)}while(a===c||a===0);const s=rnd(-5,6),b=rnd(-9,9),d=(a-c)*s+b;const op=pick(['<','>','<=','>=']);const A=a-c;const res=A<0?flip[op]:op;
     const L=[[R`${linT(a,b)}${opTex[op]}${linT(c,d)}`,'']];if(c!==0)L.push([R`${linT(A,b)}${opTex[op]}${d}`,`${c>0?'−':'+'}${Math.abs(c)===1?'':Math.abs(c)}x auf beiden Seiten`]);if(b!==0)L.push([R`${coT(A)}${opTex[op]}${d-b}`,'Zahlen nach rechts']);
-    if(A!==1)L.push([R`x${opTex[res]}${s}`,A<0?`durch ${A} dividieren: Zeichen umdrehen!`:`durch ${A} dividieren`]);
+    if(A!==1)L.push([R`x${opTex[res]}${s}`,A<0?`durch ${mn(A)} dividieren: Zeichen umdrehen!`:`durch ${A} dividieren`]);
     return{q:`Löse die Ungleichung: \\(${L[0][0]}\\)`,ziel:'Lösung:',ph:'z. B. x<4',check:t=>checkIneq(t,res,s),sol:solSteps(L)}}},
   klam:{label:'Ungleichung mit Klammern',gen(){const k=pick([-4,-3,-2,2,3,4]),p=rnd(-5,5)||2,s=rnd(-4,6),m=rnd(1,3);const op=pick(['<','>','<=','>=']);/* k(x+p) op m x + d */
     if(k===m)return this.gen();const d=k*(s+p)-m*s;const A=k-m,res=A<0?flip[op]:op;
     const L=[[R`${k}(x${sgT(p)})${opTex[op]}${linT(m,d)}`,''],[R`${linT(k,k*p)}${opTex[op]}${linT(m,d)}`,'Klammer auflösen'],[R`${coT(A)}${opTex[op]}${d-k*p}`,'x-Terme nach links, Zahlen nach rechts']];
-    if(A!==1)L.push([R`x${opTex[res]}${s}`,A<0?`durch ${A} dividieren: Zeichen umdrehen!`:`durch ${A} dividieren`]);
+    if(A!==1)L.push([R`x${opTex[res]}${s}`,A<0?`durch ${mn(A)} dividieren: Zeichen umdrehen!`:`durch ${A} dividieren`]);
     return{q:`Löse die Ungleichung: \\(${L[0][0]}\\)`,ziel:'Lösung:',ph:'z. B. x>=-3',check:t=>checkIneq(t,res,s),sol:solSteps(L)}}},
   gleich:{label:'System: gleichsetzen oder einsetzen',gen(){let m1,m2;do{m1=rnd(-3,4);m2=rnd(-3,4)}while(m1===m2||m1===0||m2===0);const x=rnd(-4,5),y=rnd(-5,7),q1=y-m1*x,q2=y-m2*x;
     return{q:`Löse das Gleichungssystem: \\(${sysT('y='+linT(m1,q1),'y='+linT(m2,q2))}\\)`,ziel:'\\((x\\,|\\,y)=\\)',ph:'z. B. 2; -1',check:t=>checkPair(t,x,y),
-      sol:solSteps([[R`${linT(m1,q1)}=${linT(m2,q2)}`,'gleichsetzen'],[R`${coT(m1-m2)}=${q2-q1}\;\Rightarrow\;x=${x}`,''],[R`y=${m1}\cdot${x<0?`(${x})`:x}${sgT(q1)}=${y}`,'in I einsetzen'],[R`\mathbb{L}=\{(${x}\,|\,${y})\}`,'']])}}},
+      sol:solSteps([[R`${linT(m1,q1)}=${linT(m2,q2)}`,'gleichsetzen'],[m1-m2===1?R`x=${x}`:R`${coT(m1-m2)}=${q2-q1}\;\Rightarrow\;x=${x}`,'x-Terme nach links, Zahlen nach rechts'],[R`y=${m1}\cdot${x<0?`(${x})`:x}${q1?sgT(q1):''}=${y}`,'in I einsetzen'],[R`\mathbb{L}=\{(${x}\,|\,${y})\}`,'']])}}},
   add:{label:'System: Additionsverfahren',gen(){const S=randSys();const D=S.a*S.d-S.b*S.c;
     return{q:`Löse das Gleichungssystem: \\(${sysT(eqT(S.a,S.b,S.e),eqT(S.c,S.d,S.f))}\\)`,ziel:'\\((x\\,|\\,y)=\\)',ph:'z. B. 3; 2',check:t=>checkPair(t,S.x,S.y),
-      sol:solSteps([[R`\text{I}\cdot${S.d<0?`(${S.d})`:S.d}:\;${eqT(S.a*S.d,S.b*S.d,S.e*S.d)}\qquad\text{II}\cdot${-S.b<0?`(${-S.b})`:-S.b}:\;${eqT(-S.c*S.b,-S.d*S.b,-S.f*S.b)}`,'so multiplizieren, dass y wegfällt'],[R`${coT(D)}=${S.e*S.d-S.f*S.b}\;\Rightarrow\;x=${S.x}`,'addieren'],[R`${S.a}\cdot${S.x<0?`(${S.x})`:S.x}${sgT(S.b)}y=${S.e}\;\Rightarrow\;y=${S.y}`,'in I einsetzen'],[R`\mathbb{L}=\{(${S.x}\,|\,${S.y})\}`,'']])}}},
+      sol:solSteps([S.b===-S.d?[R`\text{I}+\text{II}:\quad${coT(S.a+S.c)}=${S.e+S.f}\;\Rightarrow\;x=${S.x}`,'die y-Terme heben sich auf: direkt addieren']:S.b===S.d?[R`\text{I}-\text{II}:\quad${coT(S.a-S.c)}=${S.e-S.f}\;\Rightarrow\;x=${S.x}`,'gleiche y-Terme: subtrahieren']:[R`\text{I}\cdot${S.d<0?`(${S.d})`:S.d}:\;${eqT(S.a*S.d,S.b*S.d,S.e*S.d)}\qquad\text{II}\cdot${-S.b<0?`(${-S.b})`:-S.b}:\;${eqT(-S.c*S.b,-S.d*S.b,-S.f*S.b)}`,'so multiplizieren, dass y wegfällt'],...(S.b===-S.d||S.b===S.d?[]:[[R`${coT(D)}=${S.e*S.d-S.f*S.b}\;\Rightarrow\;x=${S.x}`,'addieren']]),[R`${S.a}\cdot${S.x<0?`(${S.x})`:S.x}${S.b===1?'+y':S.b===-1?'-y':sgT(S.b)+'y'}=${S.e}\;\Rightarrow\;y=${S.y}`,'in I einsetzen'],[R`\mathbb{L}=\{(${S.x}\,|\,${S.y})\}`,'']])}}},
   text:{label:'Textaufgabe',gen(){const t=rnd(1,3);
     if(t===1){const y=rnd(3,20),d=rnd(2,15),x=y+d;return{q:`Die Summe zweier Zahlen ist ${x+y}, ihre Differenz ist ${d}. Wie heissen die Zahlen? (zuerst die grössere)`,ziel:'Zahlen:',ph:'z. B. 26; 14',check:s=>checkPair(s,x,y),sol:solSteps([[sysT(`x+y=${x+y}`,`x-y=${d}`),''],[R`2x=${2*x}\;\Rightarrow\;x=${x}`,'addieren'],[R`y=${x+y}-${x}=${y}`,'']])}}
     if(t===2){const h=rnd(8,25),k=rnd(5,20);return{q:`In einem Stall leben Hühner und Kaninchen, zusammen ${h+k} Tiere mit ${2*h+4*k} Füssen. Wie viele Hühner und wie viele Kaninchen sind es? (zuerst die Hühner)`,ziel:'Anzahl:',ph:'z. B. 23; 12',check:s=>checkPair(s,h,k),sol:solSteps([[sysT(`x+y=${h+k}`,`2x+4y=${2*h+4*k}`),'x Hühner, y Kaninchen'],[R`2(${h+k}-y)+4y=${2*h+4*k}`,'einsetzen'],[R`2y=${2*k}\;\Rightarrow\;y=${k},\;x=${h}`,'']])}}
     const e=rnd(6,12)*2,k=rnd(3,e/2-1),a=rnd(2,4),b=rnd(1,3),c=rnd(1,2),d=rnd(3,5);if(a*d-b*c===0)return this.gen();return{q:`${a} Erwachsene und ${b} ${b===1?'Kind':'Kinder'} bezahlen ${a*e+b*k} Fr., ${c} ${c===1?'Erwachsener':'Erwachsene'} und ${d} Kinder bezahlen ${c*e+d*k} Fr. Was kostet der Eintritt für Erwachsene, was für Kinder? (zuerst Erwachsene)`,ziel:'Preise in Fr.:',ph:'z. B. 16; 8',check:s=>checkPair(s,e,k),
-      sol:solSteps([[sysT(eqT(a,b,a*e+b*k),eqT(c,d,c*e+d*k)),'x Erwachsene, y Kinder'],[R`${coT(a*d-b*c)}=${(a*e+b*k)*d-(c*e+d*k)*b}\;\Rightarrow\;x=${e}`,`I · ${d} minus II · ${b}`],[R`y=${k}`,'einsetzen']])}}}
+      sol:solSteps([[sysT(eqT(a,b,a*e+b*k),eqT(c,d,c*e+d*k)),'x: Preis Erwachsene, y: Preis Kinder (in Fr.)'],[R`${coT(a*d-b*c)}=${(a*e+b*k)*d-(c*e+d*k)*b}\;\Rightarrow\;x=${e}`,`I · ${d} minus II · ${b}`],[R`y=${k}`,'einsetzen']])}}}
 });
 runQuiz(['32']);

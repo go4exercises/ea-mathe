@@ -66,7 +66,7 @@ function factorsOf(n){if(n.t==='neg')return factorsOf(n.a);if(n.t==='par')return
 function checkAlg(input,poly,art,expectLin){let ast;try{ast=algParse(input)}catch(e){return{ok:false,msg:'Eingabe nicht lesbar: '+e.message+'. Schreibe z. B. 3x^2-2x+1 oder 2(x+3)(x-3).'}}
   if(!algEquiv(ast,polyTarget(poly)))return{ok:false,msg:'Der Term ist nicht gleichwertig zur Aufgabe.'};
   if(art==='vereinfacht'){if(hasPar(ast))return{ok:false,msg:'Gleichwertig, aber es stehen noch Klammern. Löse sie auf.'};
-    if(topTerms(ast)>poly.terms())return{ok:false,msg:'Gleichwertig, aber noch nicht vollständig vereinfacht: Fasse gleichartige Terme zusammen.'};return{ok:true}}
+    if(topTerms(ast)>Math.max(1,poly.terms()))return{ok:false,msg:'Gleichwertig, aber noch nicht vollständig vereinfacht: Fasse gleichartige Terme zusammen.'};return{ok:true}}
   if(art==='faktor'){if(ast.t==='add'||ast.t==='sub')return{ok:false,msg:'Gleichwertig, aber kein Produkt. Zerlege in Faktoren.'};
     const fs=factorsOf(ast);let lin=0;
     for(const f of fs){let p;try{p=toPoly(f)}catch(e){return{ok:false,msg:'Unerwartete Form.'}}const d=p.deg();if(d===0)continue;

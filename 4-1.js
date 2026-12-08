@@ -5,7 +5,7 @@ const pT=(x,y)=>R`(${nf(x)}\,|\,${nf(y)})`;
 const pH=(x,y)=>`(${nfm(x)} | ${nfm(y)})`;
 const kl=v=>v<0?`(${nf(v)})`:nf(v);
 /* Geradengleichung als HTML (für Anzeigen, die sich beim Ziehen laufend ändern) */
-function lineH(m,q){m=qOf(m);q=qOf(q);if(m.n===0)return q.html();const mx=m.d===1&&Math.abs(m.n)===1?(m.n<0?'−':'')+'<i>x</i>':m.html()+'<i>x</i>';return mx+(q.n?(q.n>0?' + ':' − ')+new Q(Math.abs(q.n),q.d).html():'')}
+function lineH(m,q){m=m instanceof Q?m:qOf(m);q=q instanceof Q?q:qOf(q);if(m.n===0)return q.html();const mx=m.d===1&&Math.abs(m.n)===1?(m.n<0?'−':'')+'<i>x</i>':m.html()+'<i>x</i>';return mx+(q.n?(q.n>0?' + ':' − ')+new Q(Math.abs(q.n),q.d).html():'')}
 const lab=(f,p,t,col,st)=>f.text(p,t,'ann',Object.assign({fontSize:'14px',fill:col||C.ink,fontWeight:'700'},st||{}));
 
 /* ---------------- 1 Koordinatensystem ---------------- */
@@ -35,7 +35,7 @@ const lab=(f,p,t,col,st)=>f.text(p,t,'ann',Object.assign({fontSize:'14px',fill:c
 /* ---------------- 3 Graph zeichnen ---------------- */
 (function(){
   const f=new Fig($('f3'),Object.assign({},KO,{h:440,oy:220}));let E=null,st=0;
-  const EX=[{name:'y = 2/3 x − 1',q:-1,dx:3,dy:2,t:R`y=\dfrac23x-1`},{name:'y = 2x − 3',q:-3,dx:1,dy:2,t:R`y=2x-3`},{name:'y = −1/2 x + 2',q:2,dx:2,dy:-1,t:R`y=-\dfrac12x+2`},{name:'y = −3x + 4',q:4,dx:1,dy:-3,t:R`y=-3x+4`},{name:'y = 3/4 x',q:0,dx:4,dy:3,t:R`y=\dfrac34x`}];
+  const EX=[{name:'y = 2/3 x − 1',q:-1,dx:3,dy:2,t:R`y=\dfrac23x-1`},{name:'y = 2x − 3',q:-3,dx:1,dy:2,t:R`y=2x-3`},{name:'y = −1/2 x + 2',q:2,dx:2,dy:-1,t:R`y=-\dfrac12x+2`},{name:'y = −3x + 4',q:4,dx:1,dy:-3,t:R`y=-3x+4`},{name:'y = 1/3 x',q:0,dx:3,dy:1,t:R`y=\dfrac13x`}];
   EX.forEach(e=>{const m=new Q(e.dy,e.dx);e.lines=[[`Zeichne den Graphen von \\(${e.t}\\).`,'',{html:true}],
     [`<b>1.</b> \\(q=${e.q}\\): Punkt \\((0\\,|\\,{${e.q}})\\) auf der \\(y\\)-Achse markieren.`,'',{html:true}],
     [`<b>2.</b> \\(m=${qT(m)}${m.d===1?`=\\dfrac{${m.n}}{1}`:''}\\): vom Punkt aus <b>${e.dx}</b> nach rechts …`,'',{html:true}],
@@ -58,7 +58,7 @@ const lab=(f,p,t,col,st)=>f.text(p,t,'ann',Object.assign({fontSize:'14px',fill:c
     f.dot(a,5,C.ink);f.dot(b,5,C.ink);lab(f,{x:a.x-0.3,y:a.y+0.45},'P₁',C.ink,{fontSize:'15px'});lab(f,{x:b.x-0.3,y:b.y+0.45},'P₂',C.ink,{fontSize:'15px'});out()};
   function out(){const a=P.a,b=P.b;if(a.x===b.x){$('r4').innerHTML=a.y===b.y?'Die beiden Punkte liegen aufeinander. Ziehe sie auseinander.':`<span class="warn">Δx = 0: Die Steigung ist nicht definiert.</span> Senkrechte Gerade <i>x</i> = ${mn(a.x)}.`;return}
     const m=new Q(b.y-a.y,b.x-a.x),q=new Q(a.y*(b.x-a.x)-(b.y-a.y)*a.x,b.x-a.x);
-    $('r4').innerHTML=`P₁${pH(a.x,a.y)}, P₂${pH(b.x,b.y)}<br><i>m</i> = ${frH(`${mn(b.y)} − ${a.y<0?'('+mn(a.y)+')':a.y}`,`${mn(b.x)} − ${a.x<0?'('+mn(a.x)+')':a.x}`)} = ${frH(b.y-a.y,b.x-a.x)}${m.d===1||Math.abs(b.x-a.x)!==m.d||b.x-a.x<0?' = '+m.html():''}<br>P₁ einsetzen: ${mn(a.y)} = ${m.html()} · ${a.x<0?'('+mn(a.x)+')':a.x} + <i>q</i>, also <i>q</i> = ${q.html()}<br><b><i>y</i> = ${lineH(m.n/m.d,q.n/q.d)}</b>`}
+    $('r4').innerHTML=`P₁${pH(a.x,a.y)}, P₂${pH(b.x,b.y)}<br><i>m</i> = ${frH(`${mn(b.y)} − ${a.y<0?'('+mn(a.y)+')':a.y}`,`${mn(b.x)} − ${a.x<0?'('+mn(a.x)+')':a.x}`)} = ${frH(b.y-a.y,b.x-a.x)}${m.d===1||Math.abs(b.x-a.x)!==m.d||b.x-a.x<0?' = '+m.html():''}<br>P₁ einsetzen: ${mn(a.y)} = ${m.html()} · ${a.x<0?'('+mn(a.x)+')':a.x} + <i>q</i>, also <i>q</i> = ${q.html()}<br><b><i>y</i> = ${lineH(m,q)}</b>`}
   f.handle(P,'a');f.handle(P,'b');f.render();
 })();
 stepper('e5',[
@@ -75,7 +75,7 @@ stepper('e5',[
   const f=new Fig($('f6'),Object.assign({},KO,{h:440,oy:240}));let E=null,done=false;
   const EX=[
     {name:'y = 2x − 1 und y = −x + 5',g:[[2,-1],[-1,5]],S:[2,3],lines:[[R`y=2x-1\quad\text{und}\quad y=-x+5`],[R`2x-1=-x+5\qquad\big|+x+1`,'gleichsetzen'],[R`3x=6\;\Rightarrow\;x=2`,''],[R`y=2\cdot2-1=3`,'in die erste Gleichung einsetzen'],[R`\text{Probe: }-2+5=3\;\checkmark`,'zweite Gleichung'],[R`S(2\,|\,3)`,'',{S:1}]]},
-    {name:'y = 1/2 x + 1 und y = −3/2 x + 7',g:[[0.5,1],[-1.5,7]],S:[3,2.5],lines:[[R`y=\dfrac12x+1\quad\text{und}\quad y=-\dfrac32x+7`],[R`\dfrac12x+1=-\dfrac32x+7\qquad\big|+\dfrac32x-1`,'gleichsetzen'],[R`2x=6\;\Rightarrow\;x=3`,''],[R`y=\dfrac12\cdot3+1=2.5`,''],[R`S(3\,|\,2.5)`,'',{S:1}]]},
+    {name:'y = 1/2 x + 1 und y = −3/2 x + 7',g:[[0.5,1],[-1.5,7]],S:[3,2.5],lines:[[R`y=\dfrac12x+1\quad\text{und}\quad y=-\dfrac32x+7`],[R`\dfrac12x+1=-\dfrac32x+7\qquad\big|+\dfrac32x-1`,'gleichsetzen'],[R`2x=6\;\Rightarrow\;x=3`,''],[R`y=\dfrac12\cdot3+1=\dfrac52`,''],[R`S\left(3\,\Big|\,\dfrac52\right)`,'',{S:1}]]},
     {name:'y = 3x − 4 und y = x + 2',g:[[3,-4],[1,2]],S:[3,5],lines:[[R`y=3x-4\quad\text{und}\quad y=x+2`],[R`3x-4=x+2\qquad\big|-x+4`,'gleichsetzen'],[R`2x=6\;\Rightarrow\;x=3`,''],[R`y=3+2=5`,''],[R`S(3\,|\,5)`,'',{S:1}]]},
     {name:'y = −2x + 3 und y = −2x − 1   Sonderfall',g:[[-2,3],[-2,-1]],lines:[[R`y=-2x+3\quad\text{und}\quad y=-2x-1`],[R`-2x+3=-2x-1\qquad\big|+2x`,'gleichsetzen'],[R`3=-1`,'falsche Aussage'],[R`\text{kein Schnittpunkt: parallele Geraden}`,'gleiche Steigung −2']]},
     {name:'y = 2/3 x − 2 und die x-Achse',g:[[2/3,-2],[0,0]],S:[3,0],lines:[[R`y=\dfrac23x-2\quad\text{und}\quad y=0`],[R`\dfrac23x-2=0\qquad\big|+2`,'Nullstelle: Schnitt mit der x-Achse'],[R`\dfrac23x=2\qquad\big|\cdot\dfrac32`,''],[R`x=3`,''],[R`N(3\,|\,0)`,'',{S:1}]]}];
@@ -92,9 +92,9 @@ stepper('e5',[
       f.poly([F,{x:F.x+2,y:F.y},{x:F.x+2,y:F.y+2*m}],{c:C.blau,f:C.hell,w:1.3,o:0.8});f.poly([F,{x:F.x,y:F.y+2},{x:F.x-2*m,y:F.y+2}],{c:C.or,f:C.orh,w:1.3,o:0.8})}
     const a=Math.atan(m);f.rmark(F,a,0.5);f.dot(p,5,C.ink);lab(f,{x:p.x+0.35,y:p.y+0.4},'P',C.ink,{fontSize:'15px'});
     lab(f,{x:6.2,y:clamp(m*6.2+0.5,-6,6)},'g',C.blau,{fontSize:'17px'});out()};
-  function out(){const p=P.p;if(m===0){$('r7').innerHTML=`<span style="color:#2f78a8">g: <i>y</i> = 0</span> (waagrecht). Die Senkrechte durch P ist <span style="color:#a65b12">h: <i>x</i> = ${nfm(p.x)}</span>, sie hat keine Steigung.`;return}
+  function out(){const p=P.p;if(m===0){$('r7').innerHTML=`<span style="color:#2f78a8">g: <i>y</i> = 0</span> (waagrecht). Die Senkrechte durch P ist <span style="color:#a65b12">h: <i>x</i> = ${nfm(p.x)}</span>, ihre Steigung ist nicht definiert.`;return}
     const m1=qOf(m),m2=new Q(-m1.d,m1.n),q2=new Q(p.y*2,2).sub(m2.mul(new Q(p.x*2,2)));
-    $('r7').innerHTML=`<span style="color:#2f78a8">g: <i>y</i> = ${lineH(m,0)}</span>, also <i>m</i>₁ = ${m1.html()}<br><i>m</i>₂ = −1 : ${m1.n<0?'('+m1.html()+')':m1.html()} = ${m2.html()} &nbsp; Kontrolle: ${m1.n<0?'('+m1.html()+')':m1.html()} · ${m2.n<0?'('+m2.html()+')':m2.html()} = −1<br><span style="color:#a65b12">h durch P${pH(p.x,p.y)}: <b><i>y</i> = ${lineH(m2.n/m2.d,q2.n/q2.d)}</b></span>`}
+    $('r7').innerHTML=`<span style="color:#2f78a8">g: <i>y</i> = ${lineH(m,0)}</span>, also <i>m</i>₁ = ${m1.html()}<br><i>m</i>₂ = −1 : ${m1.n<0?'('+m1.html()+')':m1.html()} = ${m2.html()} &nbsp; Kontrolle: ${m1.n<0?'('+m1.html()+')':m1.html()} · ${m2.n<0?'('+m2.html()+')':m2.html()} = −1<br><span style="color:#a65b12">h durch P${pH(p.x,p.y)}: <b><i>y</i> = ${lineH(m2,q2)}</b></span>`}
   slider('n7m',v=>{m=v;f.render()});f.handle(P,'p');f.render();
 })();
 stepper('n8',[
@@ -111,7 +111,7 @@ stepper('n8',[
     else gLine(f,0,0,{c:C.blau,w:2.6})};
   function upd(){f.render();const xs=mode==='quad'?[-3,-2,-1,0,1,2,3]:[-4,-2,-1,1,2,4,8];const fn=mode==='quad'?x=>a*x*x+c:x=>k/x;
     let h=mode==='quad'?`<i>y</i> = ${a===1?'':a===-1?'−':nfm(a)}<i>x</i>²${c?(c>0?' + ':' − ')+nf(Math.abs(c)):''}${a===0?' &nbsp; (<i>a</i> = 0: keine Parabel, sondern eine waagrechte Gerade)':''}`:`<i>y</i> = ${frH(nfm(k),'<i>x</i>')}`;
-    h+='<div class="tw"><table class="hn"><tr><th><i>x</i></th>'+xs.map(x=>`<td>${mn(x)}</td>`).join('')+'</tr><tr><th><i>y</i></th>'+xs.map(x=>`<td>${nfm(fn(x))}</td>`).join('')+'</tr></table></div>';
+    h+='<div class="tw"><table class="hn"><tr><th><i>x</i></th>'+xs.map(x=>`<td>${mn(x)}</td>`).join('')+'</tr><tr><th><i>y</i></th>'+xs.map(x=>`<td>${nfm(fn(x),3)}</td>`).join('')+'</tr></table></div>';
     if(mode==='inv')h+=`<span class="hint" style="margin:0">In jeder Spalte ist <i>x</i> · <i>y</i> = ${nfm(k)}.</span>`;$('r9').innerHTML=h}
   btnGroup('#f9 [data-f]','f',v=>{mode=v;$('l9a').style.display=$('l9c').style.display=v==='quad'?'':'none';$('l9k').style.display=v==='inv'?'':'none';$('m9quad').classList.toggle('on',v==='quad');$('m9inv').classList.toggle('on',v==='inv');upd()});
   slider('q9a',v=>{a=v;upd()});slider('q9c',v=>{c=v;upd()});slider('q9k',v=>{k=v;upd()});upd();

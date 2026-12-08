@@ -51,6 +51,11 @@ Vorbild für Hosting und Repo-Aufbau: `~/sek1-mathe` (sek1-mathe.begreifbar.ch).
 - Zahlenmengen in LaTeX als `\mathbb{N}`, `\mathbb{Z}`, `\mathbb{Q}`; im Menü (kein MathJax) als ℕ, ℤ, ℚ.
 - ggT/kgV mit Strichpunkt: `\text{ggT}(12;\ 18)`. Ergebnisse als (unechte) Brüche, keine gemischten Zahlen.
 - Kein Gedankenstrich unmittelbar vor oder nach einer Formel — er liest sich als Minus.
+- Punkte als `P(x | y)`, in LaTeX `(x\,|\,y)` — nie mit Strichpunkt oder Komma (wie sek1/TALS; Block 1 und 2
+  am 08.12.2026 angeglichen). Der Strichpunkt bleibt für Kreise `k(M;\,r)`, Mengen und ggT/kgV.
+- In JS-Strings, die per `innerHTML` in die Seite kommen, nie `<` direkt vor einem Buchstaben
+  (`a<b` wird als HTML-Tag gelesen und schneidet die Formel ab): `\\lt` schreiben. In normalen
+  (nicht `String.raw`) Strings `\\;` statt `\;`.
 - Autorname überall «Raphael Arnold Kohler» (Entscheid Auftraggeber 23.11.2026).
 - **Didaktische Farben wie in sek1-mathe:** Blau = Definition/Theorie/Merkkasten · Grün = Beispiel/
   Lösung/Ergebnis · Orange = Aufgabe/Übung · Rot = Fehler/Achtung · Lila = Beweis/Herleitung.
