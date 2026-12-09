@@ -310,7 +310,7 @@ const AXES={allg:0,trapez:0,gltrapez:1,drachen:1,parall:0,rechteck:2,raute:2,qua
 /* ======================= 6b Kreiswinkelsätze ======================= */
 (function(){
   const f=new Fig($('f10'),{h:420});const M={x:0,y:0},RR=3.6;const on=a=>V.add(M,V.mul(V.dir(a),RR));
-  const P={A:on(3.75),B:on(5.75),C:on(1.6),C2:on(2.6)};let meas=false,two=false;
+  const P={A:on(3.75),B:on(5.75),C:on(1.6),C2:on(2.6)};let meas=false,two=false,tang=false;
   const cons=p=>V.add(M,V.mul(V.norm(V.sub(p,M)),RR));
   ['A','B','C'].forEach(k=>f.handle(P,k,{constrain:cons}));const h2=f.handle(P,'C2',{constrain:cons});h2.hidden=true;
   /* Bogen b: von A nach B, ohne C */
@@ -323,11 +323,17 @@ const AXES={allg:0,trapez:0,gltrapez:1,drachen:1,parall:0,rechteck:2,raute:2,qua
     /* Peripheriewinkel */const pw=(X,g,col,fill)=>{f.seg(X,A,{c:col,w:2});f.seg(X,B,{c:col,w:2});const w=ang2(X,A,B);f.angle(X,w.a1,w.a2,{r:0.75,c:col,f:fill,lab:g,right:false});return w.deg};
     const g1=pw(Cc,'γ',C.gr,'#cde8d8');let g2=null,other=false;
     if(two){const aC2=V.ang(V.sub(C2,M));other=inArc(aC2,s1,s1+sw);g2=pw(C2,other?'δ':"γ'",other?C.rot:'#2f8f5f',other?'#f6d2cf':'#cde8d8')}
+    /* Sehnen-Tangenten-Winkel in A: Tangentenstrahl auf der Seite des Bogens b (C gegenüber) */let tau=null;
+    if(tang){const cr=(u,v)=>u.x*v.y-u.y*v.x,AB=V.sub(B,A);let tv=V.norm({x:-(A.y-M.y),y:A.x-M.x});if(cr(AB,tv)*cr(AB,V.sub(Cc,A))>0)tv=V.mul(tv,-1);
+      f.seg(V.sub(A,V.mul(tv,3)),V.add(A,V.mul(tv,3)),{c:C.ink,w:1.6});f.seg(A,B,{c:C.ink,w:1.6});f.text(V.add(V.add(A,V.mul(tv,2.6)),V.mul(V.norm(V.sub(A,M)),0.35)),'t','lbl');
+      const w=ang2(A,B,V.add(A,tv));f.angle(A,w.a1,w.a2,{r:0.75,c:C.gr,f:'#cde8d8',lab:'τ',right:false});tau=w.deg}
     f.dot(M,4);f.text({x:0.3,y:-0.4},'M','lbl');[['A',A],['B',B],['C',Cc]].concat(two?[[other?'D':"C'",C2]]:[]).forEach(([s,p])=>{f.dot(p,4);f.text(V.add(p,V.mul(V.norm(V.sub(p,M)),0.45)),s,'lbl')});
     if(meas){const phi=sw*DEG;let h=`\\(\\varphi=${fmt(phi)}^\\circ\\), \\(\\gamma=${fmt(g1)}^\\circ\\), \\(\\dfrac{\\varphi}{2}=${fmt(phi/2)}^\\circ\\)`;
       if(two)h+=other?`<br>\\(D\\) liegt auf dem Bogen \\(b\\): \\(\\delta=${fmt(g2)}^\\circ\\), \\(\\gamma+\\delta=${fmt(g1+g2)}^\\circ\\)`:`<br>\\(\\gamma'=${fmt(g2)}^\\circ=\\gamma\\)`;
+      if(tang)h+=`<br>\\(\\tau=${fmt(tau)}^\\circ=\\gamma\\)`;
       const r=$('r10');if(r.dataset.h!==h){r.dataset.h=h;r.innerHTML=h;typesetEl(r)}}};
-  $('k10show').addEventListener('click',()=>{meas=true;f.render()});$('k10c2').addEventListener('click',()=>{two=!two;h2.hidden=!two;$('k10c2').classList.toggle('on',two);f.render()});f.render();
+  $('k10show').addEventListener('click',()=>{meas=true;f.render()});$('k10c2').addEventListener('click',()=>{two=!two;h2.hidden=!two;$('k10c2').classList.toggle('on',two);f.render()});
+  $('k10tg').addEventListener('click',()=>{tang=!tang;$('k10tg').classList.toggle('on',tang);f.render()});f.render();
 })();
 
 /* ======================= 6c Berechnungen am Kreis ======================= */

@@ -56,6 +56,8 @@ Vorbild für Hosting und Repo-Aufbau: `~/sek1-mathe` (sek1-mathe.begreifbar.ch).
 - In JS-Strings, die per `innerHTML` in die Seite kommen, nie `<` direkt vor einem Buchstaben
   (`a<b` wird als HTML-Tag gelesen und schneidet die Formel ab): `\\lt` schreiben. In normalen
   (nicht `String.raw`) Strings `\\;` statt `\;`.
+- Tausender: im Fliesstext und in Live-Anzeigen mit Apostroph (`36′200`, Helfer `sep`), in LaTeX mit schmalem
+  Abstand (`36\,200`) — wie sek1/TALS; in Formeln würde der Apostroph als Strich (Ableitung) gesetzt.
 - Autorname überall «Raphael Arnold Kohler» (Entscheid Auftraggeber 23.11.2026).
 - **Didaktische Farben wie in sek1-mathe:** Blau = Definition/Theorie/Merkkasten · Grün = Beispiel/
   Lösung/Ergebnis · Orange = Aufgabe/Übung · Rot = Fehler/Achtung · Lila = Beweis/Herleitung.
